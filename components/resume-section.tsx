@@ -1,4 +1,5 @@
-import { Download } from 'lucide-react'
+import Image from 'next/image'
+import { Download, ExternalLink } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 import { profile } from '@/lib/profile'
@@ -39,11 +40,38 @@ export function ResumeSection() {
               <iframe
                 src={`${profile.resume.file}#view=FitH&toolbar=0&navpanes=0`}
                 title={`${profile.resume.title} preview`}
-                className="h-[26rem] w-full sm:h-[30rem]"
+                className="hidden h-[30rem] w-full lg:block"
                 loading="lazy"
               />
+              {/* Phones and tablets cannot show a PDF inside a page, so they get the first page as an image. */}
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label={`${profile.resume.title} preview, scrollable`}
+                className="h-[26rem] overflow-y-auto bg-white sm:h-[30rem] lg:hidden"
+              >
+                <Image
+                  src="/resumes/resume-preview.jpg"
+                  alt={`${profile.resume.title}, page 1`}
+                  width={1430}
+                  height={2022}
+                  sizes="(min-width: 1024px) 0px, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
             </div>
-            <p className="mt-3 text-center text-xs text-muted-foreground">Scroll inside the preview to read the full page.</p>
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              <span>Scroll inside the preview to read the full page.</span>
+              <a
+                href={profile.resume.file}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-foreground/85 underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+              >
+                Open full PDF
+                <ExternalLink aria-hidden className="size-3" />
+              </a>
+            </p>
           </Reveal>
         </div>
       </div>
