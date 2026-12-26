@@ -53,15 +53,15 @@ function ProjectCard({ project }: { project: Project }) {
           <span>{project.outcome}</span>
         </p>
 
-        <p className="mt-4 text-xs text-muted-foreground">
+        <p className="mt-4 flex flex-wrap gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
           {project.tags.map((tag, index) => (
-            <span key={tag}>
-              {index > 0 && (
-                <span aria-hidden className="mx-1.5 text-muted-foreground/50">
+            <span key={tag} className="inline-flex items-center gap-1.5">
+              {tag}
+              {index < project.tags.length - 1 && (
+                <span aria-hidden className="text-muted-foreground/50">
                   ·
                 </span>
               )}
-              {tag}
             </span>
           ))}
         </p>

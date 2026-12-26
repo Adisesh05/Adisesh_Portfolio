@@ -15,6 +15,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
+import { flushSync } from 'react-dom'
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { AnswerText } from '@/components/chat/answer-text'
 import { MiniCalendar } from '@/components/chat/mini-calendar'
@@ -198,12 +199,25 @@ export function ChatWidget() {
 
   useEffect(() => () => window.clearTimeout(speakingTimer.current), [])
 
+  // Opening has to focus the box inside the same tap, or phones will not raise the keyboard.
+  function openChat() {
+    flushSync(() => setOpen(true))
+    inputRef.current?.focus({ preventScroll: true })
+  }
+  const openChatRef = useRef(openChat)
+  useEffect(() => {
+    openChatRef.current = openChat
+  })
+
   useEffect(() => {
     function handleOpen(event: Event) {
       const detail = (event as CustomEvent<OpenAssistantDetail>).detail
       const prompt = detail?.prompt?.trim()
+      if (!prompt) {
+        openChatRef.current()
+        return
+      }
       setOpen(true)
-      if (!prompt) return
       if (pendingRef.current) setInput(prompt)
       else sendRef.current(prompt)
     }
@@ -246,6 +260,38 @@ export function ChatWidget() {
     if (!open) return
     const id = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60)
     return () => window.clearTimeout(id)
+  }, [open])
+
+  // On a phone the chat fills the screen and follows the visible area, so the keyboard never covers the box.
+  useEffect(() => {
+    if (!open) return
+    const vv = window.visualViewport
+    const root = document.documentElement
+    const small = window.matchMedia('(max-width: 639px)')
+    function fit() {
+      if (!vv || !small.matches) {
+        root.style.removeProperty('--vvh')
+        root.style.removeProperty('--vvt')
+        return
+      }
+      root.style.setProperty('--vvh', `${vv.height}px`)
+      root.style.setProperty('--vvt', `${vv.offsetTop}px`)
+    }
+    fit()
+    vv?.addEventListener('resize', fit)
+    vv?.addEventListener('scroll', fit)
+    small.addEventListener('change', fit)
+    const body = document.body
+    const previous = body.style.overflow
+    if (small.matches) body.style.overflow = 'hidden'
+    return () => {
+      vv?.removeEventListener('resize', fit)
+      vv?.removeEventListener('scroll', fit)
+      small.removeEventListener('change', fit)
+      root.style.removeProperty('--vvh')
+      root.style.removeProperty('--vvt')
+      body.style.overflow = previous
+    }
   }, [open])
 
   const lastMessage = messages[messages.length - 1]
@@ -315,7 +361,7 @@ export function ChatWidget() {
         <section
           role="dialog"
           aria-label={`AI assistant for ${profile.name}`}
-          className="animate-rise relative flex h-[min(40rem,calc(100vh-6.5rem))] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-primary/25 bg-card/95 shadow-[0_0_70px_-24px_var(--primary),0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          className="animate-rise relative flex h-[min(40rem,calc(100vh-6.5rem))] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border max-sm:fixed max-sm:inset-x-0 max-sm:top-[var(--vvt,0px)] max-sm:h-[var(--vvh,100dvh)] max-sm:w-full max-sm:rounded-none max-sm:border-0 border-primary/25 bg-card/95 shadow-[0_0_70px_-24px_var(--primary),0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
         >
           <div
             aria-hidden
@@ -518,7 +564,7 @@ export function ChatWidget() {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask a question or book a call…"
-                className="max-h-24 min-h-5 flex-1 resize-none bg-transparent py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
+                className="max-h-24 min-h-5 flex-1 resize-none bg-transparent py-1 text-base text-foreground sm:text-sm outline-none placeholder:text-muted-foreground/60"
               />
               <button
                 type="submit"
@@ -552,7 +598,7 @@ export function ChatWidget() {
 
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={openChat}
             aria-haspopup="dialog"
             className="group relative inline-flex h-14 items-center justify-center gap-3 rounded-full border border-primary/35 bg-card/95 p-1.5 shadow-[0_0_40px_-14px_var(--primary),0_18px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 sm:justify-start sm:pr-4"
           >

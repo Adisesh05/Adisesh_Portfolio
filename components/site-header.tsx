@@ -287,7 +287,14 @@ export function SiteHeader() {
               <li key={item.id} className="border-b border-border/60">
                 <a
                   href={item.href ?? `/#${item.id}`}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(event) => {
+                    setMenuOpen(false)
+                    // On a phone the assistant opens straight away, with the keyboard ready.
+                    if (item.id === 'ask') {
+                      event.preventDefault()
+                      window.dispatchEvent(new CustomEvent(OPEN_ASSISTANT_EVENT, { detail: {} }))
+                    }
+                  }}
                   aria-current={activeId === item.id ? 'location' : undefined}
                   className={cn(
                     'group flex items-center justify-between py-3.5 text-base transition-colors hover:text-foreground',
