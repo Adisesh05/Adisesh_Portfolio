@@ -76,7 +76,7 @@ then use `DATABASE_URL=postgresql://postgres:portfolio@localhost:5433/adisesh_po
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | for email | Sends confirmations, cancellations and notifications. Leave empty to skip email; messages still save |
 | `SMTP_FROM`, `OWNER_EMAIL` | optional | Sender address, and where owner notifications go |
 | `GROQ_API_KEY` | optional | Lets the assistant answer free-form questions. Without it the assistant stays rule-based |
-| `NEXT_PUBLIC_SITE_URL` | in production | Public address, used for cancel links and social cards |
+| `NEXT_PUBLIC_SITE_URL` | in production | Your live address, for example `https://your-domain.com`. Cancel links in emails and social cards use it, so set it on your host as well |
 | `TRUST_PROXY` | in production | Set to `true` behind a trusted proxy so rate limits work per visitor |
 
 Secrets live in `.env.local`, which is git-ignored. Only `.env.example` is tracked.

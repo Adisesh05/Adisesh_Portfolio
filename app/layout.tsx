@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { ChatWidget } from '@/components/chat/chat-widget'
 import { CursorGlow } from '@/components/cursor-glow'
 import { SiteFooter } from '@/components/site-footer'
@@ -96,6 +98,8 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <ChatWidget />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
