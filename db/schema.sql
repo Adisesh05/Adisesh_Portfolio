@@ -1,0 +1,39 @@
+-- Tables used by the booking calendar and the contact form.
+-- Mirrors lib/db/schema.ts. Safe to run more than once.
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  email text NOT NULL,
+  topic text NOT NULL,
+  notes text,
+  start_at timestamptz NOT NULL,
+  end_at timestamptz NOT NULL,
+  status text NOT NULL DEFAULT 'confirmed',
+  source text NOT NULL DEFAULT 'chatbot',
+  cancel_token text NOT NULL DEFAULT encode(gen_random_bytes(24), 'hex'),
+  cancelled_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- Upgrades a table created by an older version of this file.
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS cancel_token text NOT NULL DEFAULT encode(gen_random_bytes(24), 'hex');
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS cancelled_at timestamptz;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'chatbot';
+DO $$ DECLARE r record; BEGIN
+  FOR r IN SELECT indexname FROM pg_indexes WHERE tablename = 'bookings' AND indexdef LIKE '%UNIQUE%(start_at)%' AND indexdef NOT LIKE '%WHERE%' LOOP
+    EXECUTE 'DROP INDEX ' || quote_ident(r.indexname);
+  END LOOP;
+END $$;
+-- Only confirmed bookings hold a time, so a cancelled slot can be booked again.
+CREATE UNIQUE INDEX IF NOT EXISTS bookings_start_confirmed_idx ON bookings (start_at) WHERE status = 'confirmed';
+CREATE UNIQUE INDEX IF NOT EXISTS bookings_cancel_token_idx ON bookings (cancel_token);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  email text NOT NULL,
+  subject text NOT NULL,
+  message text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);

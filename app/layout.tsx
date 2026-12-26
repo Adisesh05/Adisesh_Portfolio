@@ -1,0 +1,102 @@
+import type { Metadata, Viewport } from 'next'
+import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
+import './globals.css'
+import { ChatWidget } from '@/components/chat/chat-widget'
+import { CursorGlow } from '@/components/cursor-glow'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteHeader } from '@/components/site-header'
+import { profile } from '@/lib/profile'
+
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  variable: '--font-instrument-sans',
+  display: 'swap',
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
+  display: 'swap',
+})
+
+const title = `${profile.name} - ${profile.role}`
+const description = profile.intro
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  title: {
+    default: title,
+    template: `%s - ${profile.name}`,
+  },
+  description,
+  applicationName: `${profile.fullName} - Portfolio`,
+  authors: [{ name: profile.fullName }],
+  creator: profile.fullName,
+  keywords: [
+    'AI engineer',
+    'agentic workflows',
+    'hybrid RAG',
+    'LangGraph',
+    'AI test automation',
+    profile.fullName,
+  ],
+  generator: 'Next.js',
+  openGraph: {
+    type: 'website',
+    title,
+    description,
+    siteName: `${profile.name} - Portfolio`,
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary',
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: [
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-icon.png',
+  },
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#121210',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`dark bg-background ${instrumentSans.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        <CursorGlow />
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+        <ChatWidget />
+      </body>
+    </html>
+  )
+}

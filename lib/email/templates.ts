@@ -1,0 +1,325 @@
+import { profile } from '@/lib/profile'
+import { scheduling } from '@/lib/scheduling'
+
+export type BookingEmailData = {
+  id: string
+  name: string
+  email: string
+  topic: string
+  notes: string | null
+  dateLabel: string
+  timeLabel: string
+  fullDateLabel: string
+  cancelUrl?: string
+  source?: string
+}
+
+export type ContactEmailData = {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
+
+export type EmailContent = {
+  subject: string
+  html: string
+  text: string
+}
+
+// Light card on a soft background: dark-mode inversion in mail apps mangles dark designs,
+// while this one reads the same everywhere. The dark header and sage accent echo the site.
+const palette = {
+  page: '#EDEFE8',
+  card: '#FFFFFF',
+  header: '#121210',
+  headerText: '#F1EFE8',
+  headerMuted: '#A3A096',
+  accent: '#2F6B43',
+  accentSoft: '#A9CFA4',
+  text: '#1F201C',
+  body: '#44463F',
+  muted: '#7A7C72',
+  line: '#E3E5DC',
+  inset: '#F5F6F1',
+}
+
+const serif = "Georgia, 'Times New Roman', serif"
+const sans = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function oneLine(value: string) {
+  return value.replace(/\s+/g, ' ').trim()
+}
+
+function firstName(name: string) {
+  return oneLine(name).split(' ')[0] || 'there'
+}
+
+function siteUrl() {
+  return process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') || null
+}
+
+type Button = { label: string; href: string }
+
+type LayoutOptions = {
+  eyebrow: string
+  title: string
+  intro: string
+  rows?: { label: string; value: string }[]
+  block?: { label: string; text: string }
+  button?: Button
+  link?: Button
+  outro: string
+  signoff?: boolean
+}
+
+function layout({ eyebrow, title, intro, rows = [], block, button, link, outro, signoff = false }: LayoutOptions) {
+  const rowsHtml = rows.length
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;background-color:${palette.inset};border-radius:10px;">
+${rows
+  .map(
+    (row, index) => `<tr>
+  <td width="104" valign="top" style="padding:13px 8px 13px 18px;${index === rows.length - 1 ? '' : `border-bottom:1px solid ${palette.line};`}font-family:${sans};font-size:12px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:${palette.muted};">${escapeHtml(row.label)}</td>
+  <td valign="top" style="padding:13px 18px 13px 8px;${index === rows.length - 1 ? '' : `border-bottom:1px solid ${palette.line};`}font-family:${sans};font-size:15px;line-height:1.5;color:${palette.text};">${escapeHtml(row.value)}</td>
+</tr>`,
+  )
+  .join('\n')}
+</table>`
+    : ''
+
+  const blockHtml = block
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
+<tr><td style="border-left:3px solid ${palette.accentSoft};background-color:${palette.inset};padding:16px 20px;border-radius:0 10px 10px 0;">
+  <div style="font-family:${sans};font-size:12px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:${palette.muted};margin-bottom:8px;">${escapeHtml(block.label)}</div>
+  <div style="font-family:${sans};font-size:15px;line-height:1.65;color:${palette.text};white-space:pre-wrap;">${escapeHtml(block.text)}</div>
+</td></tr>
+</table>`
+    : ''
+
+  const buttonHtml = button
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 26px;">
+<tr><td style="border-radius:999px;background-color:${palette.accent};">
+  <a href="${escapeHtml(button.href)}" style="display:inline-block;padding:12px 24px;font-family:${sans};font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:999px;">${escapeHtml(button.label)}</a>
+</td></tr>
+</table>`
+    : ''
+
+  const linkHtml = link
+    ? `<p style="margin:18px 0 0;font-family:${sans};font-size:13px;line-height:1.6;color:${palette.muted};">${escapeHtml(link.label.split('|')[0])} <a href="${escapeHtml(link.href)}" style="color:${palette.accent};text-decoration:underline;">${escapeHtml(link.label.split('|')[1])}</a></p>`
+    : ''
+
+  const signoffHtml = signoff
+    ? `<p style="margin:22px 0 0;font-family:${sans};font-size:15px;line-height:1.6;color:${palette.body};">Talk soon,<br /><span style="font-family:${serif};font-size:19px;font-style:italic;color:${palette.text};">${escapeHtml(profile.name)}</span></p>`
+    : ''
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="light" />
+<meta name="supported-color-schemes" content="light" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${escapeHtml(title)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:${palette.page};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(intro)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${palette.page};">
+<tr><td align="center" style="padding:32px 16px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:${palette.card};border-radius:14px;overflow:hidden;">
+    <tr><td style="background-color:${palette.header};padding:20px 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="40" valign="middle">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td align="center" valign="middle" width="36" height="36" style="width:36px;height:36px;border:1px solid ${palette.accentSoft};border-radius:18px;font-family:${serif};font-size:20px;font-style:italic;line-height:36px;color:${palette.accentSoft};">${escapeHtml(profile.name.charAt(0))}</td>
+          </tr></table>
+        </td>
+        <td valign="middle" style="padding-left:12px;font-family:${serif};font-size:19px;color:${palette.headerText};">${escapeHtml(profile.name)}<span style="color:${palette.accentSoft};">.</span></td>
+        <td align="right" valign="middle" style="font-family:${sans};font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:${palette.headerMuted};">${escapeHtml(eyebrow)}</td>
+      </tr></table>
+    </td></tr>
+    <tr><td style="padding:32px 28px 30px;">
+      <h1 style="margin:0 0 14px;font-family:${serif};font-size:28px;line-height:1.2;font-weight:400;color:${palette.text};">${escapeHtml(title)}</h1>
+      <p style="margin:0 0 24px;font-family:${sans};font-size:15px;line-height:1.65;color:${palette.body};">${escapeHtml(intro)}</p>
+      ${rowsHtml}
+      ${blockHtml}
+      ${buttonHtml}
+      <p style="margin:0;font-family:${sans};font-size:15px;line-height:1.65;color:${palette.body};">${escapeHtml(outro)}</p>
+      ${signoffHtml}
+      ${linkHtml}
+    </td></tr>
+    <tr><td style="padding:18px 28px;background-color:${palette.inset};border-top:1px solid ${palette.line};font-family:${sans};font-size:12px;line-height:1.7;color:${palette.muted};">
+      ${escapeHtml(profile.fullName)} &middot; ${escapeHtml(profile.role)}<br />
+      <a href="mailto:${escapeHtml(profile.email)}" style="color:${palette.accent};text-decoration:underline;">${escapeHtml(profile.email)}</a>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>`
+}
+
+function plainText(parts: {
+  title: string
+  intro: string
+  rows?: { label: string; value: string }[]
+  block?: { label: string; text: string }
+  button?: Button
+  link?: Button
+  outro: string
+  signoff?: boolean
+}) {
+  return [
+    parts.title,
+    '',
+    parts.intro,
+    '',
+    ...(parts.rows?.length ? [...parts.rows.map((r) => `${r.label}: ${r.value}`), ''] : []),
+    ...(parts.block ? [`${parts.block.label}:`, parts.block.text, ''] : []),
+    ...(parts.button ? [`${parts.button.label}: ${parts.button.href}`, ''] : []),
+    parts.outro,
+    ...(parts.signoff ? ['', 'Talk soon,', profile.name] : []),
+    ...(parts.link ? ['', `${parts.link.label.replace('|', '')}: ${parts.link.href}`] : []),
+    '',
+    '--',
+    `${profile.fullName}, ${profile.role}`,
+    profile.email,
+  ].join('\n')
+}
+
+function build(options: LayoutOptions, subject: string): EmailContent {
+  return { subject: oneLine(subject), html: layout(options), text: plainText(options) }
+}
+
+function replyButton(name: string, email: string, subject: string): Button {
+  return { label: `Reply to ${firstName(name)}`, href: `mailto:${email}?subject=${encodeURIComponent(`Re: ${oneLine(subject)}`)}` }
+}
+
+// Guest-facing emails are written as Adisesh to the guest; owner-facing ones are short notifications to Adisesh about what a guest did.
+
+function bookedVia(source?: string) {
+  return source === 'chatbot' ? 'the chat assistant' : 'the booking calendar'
+}
+
+export function bookingVisitorEmail(data: BookingEmailData): EmailContent {
+  return build(
+    {
+      eyebrow: 'Call confirmed',
+      title: "You're booked in",
+      intro: `Hi ${firstName(data.name)}, your intro call with ${profile.name} is confirmed. The attached invite will add it to your calendar.`,
+      rows: [
+        { label: 'When', value: `${data.fullDateLabel}, ${data.timeLabel}` },
+        { label: 'Length', value: `${scheduling.slotMinutes} minutes` },
+        { label: 'Topic', value: oneLine(data.topic) },
+        { label: 'Reference', value: data.id.slice(0, 8).toUpperCase() },
+      ],
+      outro: "I'll send the video link before we meet. If the time stops working, reply to this email and we'll sort out another one.",
+      link: data.cancelUrl ? { label: "Can't make it?|Cancel this call", href: data.cancelUrl } : undefined,
+      signoff: true,
+    },
+    `You're booked: ${data.dateLabel} at ${data.timeLabel}`,
+  )
+}
+
+export function bookingOwnerEmail(data: BookingEmailData): EmailContent {
+  const rows = [
+    { label: 'Who', value: `${oneLine(data.name)} (${data.email})` },
+    { label: 'When', value: `${data.fullDateLabel}, ${data.timeLabel}` },
+    { label: 'Length', value: `${scheduling.slotMinutes} minutes` },
+    { label: 'Topic', value: oneLine(data.topic) },
+    { label: 'Booked via', value: bookedVia(data.source) },
+  ]
+  if (data.notes) rows.push({ label: 'Notes', value: data.notes })
+
+  return build(
+    {
+      eyebrow: 'New booking',
+      title: `${firstName(data.name)} booked a call`,
+      intro: `${oneLine(data.name)} booked an intro call with you. The slot is taken on your calendar and the invite is attached.`,
+      rows,
+      button: replyButton(data.name, data.email, data.topic),
+      outro: 'They have their own confirmation with a calendar invite. Reply to this email to reach them directly.',
+    },
+    `New call: ${oneLine(data.name)}, ${data.dateLabel} at ${data.timeLabel}`,
+  )
+}
+
+export function cancelVisitorEmail(data: BookingEmailData): EmailContent {
+  return build(
+    {
+      eyebrow: 'Call cancelled',
+      title: 'Your call is cancelled',
+      intro: `Hi ${firstName(data.name)}, your intro call with ${profile.name} has been cancelled using the link in your confirmation email. The attached update will remove it from your calendar if your mail app supports it.`,
+      rows: [
+        { label: 'Was', value: `${data.fullDateLabel}, ${data.timeLabel}` },
+        { label: 'Topic', value: oneLine(data.topic) },
+        { label: 'Reference', value: data.id.slice(0, 8).toUpperCase() },
+      ],
+      button: siteUrl() ? { label: 'Book another time', href: `${siteUrl()}/#contact` } : undefined,
+      outro: "If you cancelled by mistake, book a new time on my site or reply to this email and I'll help.",
+      signoff: true,
+    },
+    `Call cancelled: ${data.dateLabel} at ${data.timeLabel}`,
+  )
+}
+
+export function cancelOwnerEmail(data: BookingEmailData): EmailContent {
+  return build(
+    {
+      eyebrow: 'Call cancelled',
+      title: `${firstName(data.name)}'s call was cancelled`,
+      intro: `The booking with ${oneLine(data.name)} was cancelled using its cancel link. The time is free on your calendar again.`,
+      rows: [
+        { label: 'Who', value: `${oneLine(data.name)} (${data.email})` },
+        { label: 'Was', value: `${data.fullDateLabel}, ${data.timeLabel}` },
+        { label: 'Topic', value: oneLine(data.topic) },
+      ],
+      button: replyButton(data.name, data.email, data.topic),
+      outro: 'They have been sent a cancellation email as well.',
+    },
+    `Cancelled: ${oneLine(data.name)}, ${data.dateLabel} at ${data.timeLabel}`,
+  )
+}
+
+export function contactAckEmail(data: ContactEmailData): EmailContent {
+  const base = siteUrl()
+  return build(
+    {
+      eyebrow: 'Message received',
+      title: 'Thanks for reaching out',
+      intro: `Hi ${firstName(data.name)}, your message about "${oneLine(data.subject).slice(0, 80)}" has reached me. I read everything that comes in and will reply as soon as I can.`,
+      button: base ? { label: 'Book a quick call instead', href: `${base}/#contact` } : undefined,
+      outro: base
+        ? "If it's urgent, grab a time on my calendar and we can talk it through."
+        : "If it's urgent, you can also book a 30-minute call from the Contact section on my site.",
+      signoff: true,
+    },
+    `Got your message, ${firstName(data.name)}`,
+  )
+}
+
+export function contactOwnerEmail(data: ContactEmailData): EmailContent {
+  return build(
+    {
+      eyebrow: 'New message',
+      title: `${firstName(data.name)} sent you a message`,
+      intro: `${oneLine(data.name)} wrote to you through the contact form on your site. They have already received an acknowledgement.`,
+      rows: [
+        { label: 'From', value: `${oneLine(data.name)} (${data.email})` },
+        { label: 'Subject', value: oneLine(data.subject) },
+      ],
+      block: { label: 'Message', text: data.message },
+      button: replyButton(data.name, data.email, data.subject),
+      outro: 'Replying to this email goes straight to them.',
+    },
+    `New message from ${oneLine(data.name)}: ${oneLine(data.subject)}`,
+  )
+}

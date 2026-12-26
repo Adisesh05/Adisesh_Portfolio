@@ -1,0 +1,4620 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-orbit: orbit 16s linear infinite;
+  --animate-orbit-reverse: orbit-reverse 24s linear infinite;
+  --animate-eq: eq-bar 0.9s ease-in-out infinite;
+  --animate-scan: scan-y 5.5s linear infinite;
+  --animate-float: float-y 7s ease-in-out infinite;
+  --animate-rise: rise-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-caret: caret 1s steps(2, start) infinite;
+  --animate-image-in: image-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes scan-y {
+  0% {
+    transform: translateY(-125%);
+  }
+  100% {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes image-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+
+  --background: oklch(0.15 0.005 90);
+  --foreground: oklch(0.955 0.006 90);
+  --card: oklch(0.19 0.006 90);
+  --card-foreground: oklch(0.955 0.006 90);
+  --popover: oklch(0.175 0.006 90);
+  --popover-foreground: oklch(0.955 0.006 90);
+  --primary: oklch(0.83 0.08 140);
+  --primary-foreground: oklch(0.19 0.03 145);
+  --secondary: oklch(0.235 0.007 90);
+  --secondary-foreground: oklch(0.94 0.006 90);
+  --muted: oklch(0.225 0.006 90);
+  --muted-foreground: oklch(0.71 0.01 100);
+  --accent: oklch(0.83 0.07 75);
+  --accent-foreground: oklch(0.19 0.02 75);
+  --destructive: oklch(0.68 0.16 28);
+  --border: oklch(0.31 0.006 90);
+  --input: oklch(0.35 0.006 90);
+  --ring: oklch(0.83 0.08 140);
+  --chart-1: oklch(0.83 0.08 140);
+  --chart-2: oklch(0.83 0.07 75);
+  --chart-3: oklch(0.61 0.01 100);
+  --chart-4: oklch(0.43 0.008 90);
+  --chart-5: oklch(0.31 0.006 90);
+  --sidebar: oklch(0.19 0.006 90);
+  --sidebar-foreground: oklch(0.955 0.006 90);
+  --sidebar-primary: oklch(0.83 0.08 140);
+  --sidebar-primary-foreground: oklch(0.19 0.03 145);
+  --sidebar-accent: oklch(0.235 0.007 90);
+  --sidebar-accent-foreground: oklch(0.94 0.006 90);
+  --sidebar-border: oklch(0.275 0.006 90);
+  --sidebar-ring: oklch(0.83 0.08 140);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    background: oklch(0.83 0.08 140 / 0.26);
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Scroll-triggered entrance used by the Reveal component. Opacity and a short
+   translate only - a blur filter here repainted whole sections mid-scroll. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Rows that cascade in after their Reveal parent enters the viewport. */
+.stagger-item {
+  opacity: 0;
+}
+
+.reveal[data-visible='true'] .stagger-item {
+  animation: stagger-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+/* Section rule that draws itself alongside a revealed section label. */
+.section-rule {
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.reveal:not([data-visible='true']) .section-rule {
+  transform: scaleX(0);
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stagger-item {
+    opacity: 1;
+  }
+}
+
+/* Jarvis-style assistant orb: an armillary shell drawn flat in SVG - wireframe
+   globe, tilted orbit rings with travelling satellites, radar sweeps and a lit
+   core that carries the assistant's face. Keeping the shell in 2D keeps the
+   hairlines sharp and the motion smooth at every size. */
+.jarvis-orb {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  --jarvis-size: 80px;
+  --jarvis-tempo: 1;
+}
+
+.jarvis-orb[data-state='thinking'] {
+  --jarvis-tempo: 0.45;
+}
+
+.jarvis-orb[data-state='speaking'] {
+  --jarvis-tempo: 0.8;
+}
+
+.jarvis-orb > span,
+.jarvis-orb > svg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+}
+
+.jarvis-orb > .jarvis-aura {
+  inset: -14%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--primary) 44%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 15%, transparent) 38%,
+    transparent 70%
+  );
+  filter: blur(calc(var(--jarvis-size) * 0.09));
+  animation: jarvis-aura 3.6s ease-in-out infinite;
+}
+
+.jarvis-sphere > * {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+/* The shell: globe, orbit rings and satellites share one 100x100 canvas. */
+.jarvis-shell {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jarvis-shell circle,
+.jarvis-shell ellipse {
+  fill: none;
+}
+
+/* Line work keeps a constant hairline weight at every orb size. */
+.jarvis-globe-rim,
+.jarvis-globe-line,
+.jarvis-orbit-line {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Wireframe globe: silhouette, meridians and parallels rock gently in-plane. */
+.jarvis-globe {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  animation: jarvis-globe-sway 16s ease-in-out infinite;
+}
+
+.jarvis-globe-rim {
+  stroke: color-mix(in oklab, var(--primary) 42%, transparent);
+  stroke-width: 1px;
+}
+
+.jarvis-globe-line {
+  stroke: color-mix(in oklab, var(--primary) 26%, transparent);
+  stroke-width: 1px;
+}
+
+/* Orbit rings: thin ellipses, each carrying one bright satellite. The satellite
+   is a single round-capped dash as long as the ring's perimeter, scrolled by
+   its dash offset, so it tracks the ellipse exactly and stays a perfect circle
+   the whole way round. */
+.jarvis-orbit-line {
+  stroke: color-mix(in oklab, var(--primary) 46%, transparent);
+  stroke-width: 1.2px;
+}
+
+.jarvis-orbit-b .jarvis-orbit-line {
+  stroke-dasharray: 3 3.6;
+}
+
+.jarvis-orbit-c .jarvis-orbit-line {
+  stroke: color-mix(in oklab, var(--primary) 32%, transparent);
+}
+
+.jarvis-orbit-dot {
+  stroke: color-mix(in oklab, var(--primary) 45%, white);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 calc(var(--jarvis-size) * 0.035) color-mix(in oklab, var(--primary) 85%, transparent));
+  animation: jarvis-orbit-dot calc(6.5s * var(--jarvis-tempo)) linear infinite;
+}
+
+.jarvis-orbit-b .jarvis-orbit-dot {
+  animation-duration: calc(9.5s * var(--jarvis-tempo));
+  animation-direction: reverse;
+  animation-delay: calc(-3.2s * var(--jarvis-tempo));
+}
+
+.jarvis-orbit-c .jarvis-orbit-dot {
+  animation-duration: calc(14s * var(--jarvis-tempo));
+  animation-delay: calc(-6.4s * var(--jarvis-tempo));
+}
+
+@keyframes jarvis-globe-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes jarvis-orbit-dot {
+  to {
+    stroke-dashoffset: calc(var(--jarvis-perimeter) * -1px);
+  }
+}
+
+@keyframes jarvis-aura {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes jarvis-core {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* Radar sweeps read as a flat HUD layer in front of the 3D stage. */
+.jarvis-orb > .jarvis-sweep {
+  inset: 4%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in oklab, var(--primary) 4%, transparent) 20deg,
+    color-mix(in oklab, var(--primary) 40%, transparent) 52deg,
+    transparent 90deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 54%, #000 56%, #000 72%, transparent 74%);
+  mask-image: radial-gradient(circle, transparent 54%, #000 56%, #000 72%, transparent 74%);
+  animation: orbit calc(5.2s * var(--jarvis-tempo)) linear infinite;
+}
+
+.jarvis-orb > .jarvis-sweep-slow {
+  inset: 0;
+  opacity: 0.3;
+  animation-duration: calc(13s * var(--jarvis-tempo));
+  animation-direction: reverse;
+}
+
+.jarvis-ticks {
+  color: var(--primary);
+  opacity: 0.5;
+  animation: orbit calc(38s * var(--jarvis-tempo)) linear infinite;
+}
+
+.jarvis-ticks-inner {
+  color: var(--primary);
+  opacity: 0.36;
+  animation: orbit-reverse calc(24s * var(--jarvis-tempo)) linear infinite;
+}
+
+/* Thinking arc - a bright sweep that only appears while the model is working. */
+.jarvis-arc {
+  inset: 15%;
+  border: 1.5px solid transparent;
+  border-top-color: color-mix(in oklab, var(--primary) 88%, white 12%);
+  border-right-color: color-mix(in oklab, var(--primary) 35%, transparent);
+  animation: orbit 1.5s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--primary) 60%, transparent));
+}
+
+/* The core: a lit sphere with an off-centre highlight, a contact shadow and a
+   rotating energy band around its equator. */
+.jarvis-core-halo {
+  inset: 23%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 62%, transparent) 0%, transparent 68%);
+  filter: blur(calc(var(--jarvis-size) * 0.05));
+  animation: jarvis-core 2.8s ease-in-out infinite;
+}
+
+.jarvis-core-band {
+  inset: 26%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in oklab, var(--primary) 85%, white) 34deg,
+    transparent 92deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 58%, #000 60%, #000 72%, transparent 74%);
+  mask-image: radial-gradient(circle, transparent 58%, #000 60%, #000 72%, transparent 74%);
+  animation: orbit calc(2.6s * var(--jarvis-tempo)) linear infinite;
+}
+
+.jarvis-core {
+  inset: 31%;
+  background: radial-gradient(
+    circle at 34% 26%,
+    color-mix(in oklab, var(--primary) 52%, white) 0%,
+    var(--primary) 32%,
+    color-mix(in oklab, var(--primary) 74%, black) 76%,
+    color-mix(in oklab, var(--primary) 26%, black) 100%
+  );
+  box-shadow:
+    0 0 calc(var(--jarvis-size) * 0.16) color-mix(in oklab, var(--primary) 72%, transparent),
+    0 0 calc(var(--jarvis-size) * 0.48) color-mix(in oklab, var(--primary) 32%, transparent),
+    inset calc(var(--jarvis-size) * -0.045) calc(var(--jarvis-size) * -0.06) calc(var(--jarvis-size) * 0.1)
+      rgba(0, 0, 0, 0.55),
+    inset calc(var(--jarvis-size) * 0.03) calc(var(--jarvis-size) * 0.03) calc(var(--jarvis-size) * 0.07)
+      rgba(255, 255, 255, 0.45);
+  animation: jarvis-core 2.8s ease-in-out infinite;
+}
+
+/* The core doubles as the assistant's head: brow, wraparound visor, bright eyes
+   that follow the pointer and a mouth that changes with the gesture. Every
+   colour is mixed from the theme's primary so the face belongs to the page. */
+.jarvis-orb[data-character='true'] {
+  cursor: pointer;
+}
+
+.jarvis-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Head turn: the whole face leans and shifts towards whatever it is watching. */
+.jarvis-look {
+  transform: translate(calc(var(--jarvis-look-x, 0) * 2.8px), calc(var(--jarvis-look-y, 0) * 1.8px))
+    rotate(calc(var(--jarvis-look-x, 0) * 6.5deg));
+  transform-box: fill-box;
+  transform-origin: 50% 58%;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jarvis-face-idle {
+  animation: jarvis-face-idle calc(9s * var(--jarvis-tempo)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 55%;
+}
+
+.jarvis-head {
+  transform-box: fill-box;
+  transform-origin: 50% 58%;
+}
+
+/* The eyes slide inside the visor with a wider travel than the head, which is
+   what makes the tracking read at a glance. */
+.jarvis-eyes {
+  transform: translate(calc(var(--jarvis-look-x, 0) * 7.4px), calc(var(--jarvis-look-y, 0) * 4.2px));
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 calc(var(--jarvis-size) * 0.018) color-mix(in oklab, var(--primary) 80%, transparent));
+}
+
+/* While it has decided to watch the cursor, the gaze snaps over almost instantly. */
+.jarvis-orb[data-following='true'] .jarvis-look,
+.jarvis-orb[data-following='true'] .jarvis-eyes {
+  transition-duration: 0.13s;
+}
+
+.jarvis-eye {
+  fill: color-mix(in oklab, var(--primary) 90%, white);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jarvis-brow {
+  stroke: color-mix(in oklab, var(--primary) 15%, #04120b);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.92;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jarvis-visor {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jarvis-visor-rim {
+  stroke: color-mix(in oklab, var(--primary) 65%, white);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.jarvis-visor-streak {
+  fill: color-mix(in oklab, var(--primary) 65%, white);
+  opacity: 0.2;
+}
+
+.jarvis-visor-streak-dim {
+  opacity: 0.09;
+}
+
+.jarvis-glint {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: jarvis-glint calc(8s * var(--jarvis-tempo)) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.jarvis-glint-hover {
+  animation: none;
+}
+
+.jarvis-orb:hover .jarvis-glint-hover,
+.jarvis-orb[data-gesture='wave'] .jarvis-glint-hover,
+.jarvis-orb[data-gesture='cool'] .jarvis-glint-hover,
+.jarvis-orb[data-gesture='highfive'] .jarvis-glint-hover,
+.jarvis-orb[data-gesture='thumbsup'] .jarvis-glint-hover {
+  animation: jarvis-glint-hover 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1;
+}
+
+.jarvis-scan {
+  fill: color-mix(in oklab, var(--primary) 82%, #fff);
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0 3px var(--primary));
+}
+
+.jarvis-mouth,
+.jarvis-mouth-open {
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s linear;
+}
+
+.jarvis-mouth {
+  stroke: color-mix(in oklab, var(--primary) 15%, #04120b);
+  stroke-width: 2.6;
+  opacity: 0.92;
+}
+
+.jarvis-mouth-open {
+  fill: color-mix(in oklab, var(--primary) 12%, #04120b);
+  opacity: 0;
+}
+
+/* Hands and the dab arm are light shapes with a dark outline so they read
+   against the lit core wherever a gesture puts them. */
+.jarvis-hand {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 calc(var(--jarvis-size) * 0.025) color-mix(in oklab, var(--primary) 70%, transparent));
+}
+
+.jarvis-dab-arm {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 96% 50%;
+  filter: drop-shadow(0 0 calc(var(--jarvis-size) * 0.025) color-mix(in oklab, var(--primary) 60%, transparent));
+}
+
+.jarvis-hand-edge,
+.jarvis-dab-arm-edge {
+  fill: color-mix(in oklab, var(--primary) 20%, #04120b);
+  stroke: color-mix(in oklab, var(--primary) 20%, #04120b);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.jarvis-hand-body,
+.jarvis-dab-arm-body {
+  fill: color-mix(in oklab, var(--primary) 34%, white);
+}
+
+.jarvis-hand-shine {
+  fill: #ffffff;
+  opacity: 0.5;
+}
+
+/* Hover: the mascot peers over its visor and cocks a brow, like it noticed you. */
+.jarvis-orb:hover .jarvis-visor {
+  transform: translateY(1.2px) scale(0.985);
+}
+
+.jarvis-orb:hover .jarvis-brow-right {
+  transform: translateY(-1.6px) rotate(-3deg);
+}
+
+.jarvis-orb:hover .jarvis-mouth {
+  transform: translateY(0.4px) scaleX(1.08);
+}
+
+/* Thinking: brows knit and a scan line sweeps the visor. */
+.jarvis-orb[data-state='thinking'] .jarvis-face-idle {
+  animation-duration: calc(4.6s * var(--jarvis-tempo));
+}
+
+.jarvis-orb[data-state='thinking'] .jarvis-brow-left {
+  transform: translateY(1px) rotate(5deg);
+}
+
+.jarvis-orb[data-state='thinking'] .jarvis-brow-right {
+  transform: translateY(1px) rotate(-5deg);
+}
+
+.jarvis-orb[data-state='thinking'] .jarvis-scan {
+  opacity: 0.9;
+  animation: jarvis-shades-scan 1.5s ease-in-out infinite;
+}
+
+/* --- Idle beats ---------------------------------------------------------- */
+
+/* Acknowledging nod. */
+.jarvis-orb[data-gesture='nod'] .jarvis-head {
+  animation: jarvis-head-nod 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='nod'] .jarvis-mouth {
+  transform: translateY(0.3px) scaleX(1.05);
+}
+
+/* Curious scan of the visor with knit brows. */
+.jarvis-orb[data-gesture='scan'] .jarvis-scan {
+  animation: jarvis-shades-scan 1.6s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='scan'] .jarvis-brow-left {
+  transform: translateY(0.8px) rotate(4deg);
+}
+
+.jarvis-orb[data-gesture='scan'] .jarvis-brow-right {
+  transform: translateY(0.8px) rotate(-4deg);
+}
+
+/* Cool: tips its head and lets the visor catch the light. */
+.jarvis-orb[data-gesture='cool'] .jarvis-head {
+  animation: jarvis-head-cool 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='cool'] .jarvis-brow-right {
+  transform: translateY(-2.2px) rotate(-5deg);
+}
+
+.jarvis-orb[data-gesture='cool'] .jarvis-mouth {
+  transform: translateY(0.4px) scaleX(1.12) scaleY(1.12);
+}
+
+/* Wink: one eye shuts and the head cocks. */
+.jarvis-orb[data-gesture='wink'] .jarvis-head {
+  animation: jarvis-head-wink 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='wink'] .jarvis-eye-right {
+  transform: scaleY(0.12);
+}
+
+.jarvis-orb[data-gesture='wink'] .jarvis-brow-right {
+  transform: translateY(-1.4px) rotate(-6deg);
+}
+
+.jarvis-orb[data-gesture='wink'] .jarvis-mouth {
+  transform: scaleX(1.12) scaleY(1.1);
+}
+
+/* Thinking: eyes drift to the corner, a brow lifts, the hand comes to the chin. */
+.jarvis-orb[data-gesture='think'] .jarvis-head {
+  animation: jarvis-head-think 1.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='think'] .jarvis-eyes {
+  transform: translate(4.4px, -3.2px);
+}
+
+.jarvis-orb[data-gesture='think'] .jarvis-brow-left {
+  transform: translateY(1px) rotate(4deg);
+}
+
+.jarvis-orb[data-gesture='think'] .jarvis-brow-right {
+  transform: translateY(-2.4px) rotate(-6deg);
+}
+
+.jarvis-orb[data-gesture='think'] .jarvis-mouth {
+  transform: scaleX(0.86) scaleY(0.72);
+}
+
+.jarvis-orb[data-gesture='think'] .jarvis-hand-right {
+  animation: jarvis-hand-chin 1.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Yoo: the head bounces up off its chin twice - the casual head-nod hello. */
+.jarvis-orb[data-gesture='yoo'] .jarvis-head {
+  animation: jarvis-head-yoo 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='yoo'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='yoo'] .jarvis-brow-right {
+  transform: translateY(-2.4px);
+}
+
+.jarvis-orb[data-gesture='yoo'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='yoo'] .jarvis-mouth-open {
+  opacity: 1;
+}
+
+.jarvis-orb[data-gesture='yoo'] .jarvis-hand-right {
+  animation: jarvis-hand-yoo 1.3s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* --- Bigger numbers ------------------------------------------------------ */
+
+/* Wave: a nod and a raised hand at the edge of the sphere. */
+.jarvis-orb[data-gesture='wave'] .jarvis-head {
+  animation: jarvis-head-nod 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='wave'] .jarvis-brow-right {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+.jarvis-orb[data-gesture='wave'] .jarvis-mouth {
+  transform: scaleX(1.1) scaleY(1.15);
+}
+
+.jarvis-orb[data-gesture='wave'] .jarvis-hand-right {
+  animation: jarvis-hand-wave 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* Dab: the arm swings across the visor and the head ducks into it. */
+.jarvis-orb[data-gesture='dab'] .jarvis-head {
+  animation: jarvis-head-dab 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='dab'] .jarvis-dab-arm {
+  animation: jarvis-dab-arm 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='dab'] .jarvis-hand-left {
+  animation: jarvis-hand-dab 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* High five: the palm comes up, knocks the air, and the head rocks back. */
+.jarvis-orb[data-gesture='highfive'] .jarvis-head {
+  animation: jarvis-head-highfive 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='highfive'] .jarvis-eye {
+  transform: scale(1.12);
+}
+
+.jarvis-orb[data-gesture='highfive'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='highfive'] .jarvis-mouth-open {
+  opacity: 1;
+  transform: scaleX(0.9) scaleY(0.8);
+}
+
+.jarvis-orb[data-gesture='highfive'] .jarvis-hand-right {
+  animation: jarvis-hand-highfive 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* Dance: shoulders and both hands bounce to a beat only it can hear. */
+.jarvis-orb[data-gesture='dance'] .jarvis-head {
+  animation: jarvis-head-dance 0.6s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='dance'] .jarvis-eye {
+  transform: scaleY(0.14);
+}
+
+.jarvis-orb[data-gesture='dance'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='dance'] .jarvis-mouth-open {
+  opacity: 1;
+  transform: scaleX(1.15);
+}
+
+.jarvis-orb[data-gesture='dance'] .jarvis-hand-right {
+  animation: jarvis-hand-groove 0.6s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='dance'] .jarvis-hand-left {
+  animation: jarvis-hand-groove 0.6s ease-in-out 4;
+  animation-delay: -0.3s;
+}
+
+/* Coding: the laptop swings out from behind, flips open and gets typed on. */
+.jarvis-orb[data-gesture='code'] .jarvis-head {
+  animation: jarvis-head-code 3.3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-eyes {
+  animation: jarvis-eyes-code 3.3s steps(1, end) 1;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-brow-left {
+  transform: translateY(1px) rotate(4deg);
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-brow-right {
+  transform: translateY(1px) rotate(-4deg);
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-mouth {
+  transform: scaleX(0.9) scaleY(0.82);
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-hand-right {
+  animation: jarvis-hand-type 0.4s linear 4 1.2s;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-hand-left {
+  animation: jarvis-hand-type-left 0.4s linear 4 1.2s;
+}
+
+/* Laugh: the head bounces, eyes squeeze shut, a hand comes up to the smile. */
+.jarvis-orb[data-gesture='laugh'] .jarvis-head {
+  animation: jarvis-head-laugh 1.6s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-eye {
+  transform: scaleY(0.14);
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-brow-left {
+  transform: translateY(-2.4px) rotate(6deg);
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-brow-right {
+  transform: translateY(-2.6px) rotate(-6deg);
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-mouth-open {
+  opacity: 1;
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-hand-right {
+  animation: jarvis-hand-laugh 1.6s ease-in-out 1;
+}
+
+/* Shrug: both palms come up, the head tilts, the mouth flattens into a line. */
+.jarvis-orb[data-gesture='shrug'] .jarvis-head {
+  animation: jarvis-head-shrug 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='shrug'] .jarvis-brow-left {
+  transform: translateY(-1.6px) rotate(6deg);
+}
+
+.jarvis-orb[data-gesture='shrug'] .jarvis-brow-right {
+  transform: translateY(-1.6px) rotate(-6deg);
+}
+
+.jarvis-orb[data-gesture='shrug'] .jarvis-mouth {
+  transform: scaleX(0.96) scaleY(0.18);
+}
+
+.jarvis-orb[data-gesture='shrug'] .jarvis-hand-right,
+.jarvis-orb[data-gesture='shrug'] .jarvis-hand-left {
+  animation: jarvis-hand-shrug 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Thumbs up: the hand rolls upright, one eye squints, the smile widens. */
+.jarvis-orb[data-gesture='thumbsup'] .jarvis-head {
+  animation: jarvis-head-thumbsup 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='thumbsup'] .jarvis-eye-left {
+  transform: scaleY(0.16);
+}
+
+.jarvis-orb[data-gesture='thumbsup'] .jarvis-mouth {
+  transform: scaleX(1.14) scaleY(1.15);
+}
+
+.jarvis-orb[data-gesture='thumbsup'] .jarvis-hand-right {
+  animation: jarvis-hand-thumbsup 1.5s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* Doze: eyes close and the head sinks, then it jerks back awake. */
+.jarvis-orb[data-gesture='doze'] .jarvis-head {
+  animation: jarvis-head-doze 2.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='doze'] .jarvis-eye {
+  animation: jarvis-eye-doze 2.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='doze'] .jarvis-brow-left {
+  transform: translateY(1.4px) rotate(4deg);
+}
+
+.jarvis-orb[data-gesture='doze'] .jarvis-brow-right {
+  transform: translateY(1.4px) rotate(-4deg);
+}
+
+.jarvis-orb[data-gesture='doze'] .jarvis-mouth {
+  transform: scaleX(0.86) scaleY(0.72);
+}
+
+/* Tickle: scrubbing the cursor over it sets off a squirm and a laugh. */
+.jarvis-orb[data-gesture='tickle'] .jarvis-head {
+  animation: jarvis-head-tickle 1.1s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-brow-left {
+  transform: translateY(-2.6px) rotate(7deg);
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-brow-right {
+  transform: translateY(-2.8px) rotate(-7deg);
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-eye {
+  transform: scaleY(0.2);
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-visor {
+  transform: translateY(0.8px) scaleY(0.94);
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-mouth-open {
+  opacity: 1;
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-hand-right {
+  animation: jarvis-hand-tickle 1.1s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+@keyframes jarvis-face-idle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate(1.4px, -0.6px) rotate(1.4deg);
+  }
+  36% {
+    transform: translate(-1.2px, 0.4px) rotate(-1.6deg);
+  }
+  54% {
+    transform: translate(0.6px, -0.8px) rotate(0.8deg);
+  }
+  72% {
+    transform: translate(-1.6px, 0.6px) rotate(-1.2deg);
+  }
+}
+
+@keyframes jarvis-glint {
+  0%,
+  70% {
+    opacity: 0;
+    transform: translateX(-34px) skewX(-18deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translateX(-34px) skewX(-18deg);
+  }
+  86% {
+    opacity: 1;
+    transform: translateX(118px) skewX(-18deg);
+  }
+  89%,
+  100% {
+    opacity: 0;
+    transform: translateX(118px) skewX(-18deg);
+  }
+}
+
+@keyframes jarvis-glint-hover {
+  0% {
+    opacity: 0;
+    transform: translateX(-34px) skewX(-18deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translateX(-34px) skewX(-18deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(118px) skewX(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(118px) skewX(-18deg);
+  }
+}
+
+@keyframes jarvis-shades-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  15% {
+    opacity: 0.9;
+    transform: translateX(24px);
+  }
+  85% {
+    opacity: 0.9;
+    transform: translateX(74px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(76px);
+  }
+}
+
+@keyframes jarvis-head-nod {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  14% {
+    transform: translateY(3px) rotate(7deg);
+  }
+  28% {
+    transform: translateY(-1.2px) rotate(-3deg);
+  }
+  42% {
+    transform: translateY(2.4px) rotate(6deg);
+  }
+  58% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  72% {
+    transform: translateY(0.8px) rotate(2.5deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-yoo {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate(0, -4.2px) rotate(-11deg);
+  }
+  26% {
+    transform: translate(0, 1.4px) rotate(3deg);
+  }
+  44% {
+    transform: translate(0, -3.6px) rotate(-10deg);
+  }
+  60% {
+    transform: translate(0, 0.8px) rotate(2.5deg);
+  }
+  78% {
+    transform: translate(0, -1px) rotate(-2.5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-dab {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate(-4.4px, 3.8px) rotate(-18deg);
+  }
+  28% {
+    transform: translate(-5px, 4.6px) rotate(-22deg);
+  }
+  46% {
+    transform: translate(-4.4px, 3.8px) rotate(-18deg);
+  }
+  62% {
+    transform: translate(-5px, 4.6px) rotate(-22deg);
+  }
+  80% {
+    transform: translate(-1.6px, 1.2px) rotate(-6deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-highfive {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  16% {
+    transform: translate(-1.4px, 1.8px) rotate(5deg);
+  }
+  34% {
+    transform: translate(0.8px, -2.2px) rotate(-5deg);
+  }
+  46% {
+    transform: translate(-1px, 1px) rotate(3deg);
+  }
+  62% {
+    transform: translate(0, -1px) rotate(-2.5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-dance {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate(-2.8px, -1.6px) rotate(-12deg);
+  }
+  25% {
+    transform: translate(0, 1.2px) rotate(0deg);
+  }
+  37% {
+    transform: translate(2.8px, -1.6px) rotate(12deg);
+  }
+  50% {
+    transform: translate(0, 1.2px) rotate(0deg);
+  }
+  62% {
+    transform: translate(-2.8px, -1.6px) rotate(-12deg);
+  }
+  75% {
+    transform: translate(0, 1.2px) rotate(0deg);
+  }
+  87% {
+    transform: translate(2.8px, -1.6px) rotate(12deg);
+  }
+}
+
+@keyframes jarvis-head-code {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate(0, 1.6px) rotate(-3.5deg);
+  }
+  52% {
+    transform: translate(0, 2.2px) rotate(3deg);
+  }
+  80% {
+    transform: translate(0, 1.2px) rotate(-2deg);
+  }
+}
+
+@keyframes jarvis-head-laugh {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate(0, -3px) rotate(-6deg);
+  }
+  22% {
+    transform: translate(0, 2.2px) rotate(6deg);
+  }
+  34% {
+    transform: translate(0, -2.8px) rotate(-6deg);
+  }
+  46% {
+    transform: translate(0, 2px) rotate(5.5deg);
+  }
+  58% {
+    transform: translate(0, -2px) rotate(-4deg);
+  }
+  72% {
+    transform: translate(0, 1px) rotate(2.5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-cool {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  22% {
+    transform: translate(0, 1.6px) rotate(-9deg);
+  }
+  55% {
+    transform: translate(0, 0.8px) rotate(-8deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-wink {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  26% {
+    transform: translate(-1.8px, -0.6px) rotate(-9deg);
+  }
+  66% {
+    transform: translate(-2.4px, -0.8px) rotate(-10deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-shrug {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  24% {
+    transform: translate(0, -2.4px) rotate(-8deg);
+  }
+  56% {
+    transform: translate(0, -3px) rotate(-9deg);
+  }
+  82% {
+    transform: translate(0, -1px) rotate(-3deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-think {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  24% {
+    transform: translate(2px, 0.8px) rotate(10deg);
+  }
+  72% {
+    transform: translate(2.4px, 0.8px) rotate(11deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-thumbsup {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate(0, -1.2px) rotate(-6deg);
+  }
+  74% {
+    transform: translate(0, -1.6px) rotate(-8deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-doze {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate(0, 1.6px) rotate(4deg);
+  }
+  44% {
+    transform: translate(0, 4.4px) rotate(12deg);
+  }
+  58% {
+    transform: translate(0, 5px) rotate(13deg);
+  }
+  68% {
+    transform: translate(0, -3.2px) rotate(-6deg);
+  }
+  80% {
+    transform: translate(0, 0.8px) rotate(1.5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-tickle {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate(-2.6px, 1px) rotate(-10deg);
+  }
+  22% {
+    transform: translate(2.6px, -0.6px) rotate(10deg);
+  }
+  34% {
+    transform: translate(-2.2px, 0.8px) rotate(-9deg);
+  }
+  46% {
+    transform: translate(2.2px, -0.8px) rotate(9deg);
+  }
+  58% {
+    transform: translate(-1.6px, 0.6px) rotate(-6.5deg);
+  }
+  70% {
+    transform: translate(1.6px, -0.4px) rotate(6.5deg);
+  }
+  82% {
+    transform: translate(-0.8px, 0.3px) rotate(-3deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-eye-doze {
+  0% {
+    transform: scaleY(1);
+  }
+  14%,
+  60% {
+    transform: scaleY(0.08);
+  }
+  68% {
+    transform: scaleY(1.15);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes jarvis-eyes-code {
+  0% {
+    transform: translate(-4px, 3px);
+  }
+  22% {
+    transform: translate(-4px, 3px);
+  }
+  23% {
+    transform: translate(4px, 3px);
+  }
+  42% {
+    transform: translate(4px, 3px);
+  }
+  43% {
+    transform: translate(4px, 3.8px);
+  }
+  60% {
+    transform: translate(4px, 3.8px);
+  }
+  61% {
+    transform: translate(-4px, 3.8px);
+  }
+  78% {
+    transform: translate(-4px, 3.8px);
+  }
+  79% {
+    transform: translate(-3px, 2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes jarvis-hand-wave {
+  0% {
+    opacity: 0;
+    transform: translate(8px, 15px) rotate(14deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  24% {
+    transform: translate(0, 0) rotate(11deg);
+  }
+  36% {
+    transform: translate(0, 0) rotate(-13deg);
+  }
+  48% {
+    transform: translate(0, 0) rotate(11deg);
+  }
+  60% {
+    transform: translate(0, 0) rotate(-11deg);
+  }
+  72% {
+    transform: translate(0, 0) rotate(8deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, 15px) rotate(12deg);
+  }
+}
+
+@keyframes jarvis-hand-yoo {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 14px) rotate(22deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(0, -2px) rotate(-16deg);
+  }
+  30% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  46% {
+    transform: translate(0, -2px) rotate(-16deg);
+  }
+  62% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(0, -1px) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, 14px) rotate(18deg);
+  }
+}
+
+@keyframes jarvis-hand-dab {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 10px) rotate(18deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(2px, -3px) rotate(74deg);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(2px, -4px) rotate(80deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(2px, -3px) rotate(74deg);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(2px, -4px) rotate(80deg);
+  }
+  84% {
+    opacity: 0;
+    transform: translate(6px, 8px) rotate(24deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, 10px) rotate(18deg);
+  }
+}
+
+@keyframes jarvis-hand-highfive {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 16px) scale(0.8) rotate(10deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(0, 2px) scale(1) rotate(-6deg);
+  }
+  34% {
+    transform: translate(0, -2px) scale(1.14) rotate(-10deg);
+  }
+  44% {
+    transform: translate(0, 0) scale(1.02) rotate(-4deg);
+  }
+  54% {
+    transform: translate(0, -1px) scale(1.1) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, 16px) scale(0.8) rotate(10deg);
+  }
+}
+
+@keyframes jarvis-hand-groove {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 2px) rotate(-18deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-1px, -5px) rotate(18deg);
+  }
+}
+
+@keyframes jarvis-hand-type {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-11px, 8px) scale(0.72) rotate(-6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-11px, 11px) scale(0.72) rotate(-1deg);
+  }
+}
+
+@keyframes jarvis-hand-type-left {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-11px, 11px) scale(0.72) rotate(-1deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-11px, 8px) scale(0.72) rotate(-6deg);
+  }
+}
+
+@keyframes jarvis-hand-laugh {
+  0% {
+    opacity: 0;
+    transform: translate(4px, 12px) scale(0.9) rotate(12deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-8px, -5px) scale(0.76) rotate(-20deg);
+  }
+  26% {
+    transform: translate(-8px, -7px) scale(0.76) rotate(-14deg);
+  }
+  38% {
+    transform: translate(-8px, -4px) scale(0.76) rotate(-22deg);
+  }
+  50% {
+    transform: translate(-8px, -7px) scale(0.76) rotate(-14deg);
+  }
+  62% {
+    transform: translate(-8px, -4px) scale(0.76) rotate(-22deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-8px, -6px) scale(0.76) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 12px) scale(0.9) rotate(12deg);
+  }
+}
+
+@keyframes jarvis-hand-chin {
+  0% {
+    opacity: 0;
+    transform: translate(4px, 12px) scale(0.8) rotate(12deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-11px, -9px) scale(0.74) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-11px, -10px) scale(0.74) rotate(-2deg);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(-10px, -8px) scale(0.74) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 12px) scale(0.8) rotate(12deg);
+  }
+}
+
+@keyframes jarvis-hand-shrug {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(5px, 1px) rotate(38deg);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(5px, -1px) rotate(42deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(5px, 3px) rotate(34deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 14px) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-hand-thumbsup {
+  0% {
+    opacity: 0;
+    transform: translate(4px, 14px) scale(0.9) rotate(30deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-4px, 2px) scale(1) rotate(-84deg);
+  }
+  34% {
+    transform: translate(-4px, 0) scale(1.06) rotate(-90deg);
+  }
+  52% {
+    transform: translate(-4px, 1px) scale(1) rotate(-84deg);
+  }
+  70% {
+    transform: translate(-4px, 0) scale(1.04) rotate(-90deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-4px, 2px) scale(1) rotate(-84deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 14px) scale(0.9) rotate(30deg);
+  }
+}
+
+@keyframes jarvis-hand-tickle {
+  0% {
+    opacity: 0;
+    transform: translate(8px, 15px) rotate(14deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-4px, -4px) rotate(-14deg);
+  }
+  22% {
+    transform: translate(-2px, -6px) rotate(12deg);
+  }
+  34% {
+    transform: translate(-5px, -3px) rotate(-12deg);
+  }
+  46% {
+    transform: translate(-2px, -6px) rotate(10deg);
+  }
+  58% {
+    transform: translate(-5px, -4px) rotate(-10deg);
+  }
+  70% {
+    transform: translate(-2px, -5px) rotate(8deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-3px, -2px) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, 15px) rotate(12deg);
+  }
+}
+
+@keyframes jarvis-dab-arm {
+  0% {
+    opacity: 0;
+    transform: translate(22px, 2px) rotate(10deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(2px, 0) rotate(-12deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-15deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(2px, 0) rotate(-12deg);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-15deg);
+  }
+  84% {
+    opacity: 0;
+    transform: translate(20px, 2px) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, 2px) rotate(10deg);
+  }
+}
+
+.jarvis-orb[data-state='speaking'] .jarvis-core {
+  filter: brightness(0.55);
+}
+
+.jarvis-voice {
+  inset: 28%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9%;
+}
+
+.jarvis-voice > span {
+  position: static;
+  width: 9%;
+  height: 62%;
+  border-radius: 9999px;
+  background: linear-gradient(to top, color-mix(in oklab, var(--primary) 78%, black), #ffffff);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--primary) 65%, transparent);
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+.jarvis-voice > span:nth-child(2) {
+  animation-delay: 0.12s;
+  height: 88%;
+}
+
+.jarvis-voice > span:nth-child(3) {
+  animation-delay: 0.26s;
+  height: 100%;
+}
+
+.jarvis-voice > span:nth-child(4) {
+  animation-delay: 0.4s;
+  height: 76%;
+}
+
+.jarvis-voice > span:nth-child(5) {
+  animation-delay: 0.54s;
+  height: 54%;
+}
+
+/* --- Gesture staging ------------------------------------------------------
+   Every beat moves the lit core that carries the face, and the showy ones
+   nudge the whole shell, so a gesture reads from the 48px widget orb up to the
+   196px concierge orb instead of only inside the small face. */
+
+.jarvis-orb[data-gesture='nod'] .jarvis-core {
+  animation: jarvis-core-nod 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='scan'] .jarvis-core {
+  animation: jarvis-core-scan 1.6s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='cool'] .jarvis-core {
+  animation: jarvis-core-cool 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='wink'] .jarvis-core {
+  animation: jarvis-core-wink 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='think'] .jarvis-core {
+  animation: jarvis-core-think 1.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='yoo'] .jarvis-core {
+  animation: jarvis-core-yoo 1.3s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-core {
+  animation: jarvis-core-laugh 1.7s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='laugh'] .jarvis-sphere {
+  animation: jarvis-sphere-laugh 1.7s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='wave'] .jarvis-core {
+  animation: jarvis-core-wave 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='dab'] .jarvis-core {
+  animation: jarvis-core-dab 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='highfive'] .jarvis-core {
+  animation: jarvis-core-highfive 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='dance'] .jarvis-core {
+  animation: jarvis-core-dance 0.6s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-core {
+  animation: jarvis-core-code 3.3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='shrug'] .jarvis-core {
+  animation: jarvis-core-shrug 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='thumbsup'] .jarvis-core {
+  animation: jarvis-core-thumbsup 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='doze'] .jarvis-core {
+  animation: jarvis-core-doze 2.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='tickle'] .jarvis-core {
+  animation: jarvis-core-tickle 1.1s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='peek'] .jarvis-core {
+  animation: jarvis-core-peek 2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-core {
+  animation: jarvis-core-hop 1.6s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-sphere {
+  animation: jarvis-sphere-hop 1.6s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='roll'] .jarvis-core {
+  animation: jarvis-core-roll 1.8s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='stretch'] .jarvis-core {
+  animation: jarvis-core-stretch 2.1s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='hum'] .jarvis-core {
+  animation: jarvis-core-hum 2.3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-core {
+  animation: jarvis-core-spark 1.7s ease-in-out 1;
+}
+
+/* Peek: leans out to one side, then the other, like checking who is there. */
+.jarvis-orb[data-gesture='peek'] .jarvis-head {
+  animation: jarvis-head-peek 2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='peek'] .jarvis-eyes {
+  animation: jarvis-eyes-peek 2s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='peek'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='peek'] .jarvis-brow-right {
+  transform: translateY(-2.6px);
+}
+
+.jarvis-orb[data-gesture='peek'] .jarvis-mouth {
+  transform: scaleX(0.78) scaleY(0.9);
+}
+
+/* Hop: squash, jump, land. Both hands come up on the way. */
+.jarvis-orb[data-gesture='hop'] .jarvis-head {
+  animation: jarvis-head-hop 1.6s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-eye {
+  transform: scale(1.12);
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='hop'] .jarvis-brow-right {
+  transform: translateY(-3px);
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-mouth-open {
+  opacity: 1;
+  transform: scaleX(1.08);
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-hand-right,
+.jarvis-orb[data-gesture='hop'] .jarvis-hand-left {
+  animation: jarvis-hand-hop 1.6s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+.jarvis-orb[data-gesture='hop'] .jarvis-hand-left {
+  animation-delay: -0.06s;
+}
+
+/* Roll: the eyes travel a full circle while the head hangs back. */
+.jarvis-orb[data-gesture='roll'] .jarvis-head {
+  animation: jarvis-head-roll 1.8s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='roll'] .jarvis-eyes {
+  animation: jarvis-eyes-roll 1.6s cubic-bezier(0.45, 0, 0.55, 1) 1;
+}
+
+.jarvis-orb[data-gesture='roll'] .jarvis-brow-left {
+  transform: translateY(-2.4px) rotate(3deg);
+}
+
+.jarvis-orb[data-gesture='roll'] .jarvis-brow-right {
+  transform: translateY(-2.4px) rotate(-3deg);
+}
+
+.jarvis-orb[data-gesture='roll'] .jarvis-mouth {
+  transform: scaleX(0.92) scaleY(0.72);
+}
+
+/* Stretch: squashes down, reaches up tall, and settles. */
+.jarvis-orb[data-gesture='stretch'] .jarvis-head {
+  animation: jarvis-head-stretch 2.1s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='stretch'] .jarvis-eye {
+  animation: jarvis-eye-stretch 2.1s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='stretch'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='stretch'] .jarvis-brow-right {
+  transform: translateY(-2px);
+}
+
+.jarvis-orb[data-gesture='stretch'] .jarvis-mouth {
+  animation: jarvis-mouth-stretch 2.1s ease-in-out 1;
+}
+
+/* Hum: sways with closed eyes while the mouth opens and closes to the tune. */
+.jarvis-orb[data-gesture='hum'] .jarvis-head {
+  animation: jarvis-head-hum 2.3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='hum'] .jarvis-eye {
+  transform: scaleY(0.16);
+}
+
+.jarvis-orb[data-gesture='hum'] .jarvis-brow-left {
+  transform: translateY(-1.6px) rotate(4deg);
+}
+
+.jarvis-orb[data-gesture='hum'] .jarvis-brow-right {
+  transform: translateY(-1.6px) rotate(-4deg);
+}
+
+.jarvis-orb[data-gesture='hum'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='hum'] .jarvis-mouth-open {
+  opacity: 1;
+  transform-origin: 50% 35%;
+  animation: jarvis-mouth-hum 0.575s ease-in-out 4;
+}
+
+/* Spark: a quick power-up pulse - core flares, aura blooms, visor glints. */
+.jarvis-orb[data-gesture='spark'] .jarvis-aura {
+  animation: jarvis-aura-spark 1.7s ease-out 1;
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-core-halo {
+  animation: jarvis-core-halo-spark 1.7s ease-out 1;
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-core-band {
+  animation: orbit 0.85s linear 2;
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-eye {
+  transform: scale(1.16);
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='spark'] .jarvis-brow-right {
+  transform: translateY(-3.2px);
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-mouth-open {
+  opacity: 1;
+  animation: jarvis-mouth-spark 1.7s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='spark'] .jarvis-glint-hover,
+.jarvis-orb[data-gesture='hop'] .jarvis-glint-hover,
+.jarvis-orb[data-gesture='peek'] .jarvis-glint-hover {
+  animation: jarvis-glint-hover 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1;
+}
+
+@keyframes jarvis-core-nod {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(8%) scale(0.97, 0.99);
+  }
+  40% {
+    transform: translateY(-1%) scale(1);
+  }
+  60% {
+    transform: translateY(6%) scale(0.98);
+  }
+  78% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jarvis-core-scan {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  22%,
+  44% {
+    transform: translate(-6%, 0) rotate(-4deg) scale(1.02);
+  }
+  58%,
+  80% {
+    transform: translate(6%, 0) rotate(4deg) scale(1.02);
+  }
+}
+
+@keyframes jarvis-core-cool {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+  24% {
+    transform: rotate(-10deg) translateY(-2%) scale(1.07);
+  }
+  70% {
+    transform: rotate(-9deg) translateY(-2%) scale(1.06);
+  }
+  86% {
+    transform: rotate(2deg) translateY(0) scale(1.01);
+  }
+}
+
+@keyframes jarvis-core-wink {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  26% {
+    transform: scale(1.1) rotate(-6deg);
+  }
+  60% {
+    transform: scale(1.06) rotate(-5deg);
+  }
+  82% {
+    transform: scale(1.02) rotate(2deg);
+  }
+}
+
+@keyframes jarvis-core-think {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  24% {
+    transform: translate(6%, -3%) rotate(6deg) scale(0.98);
+  }
+  76% {
+    transform: translate(7%, -3%) rotate(7deg) scale(0.98);
+  }
+}
+
+@keyframes jarvis-core-yoo {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  14% {
+    transform: translateY(-13%) scale(1.04);
+  }
+  28% {
+    transform: translateY(2%) scale(0.97);
+  }
+  44% {
+    transform: translateY(-10%) scale(1.03);
+  }
+  60% {
+    transform: translateY(1%) scale(0.99);
+  }
+  76% {
+    transform: translateY(-3%) scale(1);
+  }
+}
+
+@keyframes jarvis-core-laugh {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  10% {
+    transform: translateY(-10%) scale(1.02, 1.06);
+  }
+  20% {
+    transform: translateY(3%) scale(1.06, 0.94);
+  }
+  31% {
+    transform: translateY(-9%) scale(1.02, 1.05);
+  }
+  42% {
+    transform: translateY(3%) scale(1.06, 0.94);
+  }
+  54% {
+    transform: translateY(-8%) scale(1.01, 1.04);
+  }
+  66% {
+    transform: translateY(2.5%) scale(1.05, 0.95);
+  }
+  80% {
+    transform: translateY(-2.5%) scale(1, 1.01);
+  }
+}
+
+@keyframes jarvis-sphere-laugh {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  12%,
+  36%,
+  60% {
+    transform: translateY(-3%) scale(1.02);
+  }
+  24%,
+  48%,
+  72% {
+    transform: translateY(1.5%) scale(0.99);
+  }
+  86% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jarvis-core-wave {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(5deg) scale(1.03);
+  }
+  55% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+  80% {
+    transform: rotate(2deg) scale(1.01);
+  }
+}
+
+@keyframes jarvis-core-dab {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  14% {
+    transform: translate(-9%, 6%) rotate(-17deg);
+  }
+  30% {
+    transform: translate(-10%, 7%) rotate(-20deg);
+  }
+  50% {
+    transform: translate(-9%, 6%) rotate(-17deg);
+  }
+  66% {
+    transform: translate(-10%, 7%) rotate(-20deg);
+  }
+  84% {
+    transform: translate(-2%, 1.5%) rotate(-5deg);
+  }
+}
+
+@keyframes jarvis-core-highfive {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  16% {
+    transform: translate(2%, 5%) scale(0.96);
+  }
+  34% {
+    transform: translate(3%, -8%) scale(1.07);
+  }
+  46% {
+    transform: translate(0, 2%) scale(0.98);
+  }
+  60% {
+    transform: translate(0, -4%) scale(1.03);
+  }
+  78% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes jarvis-core-dance {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  12% {
+    transform: translate(-9%, -6%) rotate(-9deg) scale(1.03);
+  }
+  25% {
+    transform: translate(0, 3%) rotate(0deg) scale(0.97);
+  }
+  37% {
+    transform: translate(9%, -6%) rotate(9deg) scale(1.03);
+  }
+  50% {
+    transform: translate(0, 3%) rotate(0deg) scale(0.97);
+  }
+  62% {
+    transform: translate(-9%, -6%) rotate(-9deg) scale(1.03);
+  }
+  75% {
+    transform: translate(0, 3%) rotate(0deg) scale(0.97);
+  }
+  87% {
+    transform: translate(9%, -6%) rotate(9deg) scale(1.03);
+  }
+}
+
+@keyframes jarvis-core-code {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  22% {
+    transform: translateY(2%) scale(0.995);
+  }
+  48% {
+    transform: translateY(3%) scale(0.99);
+  }
+  74% {
+    transform: translateY(2%) scale(0.995);
+  }
+}
+
+@keyframes jarvis-core-shrug {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  24% {
+    transform: translateY(-8%) rotate(-4deg) scale(1.03);
+  }
+  58% {
+    transform: translateY(-9%) rotate(-5deg) scale(1.03);
+  }
+  82% {
+    transform: translateY(-3%) rotate(-1.5deg) scale(1);
+  }
+}
+
+@keyframes jarvis-core-thumbsup {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-8%) rotate(-4deg) scale(1.07);
+  }
+  44% {
+    transform: translateY(-6%) rotate(-2.5deg) scale(1.05);
+  }
+  70% {
+    transform: translateY(-8%) rotate(-4deg) scale(1.06);
+  }
+  86% {
+    transform: translateY(-4%) rotate(-1.5deg) scale(1.03);
+  }
+}
+
+@keyframes jarvis-core-doze {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(4%) rotate(4deg) scale(0.985);
+  }
+  48% {
+    transform: translateY(10%) rotate(11deg) scale(0.95);
+  }
+  60% {
+    transform: translateY(11%) rotate(12deg) scale(0.945);
+  }
+  70% {
+    transform: translateY(-7%) rotate(-5deg) scale(1.06);
+  }
+  82% {
+    transform: translateY(1.5%) rotate(1.5deg) scale(0.99);
+  }
+}
+
+@keyframes jarvis-core-tickle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  12% {
+    transform: translate(-8%, 1%) rotate(-7deg) scale(1.03);
+  }
+  24% {
+    transform: translate(8%, -1%) rotate(7deg) scale(1.03);
+  }
+  36% {
+    transform: translate(-7%, 1%) rotate(-6deg) scale(1.02);
+  }
+  48% {
+    transform: translate(7%, -1%) rotate(6deg) scale(1.02);
+  }
+  60% {
+    transform: translate(-6%, 0.5%) rotate(-5deg);
+  }
+  72% {
+    transform: translate(6%, -0.5%) rotate(5deg);
+  }
+  84% {
+    transform: translate(-2.5%, 0) rotate(-2deg);
+  }
+}
+
+@keyframes jarvis-core-peek {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  14% {
+    transform: translate(-12%, 1%) rotate(-8deg) scale(1.02);
+  }
+  36% {
+    transform: translate(-13%, 1%) rotate(-9deg) scale(1.02);
+  }
+  48% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  64% {
+    transform: translate(12%, 1%) rotate(8deg) scale(1.02);
+  }
+  86% {
+    transform: translate(13%, 1%) rotate(9deg) scale(1.02);
+  }
+}
+
+@keyframes jarvis-core-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  12% {
+    transform: translateY(8%) scale(1.1, 0.84);
+  }
+  22% {
+    transform: translateY(4%) scale(1.05, 0.94);
+  }
+  40% {
+    transform: translateY(-28%) scale(0.93, 1.1);
+  }
+  56% {
+    transform: translateY(-24%) scale(0.95, 1.07);
+  }
+  70% {
+    transform: translateY(7%) scale(1.1, 0.87);
+  }
+  82% {
+    transform: translateY(-4%) scale(0.98, 1.03);
+  }
+  92% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes jarvis-sphere-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  12% {
+    transform: translateY(3%) scale(1.03, 0.96);
+  }
+  40% {
+    transform: translateY(-6%) scale(0.98, 1.03);
+  }
+  70% {
+    transform: translateY(3%) scale(1.02, 0.97);
+  }
+  86% {
+    transform: translateY(-1%) scale(1);
+  }
+}
+
+@keyframes jarvis-core-roll {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0) scale(1);
+  }
+  22% {
+    transform: rotate(-7deg) translateX(-3%) scale(0.99);
+  }
+  50% {
+    transform: rotate(5deg) translateX(2%) scale(1);
+  }
+  78% {
+    transform: rotate(-2deg) translateX(-1%) scale(1);
+  }
+}
+
+@keyframes jarvis-core-stretch {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  16% {
+    transform: translateY(9%) scale(1.12, 0.8);
+  }
+  36%,
+  58% {
+    transform: translateY(-12%) scale(0.88, 1.24);
+  }
+  74% {
+    transform: translateY(2%) scale(1.04, 0.96);
+  }
+  88% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes jarvis-core-hum {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  16% {
+    transform: translateX(-6%) rotate(-6deg) scale(1.03);
+  }
+  33% {
+    transform: translateX(0) rotate(0deg) scale(0.98);
+  }
+  50% {
+    transform: translateX(6%) rotate(6deg) scale(1.03);
+  }
+  66% {
+    transform: translateX(0) rotate(0deg) scale(0.98);
+  }
+  83% {
+    transform: translateX(-5%) rotate(-5deg) scale(1.02);
+  }
+}
+
+@keyframes jarvis-core-spark {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.16);
+  }
+  32% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.13);
+  }
+  66% {
+    transform: scale(0.985);
+  }
+  82% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes jarvis-head-peek {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  16% {
+    transform: translate(-2px, 0.6px) rotate(-12deg);
+  }
+  38% {
+    transform: translate(-2.2px, 0.6px) rotate(-13deg);
+  }
+  50% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  66% {
+    transform: translate(2px, 0.6px) rotate(12deg);
+  }
+  88% {
+    transform: translate(2.2px, 0.6px) rotate(13deg);
+  }
+}
+
+@keyframes jarvis-eyes-peek {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  16%,
+  38% {
+    transform: translate(-5.6px, 0);
+  }
+  50% {
+    transform: translate(0, 0);
+  }
+  66%,
+  88% {
+    transform: translate(5.6px, 0);
+  }
+}
+
+@keyframes jarvis-head-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  12% {
+    transform: translateY(1.2px) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-1.6px) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(0deg);
+  }
+  82% {
+    transform: translateY(-0.6px) rotate(2deg);
+  }
+}
+
+@keyframes jarvis-hand-hop {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(6px, 14px) rotate(16deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-1px, -2px) rotate(-4deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-1px, -9px) rotate(-14deg);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(-1px, -8px) rotate(-10deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-1px, 2px) rotate(4deg);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(-1px, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-roll {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-0.8px, 1.2px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(1px, 1.6px) rotate(5deg);
+  }
+  80% {
+    transform: translate(-0.6px, 0.6px) rotate(-2deg);
+  }
+}
+
+@keyframes jarvis-eyes-roll {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(0, -3.6px);
+  }
+  24% {
+    transform: translate(4.4px, -1.4px);
+  }
+  38% {
+    transform: translate(4.6px, 2px);
+  }
+  52% {
+    transform: translate(0, 3.8px);
+  }
+  66% {
+    transform: translate(-4.6px, 2px);
+  }
+  80% {
+    transform: translate(-4.4px, -1.4px);
+  }
+  90% {
+    transform: translate(0, -3px);
+  }
+}
+
+@keyframes jarvis-head-stretch {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  16% {
+    transform: translateY(1.4px) rotate(0deg);
+  }
+  38%,
+  58% {
+    transform: translateY(-1.2px) rotate(-2deg);
+  }
+  74% {
+    transform: translateY(0.6px) rotate(1deg);
+  }
+}
+
+@keyframes jarvis-eye-stretch {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  14%,
+  56% {
+    transform: scaleY(0.1);
+  }
+  70% {
+    transform: scaleY(1.2);
+  }
+  82% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes jarvis-mouth-stretch {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  20% {
+    transform: scaleX(0.7) scaleY(1.1);
+  }
+  40%,
+  58% {
+    transform: scaleX(0.66) scaleY(1.25);
+  }
+  78% {
+    transform: scaleX(1.06) scaleY(1.1);
+  }
+}
+
+@keyframes jarvis-head-hum {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  16% {
+    transform: translate(-1.2px, -0.6px) rotate(-7deg);
+  }
+  33% {
+    transform: translate(0, 0.8px) rotate(0deg);
+  }
+  50% {
+    transform: translate(1.2px, -0.6px) rotate(7deg);
+  }
+  66% {
+    transform: translate(0, 0.8px) rotate(0deg);
+  }
+  83% {
+    transform: translate(-1px, -0.4px) rotate(-5deg);
+  }
+}
+
+@keyframes jarvis-mouth-hum {
+  0%,
+  100% {
+    transform: scale(1, 0.45);
+  }
+  50% {
+    transform: scale(1.06, 1.12);
+  }
+}
+
+@keyframes jarvis-mouth-spark {
+  0%,
+  100% {
+    transform: scale(0.9, 0.85);
+  }
+  20% {
+    transform: scale(1.12, 1.15);
+  }
+  40% {
+    transform: scale(0.96, 0.9);
+  }
+  60% {
+    transform: scale(1.08, 1.1);
+  }
+  80% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes jarvis-aura-spark {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes jarvis-core-halo-spark {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  22% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.95;
+  }
+  74% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+/* --- Props and showcase numbers ------------------------------------------
+   The orb's props live in a layer behind the face, so the hands drawn in the
+   face SVG land on top of whatever they are holding. Everything rests at
+   opacity 0 and only animates while its gesture is on. */
+
+.jarvis-props {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.jarvis-prop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 calc(var(--jarvis-size) * 0.02) color-mix(in oklab, var(--primary) 60%, transparent));
+}
+
+.jarvis-prop-edge {
+  fill: color-mix(in oklab, var(--primary) 18%, #04120b);
+  stroke: color-mix(in oklab, var(--primary) 18%, #04120b);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.jarvis-prop-body {
+  fill: color-mix(in oklab, var(--primary) 36%, white);
+}
+
+.jarvis-prop-dark {
+  fill: color-mix(in oklab, var(--primary) 10%, #030a07);
+}
+
+/* Laptop */
+
+.jarvis-laptop {
+  transform-origin: 50% 86%;
+}
+
+.jarvis-laptop-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.jarvis-laptop-code rect {
+  fill: color-mix(in oklab, var(--primary) 72%, white);
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-laptop {
+  animation: jarvis-prop-laptop 3.3s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-laptop-lid {
+  animation: jarvis-laptop-lid 3.3s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-laptop-code rect {
+  animation: jarvis-laptop-line 0.6s ease-in-out infinite;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-laptop-code rect:nth-child(2n) {
+  animation-delay: 0.18s;
+}
+
+.jarvis-orb[data-gesture='code'] .jarvis-laptop-code rect:nth-child(3n) {
+  animation-delay: 0.32s;
+}
+
+/* Bicycle */
+
+.jarvis-bike-tire {
+  stroke: color-mix(in oklab, var(--primary) 20%, #04120b);
+  stroke-width: 4.6;
+}
+
+.jarvis-bike-rim {
+  stroke: color-mix(in oklab, var(--primary) 42%, white);
+  stroke-width: 1.7;
+}
+
+.jarvis-bike-spoke {
+  stroke: color-mix(in oklab, var(--primary) 46%, white);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.jarvis-bike-hub {
+  fill: color-mix(in oklab, var(--primary) 40%, white);
+}
+
+.jarvis-bike-spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.jarvis-bike-frame-edge {
+  fill: none;
+  stroke: color-mix(in oklab, var(--primary) 18%, #04120b);
+  stroke-width: 5.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jarvis-bike-frame-body {
+  fill: none;
+  stroke: color-mix(in oklab, var(--primary) 44%, white);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jarvis-bike-ring {
+  fill: color-mix(in oklab, var(--primary) 12%, #04120b);
+  stroke: color-mix(in oklab, var(--primary) 42%, white);
+  stroke-width: 1.2;
+}
+
+.jarvis-bike-crank {
+  transform-box: view-box;
+  transform-origin: 48px 82px;
+}
+
+.jarvis-bike-crank path {
+  stroke: color-mix(in oklab, var(--primary) 42%, white);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-bike {
+  animation: jarvis-bike-ride 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  transform-origin: 50% 88%;
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-bike-spin {
+  animation: jarvis-bike-spin 0.5s linear infinite;
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-bike-crank {
+  animation: orbit 0.62s linear infinite;
+}
+
+/* Dumbbells */
+
+.jarvis-dumbbell {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-dumbbells {
+  animation: jarvis-prop-fade 3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-dumbbell {
+  animation: jarvis-dumbbell-curl 3s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* Book */
+
+.jarvis-book-spine {
+  stroke: color-mix(in oklab, var(--primary) 30%, #04120b);
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+
+.jarvis-book-lines path {
+  stroke: color-mix(in oklab, var(--primary) 25%, #04120b);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+
+.jarvis-book-page {
+  fill: color-mix(in oklab, var(--primary) 52%, white);
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-book {
+  animation: jarvis-prop-rise 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  transform-origin: 50% 60%;
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-book-page {
+  animation: jarvis-book-flip 0.9s ease-in-out 3;
+}
+
+/* Water */
+
+.jarvis-wave path {
+  stroke: color-mix(in oklab, var(--primary) 72%, white);
+  stroke-width: 1.4;
+}
+
+.jarvis-wave-back path {
+  fill: color-mix(in oklab, var(--primary) 30%, transparent);
+  opacity: 0.85;
+}
+
+.jarvis-wave-mid path {
+  fill: color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.jarvis-wave-front path {
+  fill: color-mix(in oklab, var(--primary) 72%, transparent);
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-water {
+  animation: jarvis-prop-water 3.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-wave-back {
+  animation: jarvis-wave-drift 3.2s linear infinite;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-wave-mid {
+  animation: jarvis-wave-drift-rev 2.4s linear infinite;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-wave-front {
+  animation: jarvis-wave-drift 1.9s linear infinite;
+}
+
+/* Piano */
+
+.jarvis-piano-keys rect {
+  fill: color-mix(in oklab, var(--primary) 40%, white);
+  stroke: color-mix(in oklab, var(--primary) 22%, #04120b);
+  stroke-width: 0.8;
+}
+
+.jarvis-piano-blacks rect {
+  fill: color-mix(in oklab, var(--primary) 8%, #030a07);
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-piano {
+  animation: jarvis-prop-rise 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  transform-origin: 50% 70%;
+}
+
+/* Guitar */
+
+.jarvis-guitar-ring {
+  stroke: color-mix(in oklab, var(--primary) 55%, white);
+  stroke-width: 1.2;
+  opacity: 0.8;
+}
+
+.jarvis-guitar-strings {
+  stroke: color-mix(in oklab, var(--primary) 25%, #04120b);
+  stroke-width: 0.7;
+  opacity: 0.5;
+}
+
+.jarvis-guitar-pegs {
+  fill: color-mix(in oklab, var(--primary) 30%, white);
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-guitar {
+  animation: jarvis-prop-guitar 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Heart */
+
+.jarvis-heart-edge {
+  fill: color-mix(in oklab, var(--primary) 18%, #04120b);
+  stroke: color-mix(in oklab, var(--primary) 18%, #04120b);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.jarvis-heart-fill {
+  fill: color-mix(in oklab, var(--primary) 58%, white);
+}
+
+.jarvis-heart-shine {
+  fill: #ffffff;
+  opacity: 0.55;
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-heart {
+  animation: jarvis-prop-heart 3.4s ease-out 1;
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-heart-small {
+  animation: jarvis-heart-drift 3.4s ease-out 1;
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-heart-small-b {
+  animation-name: jarvis-heart-drift-right;
+}
+
+/* Floating notes */
+
+.jarvis-emotes .jarvis-emote {
+  opacity: 0;
+}
+
+.jarvis-note {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 calc(var(--jarvis-size) * 0.02) color-mix(in oklab, var(--primary) 70%, transparent));
+}
+
+.jarvis-note ellipse,
+.jarvis-note rect,
+.jarvis-note path {
+  fill: color-mix(in oklab, var(--primary) 74%, white);
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-whistle-notes,
+.jarvis-orb[data-gesture='piano'] .jarvis-piano-notes {
+  opacity: 1;
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-whistle-notes .jarvis-note {
+  animation: jarvis-note-rise 1.5s ease-out infinite;
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-piano-notes .jarvis-note {
+  animation: jarvis-note-rise 1.7s ease-out infinite;
+}
+
+/* --- Showcase expressions ------------------------------------------------ */
+
+/* Cycling: leans over the bars, eyes fixed ahead, mouth a determined line. */
+.jarvis-orb[data-gesture='cycle'] .jarvis-head {
+  animation: jarvis-head-cycle 0.425s ease-in-out 8;
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-eyes {
+  transform: translate(3.6px, 0.6px);
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-brow-left {
+  transform: translateY(0.8px) rotate(5deg);
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-brow-right {
+  transform: translateY(0.8px) rotate(-5deg);
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-mouth {
+  transform: scaleX(0.84) scaleY(0.8);
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-hand-right {
+  animation: jarvis-hand-cycle-right 3.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='cycle'] .jarvis-hand-left {
+  animation: jarvis-hand-cycle-left 3.4s ease-in-out 1;
+}
+
+/* Gym: brows down, eyes squinted, mouth a tight effort, both arms curling. */
+.jarvis-orb[data-gesture='gym'] .jarvis-head {
+  animation: jarvis-head-gym 3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-eye {
+  transform: scaleY(0.42);
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-brow-left {
+  transform: translateY(1.2px) rotate(7deg);
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-brow-right {
+  transform: translateY(1.2px) rotate(-7deg);
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-mouth-open {
+  opacity: 1;
+  transform: scale(0.5, 0.42);
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-hand-right,
+.jarvis-orb[data-gesture='gym'] .jarvis-hand-left {
+  animation: jarvis-hand-curl 3s cubic-bezier(0.3, 0.9, 0.3, 1) 1;
+}
+
+/* Reading: head down, eyes tracking across the lines, hands on the pages. */
+.jarvis-orb[data-gesture='read'] .jarvis-head {
+  animation: jarvis-head-read 3.2s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-eyes {
+  animation: jarvis-eyes-read 3.2s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-brow-left {
+  transform: translateY(1px) rotate(3deg);
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-brow-right {
+  transform: translateY(1px) rotate(-3deg);
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-mouth {
+  transform: scaleX(0.82) scaleY(0.9);
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-hand-right,
+.jarvis-orb[data-gesture='read'] .jarvis-hand-left {
+  animation: jarvis-hand-read 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Swimming: chin up over the water, arms sweeping in alternate strokes. */
+.jarvis-orb[data-gesture='swim'] .jarvis-head {
+  animation: jarvis-head-swim 3.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-eye {
+  transform: scale(1.08);
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-brow-left {
+  transform: translateY(-2.4px) rotate(4deg);
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-brow-right {
+  transform: translateY(-2.4px) rotate(-4deg);
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-mouth-open {
+  opacity: 1;
+  transform: scaleX(0.94) scaleY(0.72);
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-hand-right {
+  animation: jarvis-hand-swim 3.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-hand-left {
+  animation: jarvis-hand-swim-left 3.4s ease-in-out 1;
+}
+
+/* Piano: eyes shut, swaying and singing along while both hands work the keys. */
+.jarvis-orb[data-gesture='piano'] .jarvis-head {
+  animation: jarvis-head-piano 0.8s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-eye {
+  transform: scaleY(0.22);
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='piano'] .jarvis-brow-right {
+  transform: translateY(-2.4px);
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-mouth-open {
+  opacity: 1;
+  animation: jarvis-mouth-sing 0.8s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-hand-right {
+  animation: jarvis-hand-play-right 0.4s ease-in-out 7 0.4s;
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-hand-left {
+  animation: jarvis-hand-play-left 0.4s ease-in-out 7 0.2s;
+}
+
+/* Guitar: fretting hand up the neck, strumming hand keeping time. */
+.jarvis-orb[data-gesture='guitar'] .jarvis-head {
+  animation: jarvis-head-guitar 0.8s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-eye {
+  transform: scaleY(0.22);
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='guitar'] .jarvis-brow-right {
+  transform: translateY(-2.2px);
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-mouth-open {
+  opacity: 1;
+  animation: jarvis-mouth-sing 0.8s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-hand-right {
+  animation: jarvis-hand-strum 0.34s ease-in-out 7 0.7s;
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-hand-left {
+  animation: jarvis-hand-fret 3.2s ease-in-out 1;
+}
+
+/* Whistling: a small round mouth, brows up, eyes shut, notes drifting off. */
+.jarvis-orb[data-gesture='whistle'] .jarvis-head {
+  animation: jarvis-head-whistle 0.9s ease-in-out 3;
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-eye {
+  transform: scaleY(0.2);
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-brow-left {
+  transform: translateY(-2.6px) rotate(5deg);
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-brow-right {
+  transform: translateY(-2.6px) rotate(-5deg);
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-mouth-open {
+  opacity: 1;
+  animation: jarvis-mouth-whistle 0.45s ease-in-out 6;
+}
+
+/* Heart: wide eyes, both hands to its chest, a heart pumping up overhead. */
+.jarvis-orb[data-gesture='heart'] .jarvis-eye {
+  transform: scale(1.16);
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-brow-left,
+.jarvis-orb[data-gesture='heart'] .jarvis-brow-right {
+  transform: translateY(-3px);
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-mouth {
+  opacity: 0;
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-mouth-open {
+  opacity: 1;
+  transform: scaleX(1.1) scaleY(1.06);
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-hand-right,
+.jarvis-orb[data-gesture='heart'] .jarvis-hand-left {
+  animation: jarvis-hand-clasp 3.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Whole-shell staging for the new numbers. */
+.jarvis-orb[data-gesture='cycle'] .jarvis-core {
+  animation: jarvis-core-cycle 3.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='gym'] .jarvis-core {
+  animation: jarvis-core-gym 3s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='read'] .jarvis-core {
+  animation: jarvis-core-read 3.2s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='swim'] .jarvis-core {
+  animation: jarvis-core-swim 3.4s ease-in-out 1;
+}
+
+.jarvis-orb[data-gesture='piano'] .jarvis-core {
+  animation: jarvis-core-piano 0.8s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='guitar'] .jarvis-core {
+  animation: jarvis-core-guitar 0.8s ease-in-out 4;
+}
+
+.jarvis-orb[data-gesture='whistle'] .jarvis-core {
+  animation: jarvis-core-whistle 0.9s ease-in-out 3;
+}
+
+.jarvis-orb[data-gesture='heart'] .jarvis-core {
+  animation: jarvis-core-heart 3.4s ease-in-out 1;
+}
+
+/* --- Prop keyframes ------------------------------------------------------ */
+
+@keyframes jarvis-prop-laptop {
+  0% {
+    opacity: 0;
+    transform: translate(16px, -40px) rotate(26deg) scale(0.4);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(12px, -34px) rotate(22deg) scale(0.5);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(0, 6px) rotate(-3deg) scale(1.04);
+  }
+  34%,
+  84% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  92% {
+    opacity: 1;
+    transform: translate(8px, -20px) rotate(12deg) scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -40px) rotate(26deg) scale(0.4);
+  }
+}
+
+@keyframes jarvis-laptop-lid {
+  0%,
+  28% {
+    transform: scaleY(0.06);
+  }
+  40% {
+    transform: scaleY(1.06);
+  }
+  46%,
+  84% {
+    transform: scaleY(1);
+  }
+  92%,
+  100% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes jarvis-laptop-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes jarvis-bike-ride {
+  0% {
+    opacity: 0;
+    transform: translate(-46px, 10px) rotate(-14deg) scale(0.9);
+  }
+  9% {
+    opacity: 1;
+    transform: translate(-32px, 4px) rotate(-9deg) scale(0.94);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  32% {
+    transform: translate(0, -3px) rotate(-2.4deg);
+  }
+  40% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  48% {
+    transform: translate(0, -3px) rotate(-2.4deg);
+  }
+  56% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  64% {
+    transform: translate(0, -3px) rotate(-2.4deg);
+  }
+  72% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(46px, 8px) rotate(12deg) scale(0.9);
+  }
+}
+
+@keyframes jarvis-bike-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-prop-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes jarvis-dumbbell-curl {
+  0% {
+    transform: translate(0, 8px) rotate(0deg);
+  }
+  10% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  22% {
+    transform: translate(-5px, -17px) rotate(-10deg);
+  }
+  34% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  46% {
+    transform: translate(-5px, -17px) rotate(-10deg);
+  }
+  58% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  70% {
+    transform: translate(-5px, -17px) rotate(-10deg);
+  }
+  82%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-hand-curl {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(1) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  22% {
+    transform: translate(-5px, -17px) scale(0.92) rotate(-14deg);
+  }
+  34% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  46% {
+    transform: translate(-5px, -17px) scale(0.92) rotate(-14deg);
+  }
+  58% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  70% {
+    transform: translate(-5px, -17px) scale(0.92) rotate(-14deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-gym {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate(0, 1.6px) rotate(-3deg);
+  }
+  22% {
+    transform: translate(0, -2.6px) rotate(4deg);
+  }
+  34% {
+    transform: translate(0, 1.6px) rotate(-3deg);
+  }
+  46% {
+    transform: translate(0, -2.6px) rotate(4deg);
+  }
+  58% {
+    transform: translate(0, 1.6px) rotate(-3deg);
+  }
+  70% {
+    transform: translate(0, -2.6px) rotate(4deg);
+  }
+  84% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-core-gym {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  12% {
+    transform: translateY(3%) scale(1.03, 0.96);
+  }
+  22% {
+    transform: translateY(-4%) scale(0.98, 1.03);
+  }
+  34% {
+    transform: translateY(3%) scale(1.03, 0.96);
+  }
+  46% {
+    transform: translateY(-4%) scale(0.98, 1.03);
+  }
+  58% {
+    transform: translateY(3%) scale(1.03, 0.96);
+  }
+  70% {
+    transform: translateY(-4%) scale(0.98, 1.03);
+  }
+  84% {
+    transform: translateY(1%) scale(1.01);
+  }
+}
+
+@keyframes jarvis-prop-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.88);
+  }
+  14%,
+  86% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(12px) scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.88);
+  }
+}
+
+@keyframes jarvis-book-flip {
+  0% {
+    transform: scaleX(1) translateY(0);
+  }
+  50% {
+    transform: scaleX(0.08) translateY(-1.6px);
+  }
+  100% {
+    transform: scaleX(-1) translateY(0);
+  }
+}
+
+@keyframes jarvis-head-read {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12%,
+  88% {
+    transform: translate(0, 2.2px) rotate(-2deg);
+  }
+  40% {
+    transform: translate(0, 2.8px) rotate(-3.4deg);
+  }
+  64% {
+    transform: translate(0, 2.8px) rotate(0.8deg);
+  }
+}
+
+@keyframes jarvis-eyes-read {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  14% {
+    transform: translate(-3.4px, 3.2px);
+  }
+  34% {
+    transform: translate(3.4px, 3.2px);
+  }
+  50% {
+    transform: translate(-3.2px, 3.2px);
+  }
+  68% {
+    transform: translate(3.2px, 3.2px);
+  }
+  86% {
+    transform: translate(0, 2.6px);
+  }
+}
+
+@keyframes jarvis-hand-read {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, 34px) scale(0.8) rotate(0deg);
+  }
+  16%,
+  84% {
+    opacity: 1;
+    transform: translate(-6px, 10px) scale(0.8) rotate(0deg);
+  }
+  92% {
+    opacity: 1;
+    transform: translate(-6px, 22px) scale(0.8) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, 34px) scale(0.8) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-core-read {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  16% {
+    transform: translateY(2%) rotate(-1.6deg) scale(0.99, 0.99);
+  }
+  44% {
+    transform: translateY(2.6%) rotate(1.6deg);
+  }
+  72% {
+    transform: translateY(2%) rotate(-1deg);
+  }
+}
+
+@keyframes jarvis-prop-water {
+  0% {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  28%,
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes jarvis-wave-drift {
+  to {
+    transform: translateX(-48px);
+  }
+}
+
+@keyframes jarvis-wave-drift-rev {
+  from {
+    transform: translateX(-48px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes jarvis-head-swim {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: translate(0, -2.6px) rotate(-7deg);
+  }
+  50%,
+  70% {
+    transform: translate(0, 2px) rotate(6deg);
+  }
+  88% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-hand-swim {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.8) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(-6px, -24px) scale(0.84) rotate(-14deg);
+  }
+  22% {
+    transform: translate(-6px, -8px) scale(0.84) rotate(-2deg);
+  }
+  36% {
+    transform: translate(2px, 12px) scale(0.8) rotate(14deg);
+  }
+  46% {
+    opacity: 1;
+    transform: translate(0, 16px) scale(0.78) rotate(6deg);
+  }
+  56%,
+  70% {
+    opacity: 0;
+    transform: translate(0, 18px) scale(0.78) rotate(4deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-6px, -24px) scale(0.84) rotate(-14deg);
+  }
+  90% {
+    transform: translate(-6px, -8px) scale(0.84) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(2px, 12px) scale(0.8) rotate(14deg);
+  }
+}
+
+@keyframes jarvis-hand-swim-left {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translate(0, 18px) scale(0.78) rotate(4deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-6px, -24px) scale(0.84) rotate(-14deg);
+  }
+  42% {
+    transform: translate(-6px, -8px) scale(0.84) rotate(-2deg);
+  }
+  56% {
+    transform: translate(2px, 12px) scale(0.8) rotate(14deg);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(0, 16px) scale(0.78) rotate(6deg);
+  }
+  76%,
+  88% {
+    opacity: 0;
+    transform: translate(0, 18px) scale(0.78) rotate(4deg);
+  }
+  94% {
+    opacity: 1;
+    transform: translate(-6px, -24px) scale(0.84) rotate(-14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -14px) scale(0.84) rotate(-8deg);
+  }
+}
+
+@keyframes jarvis-core-swim {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate(-1%, -3%) rotate(-7deg);
+  }
+  30% {
+    transform: translate(1%, 1%) rotate(5deg);
+  }
+  50% {
+    transform: translate(-1%, -3%) rotate(-6deg);
+  }
+  70% {
+    transform: translate(1%, 1%) rotate(5deg);
+  }
+  88% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-hand-play-right {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-15px, 15px) scale(0.72) rotate(-6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-15px, 10.5px) scale(0.74) rotate(2deg);
+  }
+}
+
+@keyframes jarvis-hand-play-left {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-4px, 15px) scale(0.72) rotate(6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-4px, 10.5px) scale(0.74) rotate(-2deg);
+  }
+}
+
+@keyframes jarvis-head-piano {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-2px, -1.4px) rotate(-7deg);
+  }
+  50% {
+    transform: translate(0, 0.8px) rotate(0deg);
+  }
+  75% {
+    transform: translate(2px, -1.4px) rotate(7deg);
+  }
+}
+
+@keyframes jarvis-mouth-sing {
+  0%,
+  100% {
+    transform: scaleX(0.8) scaleY(0.5);
+  }
+  50% {
+    transform: scaleX(1) scaleY(0.95);
+  }
+}
+
+@keyframes jarvis-core-piano {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(-2%, -1.6%) rotate(-5deg) scale(1.03);
+  }
+  75% {
+    transform: translate(2%, -1.6%) rotate(5deg) scale(1.03);
+  }
+}
+
+@keyframes jarvis-prop-guitar {
+  0% {
+    opacity: 0;
+    transform: translate(32px, -12px) rotate(30deg) scale(0.68);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(22px, -6px) rotate(18deg) scale(0.8);
+  }
+  24%,
+  86% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  94% {
+    opacity: 1;
+    transform: translate(16px, -6px) rotate(14deg) scale(0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(32px, -12px) rotate(30deg) scale(0.68);
+  }
+}
+
+@keyframes jarvis-hand-strum {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-43px, 12px) scale(0.82) rotate(-14deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-43px, 7px) scale(0.82) rotate(12deg);
+  }
+}
+
+@keyframes jarvis-hand-fret {
+  0% {
+    opacity: 0;
+    transform: translate(-34px, 2px) scale(0.8) rotate(0deg);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: translate(-40px, -6px) scale(0.8) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-34px, 2px) scale(0.8) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-head-guitar {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate(0, 2.4px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(0, -1.4px) rotate(0deg);
+  }
+  75% {
+    transform: translate(0, 2.4px) rotate(-6deg);
+  }
+}
+
+@keyframes jarvis-core-guitar {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate(-1.6%, 1.6%) rotate(-5deg);
+  }
+  50% {
+    transform: translate(0, -1%) rotate(0deg);
+  }
+  75% {
+    transform: translate(1.6%, 1.6%) rotate(5deg);
+  }
+}
+
+@keyframes jarvis-head-whistle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-2px, -1.6px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(0, 1px) rotate(0deg);
+  }
+  75% {
+    transform: translate(2px, -1.6px) rotate(6deg);
+  }
+}
+
+@keyframes jarvis-mouth-whistle {
+  0%,
+  100% {
+    transform: scale(0.32, 0.46);
+  }
+  50% {
+    transform: scale(0.4, 0.62);
+  }
+}
+
+@keyframes jarvis-core-whistle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-1.4%, -1.6%) rotate(-3.6deg);
+  }
+  75% {
+    transform: translate(1.4%, -1.6%) rotate(3.6deg);
+  }
+}
+
+@keyframes jarvis-prop-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(6px) scale(0.82);
+  }
+  26% {
+    opacity: 1;
+    transform: translateY(-32px) scale(1.12);
+  }
+  40% {
+    transform: translateY(-36px) scale(1);
+  }
+  52% {
+    transform: translateY(-39px) scale(1.13);
+  }
+  64% {
+    transform: translateY(-42px) scale(1);
+  }
+  78% {
+    transform: translateY(-45px) scale(1.1);
+  }
+  88% {
+    opacity: 1;
+    transform: translateY(-50px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.86);
+  }
+}
+
+@keyframes jarvis-heart-drift {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 10px) scale(0.3);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-4px, -10px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-10px, -28px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, -46px) scale(0.76);
+  }
+}
+
+@keyframes jarvis-heart-drift-right {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, 10px) scale(0.3);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(4px, -10px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(10px, -28px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -46px) scale(0.76);
+  }
+}
+
+@keyframes jarvis-hand-clasp {
+  0% {
+    opacity: 0;
+    transform: translate(4px, 12px) scale(0.78) rotate(0deg);
+  }
+  16%,
+  80% {
+    opacity: 1;
+    transform: translate(-15px, 8px) scale(0.82) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 12px) scale(0.78) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-core-heart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.07);
+  }
+  18% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.07);
+  }
+  40% {
+    transform: scale(1);
+  }
+  54% {
+    transform: scale(1.07);
+  }
+  62% {
+    transform: scale(1);
+  }
+  76% {
+    transform: scale(1.06);
+  }
+  84% {
+    transform: scale(1);
+  }
+}
+
+@keyframes jarvis-note-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.6) rotate(-8deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(2px, -4px) scale(1) rotate(4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(10px, -22px) scale(1) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -34px) scale(0.86) rotate(14deg);
+  }
+}
+
+@keyframes jarvis-head-cycle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate(-1.4px, -1px) rotate(-5deg);
+  }
+  50% {
+    transform: translate(0, 0.8px) rotate(-1deg);
+  }
+  75% {
+    transform: translate(1.4px, -1px) rotate(2deg);
+  }
+}
+
+@keyframes jarvis-hand-cycle-right {
+  0% {
+    opacity: 0;
+    transform: translate(4px, 6px) scale(0.85) rotate(0deg);
+  }
+  10%,
+  88% {
+    opacity: 1;
+    transform: translate(-6px, -8px) scale(0.85) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 6px) scale(0.85) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-hand-cycle-left {
+  0% {
+    opacity: 0;
+    transform: translate(-30px, 6px) scale(0.85) rotate(0deg);
+  }
+  10%,
+  88% {
+    opacity: 1;
+    transform: translate(-36px, -8px) scale(0.85) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-30px, 6px) scale(0.85) rotate(0deg);
+  }
+}
+
+@keyframes jarvis-core-cycle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1.6%, 2%) rotate(-5deg);
+  }
+  24% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  36% {
+    transform: translate(1.4%, -1%) rotate(2.6deg);
+  }
+  48% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  60% {
+    transform: translate(1.4%, -1%) rotate(2.6deg);
+  }
+  72% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  86% {
+    transform: translate(-1.2%, 1%) rotate(-2deg);
+  }
+}
+
+/* HUD grid and scan lines used behind the assistant surfaces. */
+.hud-surface {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.hud-scan {
+  position: absolute;
+  inset: -20% 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--primary) 6%, transparent) 46%,
+    color-mix(in oklab, var(--primary) 16%, transparent) 50%,
+    color-mix(in oklab, var(--primary) 6%, transparent) 54%,
+    transparent 100%
+  );
+  animation: scan-y 6s linear infinite;
+}
+
+/* Page-wide light that trails the pointer. Position is driven by CursorGlow. */
+.cursor-glow {
+  will-change: transform, opacity;
+  transition: opacity 0.45s ease;
+}
+
+/* Horizontal rails hide their native scrollbar; arrows and swipe drive them. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pointer-following spotlight laid over cards. */
+.card-spot {
+  position: relative;
+}
+
+.card-spot-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card-spot:hover .card-spot-glow,
+.card-spot:focus-within .card-spot-glow {
+  opacity: 1;
+}
+
+/* Subtle 3D tilt driven by pointer position. Touch pointers never set the angles. */
+.tilt-card {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translate3d(0, var(--lift, 0px), 0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    --lift: -4px;
+  }
+}
+
+/* Light sweep across primary buttons on hover. */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: -65%;
+  width: 42%;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--primary-foreground) 28%, transparent),
+    transparent
+  );
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sheen:hover::after,
+.btn-sheen:focus-visible::after {
+  left: 120%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+
+  .stagger-item {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .jarvis-globe,
+  .jarvis-orbit-dot {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Markdown rendered from blog entries (content/blog) by <MarkdownContent>. */
+.blog-prose {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.blog-prose p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.blog-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.blog-prose h2,
+.blog-prose h3 {
+  color: var(--foreground);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.blog-prose h2 {
+  margin-top: 2.75rem;
+  font-size: 1.65rem;
+}
+
+.blog-prose h3 {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+}
+
+.blog-prose strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.blog-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.blog-prose a:hover {
+  color: var(--foreground);
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.blog-prose ul {
+  list-style: disc;
+}
+
+.blog-prose ol {
+  list-style: decimal;
+}
+
+.blog-prose li::marker {
+  color: var(--primary);
+}
+
+.blog-prose li > p {
+  margin: 0;
+}
+
+.blog-prose blockquote {
+  border-left: 2px solid var(--primary);
+  padding-left: 1.25rem;
+  color: var(--foreground);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.blog-prose blockquote p {
+  margin: 0;
+}
+
+.blog-prose code {
+  background: var(--secondary);
+  border-radius: 0.375rem;
+  color: var(--foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+}
+
+.blog-prose pre {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  padding: 1.25rem;
+}
+
+.blog-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.blog-prose hr {
+  border-color: var(--border);
+}
+
+.blog-prose img {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+/* Achievements carousel: slow continuous drift, paused on hover or focus. */
+@keyframes marquee-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-viewport {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 70s linear infinite;
+}
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-dup {
+    display: none;
+  }
+}
