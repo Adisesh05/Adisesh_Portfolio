@@ -4627,3 +4627,30 @@
     font-size: 16px;
   }
 }
+
+/* Mermaid diagrams inside blog posts */
+.blog-prose .mermaid-figure {
+  margin: 2rem 0;
+}
+.blog-prose pre.mermaid-src {
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid #2a2d26;
+  border-radius: 1rem;
+  background: #10110e;
+  padding: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #8d9086;
+}
+.blog-prose pre.mermaid-src.is-rendered {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  white-space: normal;
+  color: inherit;
+}
+.blog-prose pre.mermaid-src svg {
+  max-width: 100%;
+  height: auto;
+}

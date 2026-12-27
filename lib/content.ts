@@ -63,6 +63,21 @@ export async function getEntries(collection: string): Promise<Entry[]> {
   return entries.filter((entry): entry is Entry => entry !== null)
 }
 
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// ```mermaid blocks become <pre class="mermaid-src">; <MermaidRunner /> draws them in the browser.
+marked.use({
+  renderer: {
+    code({ text, lang }) {
+      if (lang?.trim() === 'mermaid') {
+        return `<figure class="mermaid-figure"><pre class="mermaid-src">${escapeHtml(text)}</pre></figure>\n`
+      }
+      return false
+    },
+  },
+})
+
 export function renderMarkdown(markdown: string) {
   return marked.parse(markdown, { gfm: true, async: false }) as string
 }
