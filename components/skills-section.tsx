@@ -12,38 +12,20 @@ import { profile, type SkillGroup } from '@/lib/profile'
 
 type GroupMeta = {
   icon: LucideIcon
-  blurb: string
 }
 
 const meta: Record<string, GroupMeta> = {
-  'AI & ML': {
-    icon: BrainCircuit,
-    blurb: 'Where most of my work happens: models, agents, and retrieval.',
-  },
-  'Cloud, DevOps & Data': {
-    icon: CloudCog,
-    blurb: 'Where the systems run, and where their data lives.',
-  },
-  Languages: {
-    icon: Braces,
-    blurb: 'What everything gets written in.',
-  },
-  Development: {
-    icon: Layers,
-    blurb: 'APIs, interfaces, and the streams between them.',
-  },
-  'Testing & Tooling': {
-    icon: FlaskConical,
-    blurb: 'How the work stays trustworthy once it ships.',
-  },
+  Languages: { icon: Braces },
+  'AI/ML': { icon: BrainCircuit },
+  Development: { icon: Layers },
+  'Cloud/DevOps/Databases': { icon: CloudCog },
+  'Testing & Tools': { icon: FlaskConical },
 }
 
-const fallbackMeta: GroupMeta = {
-  icon: Layers,
-  blurb: 'Tools I reach for regularly.',
-}
+const fallbackMeta: GroupMeta = { icon: Layers }
 
-const order = ['AI & ML', 'Cloud, DevOps & Data', 'Languages', 'Development', 'Testing & Tooling']
+// Same order as the résumé.
+const order = ['Languages', 'AI/ML', 'Development', 'Cloud/DevOps/Databases', 'Testing & Tools']
 
 function orderedGroups(groups: SkillGroup[]) {
   const rank = (label: string) => {
@@ -79,10 +61,10 @@ export function SkillsSection() {
         <Reveal delay={60}>
           <ul className="mt-10 divide-y divide-border/60 border-y border-border/60">
             {groups.map((group) => {
-              const { icon: Icon, blurb } = meta[group.label] ?? fallbackMeta
+              const { icon: Icon } = meta[group.label] ?? fallbackMeta
               return (
                 <li key={group.label} className="grid gap-4 py-6 md:grid-cols-[17rem_1fr] md:gap-10">
-                  <div className="flex items-start gap-3.5">
+                  <div className="flex items-center gap-3.5 self-start">
                     <span
                       aria-hidden
                       className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary"
@@ -91,11 +73,10 @@ export function SkillsSection() {
                     </span>
                     <div className="min-w-0">
                       <h3 className="text-[11px] uppercase tracking-[0.16em] text-foreground">{group.label}</h3>
-                      <p className="mt-1.5 text-sm leading-snug text-muted-foreground">{blurb}</p>
                     </div>
                   </div>
 
-                  <ul className="flex flex-wrap content-start gap-2 md:pt-0.5">
+                  <ul className="flex flex-wrap content-start gap-2 md:pt-[5px]">
                     {group.items.map((item) => (
                       <li key={item}>
                         <span className="inline-flex items-center rounded-lg border border-border/70 bg-card/40 px-2.5 py-1.5 font-mono text-[12px] leading-none text-foreground/85 transition-colors duration-300 hover:border-primary/50 hover:bg-primary/15 hover:text-primary">

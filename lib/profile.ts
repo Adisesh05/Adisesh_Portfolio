@@ -80,7 +80,7 @@ export const profile = {
   headline: ['I build AI systems that', 'work outside the demo.'],
   focusLine: 'agents · RAG · AI-driven testing',
   intro:
-    'I\'m Adisesh, a final-year CSE (AI & ML) student at SRM. I interned as an AI engineer at Tredence, working on agent platforms, retrieval, and test automation.',
+    'I\'m Adisesh, a final-year CSE (AI & ML) student at SRM and an AI engineer intern at Tredence. I build agent platforms, retrieval, and test automation.',
 
   quote: {
     lead: 'You don’t need to see the whole path.',
@@ -123,32 +123,22 @@ export const profile = {
   skills: [
     {
       label: 'Languages',
-      items: ['Python', 'Java', 'C / C++', 'SQL'],
+      items: ['Python', 'Java', 'C/C++', 'SQL'],
     },
     {
-      label: 'AI & ML',
-      items: [
-        'TensorFlow',
-        'Keras',
-        'scikit-learn',
-        'PySpark',
-        'LangChain',
-        'LangGraph',
-        'Temporal',
-        'Transformers',
-        'RAG',
-      ],
+      label: 'AI/ML',
+      items: ['TensorFlow/Keras', 'scikit-learn', 'PySpark', 'LangChain', 'LangGraph', 'Temporal', 'Transformers', 'RAG'],
     },
     {
       label: 'Development',
-      items: ['Spring Boot', 'React.js', 'Apache Kafka', 'Express.js', 'Node.js', 'FastAPI'],
+      items: ['Java Spring Boot', 'React.js', 'Apache Kafka', 'Express.js', 'Node.js', 'FastAPI'],
     },
     {
-      label: 'Cloud, DevOps & Data',
-      items: ['Azure', 'Docker', 'Kubernetes', 'Jenkins', 'Git / GitHub', 'PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
+      label: 'Cloud/DevOps/Databases',
+      items: ['Azure', 'Docker', 'Kubernetes', 'Jenkins', 'Git/GitHub', 'PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
     },
     {
-      label: 'Testing & Tooling',
+      label: 'Testing & Tools',
       items: ['MCP Servers', 'Cucumber', 'Grafana', 'Kibana', 'Postman'],
     },
   ] satisfies SkillGroup[],
