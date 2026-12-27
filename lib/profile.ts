@@ -78,9 +78,8 @@ export const profile = {
   timezoneLabel: 'IST',
 
   headline: ['I build AI systems that', 'work outside the demo.'],
-  focusLine: 'agents · RAG · AI-driven testing',
   intro:
-    'I\'m Adisesh, a final-year CSE (AI & ML) student at SRM and an AI engineer intern at Tredence. I build agent platforms, retrieval, and test automation.',
+    'Most of what I know, I learned by building something, watching it fail and fixing it alone. I\'d rather ship one real thing than finish ten tutorials, and I take full ownership of whatever I put out.',
 
   quote: {
     lead: 'You don’t need to see the whole path.',
