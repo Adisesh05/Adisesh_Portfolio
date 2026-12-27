@@ -1,8 +1,11 @@
+import { after } from 'next/server'
 import { and, count, eq, gte, lte } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { bookings } from '@/lib/db/schema'
+import { profile } from '@/lib/profile'
+import { createMeeting, deleteMeeting, googleConfigured } from '@/lib/google-meet'
 import { buildCancellation, buildInvite } from '@/lib/email/ics'
-import { ownerEmail, sendEmail } from '@/lib/email/send'
+import { emailsConfigured, ownerEmail, sendEmail } from '@/lib/email/send'
 import { bookingOwnerEmail, bookingVisitorEmail, cancelOwnerEmail, cancelVisitorEmail } from '@/lib/email/templates'
 import {
   formatFullDate,
@@ -17,12 +20,17 @@ import {
 const DAY_MS = 86_400_000
 const MAX_UPCOMING_PER_EMAIL = 2
 
-type EmailState = 'sent' | 'failed' | 'not_configured'
-
-function emailState(result: Awaited<ReturnType<typeof sendEmail>>): EmailState {
-  if (result.sent) return 'sent'
-  return result.error === 'not_configured' ? 'not_configured' : 'failed'
+// Runs slow follow-up work once the response has been sent; outside a request it just runs inline.
+async function runAfterReply(task: () => Promise<void>) {
+  const safe = () => task().catch((error) => console.log('[portfolio] Follow-up after booking failed:', error instanceof Error ? error.message : error))
+  try {
+    after(safe)
+  } catch {
+    await safe()
+  }
 }
+
+type EmailState = 'sent' | 'failed' | 'not_configured'
 
 export async function getAvailableSlots(days?: number): Promise<Slot[]> {
   const calendarDays = Math.min(Math.max(Math.round(days ?? 4), 1), scheduling.searchDays)
@@ -138,38 +146,68 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingO
   const fullDateLabel = formatFullDate(startMs)
   const base = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') || 'http://localhost:3000'
   const cancelUrl = `${base}/cancel/${inserted[0].cancelToken}`
-  const emailData = { id, name, email, topic, notes, dateLabel, timeLabel, fullDateLabel, cancelUrl, source: input.source ?? 'chatbot' }
+  // The Meet link, calendar event and emails take a few seconds, so they run right after the reply goes out.
+  const finish = async () => {
+    // Open Google Meet link plus a calendar event for both people. Failure just means no link.
+    const meeting = await createMeeting({
+      title: `Intro call: ${name} and ${profile.name}`,
+      description: `Topic: ${topic}\nBooked through ${profile.name}'s portfolio site.`,
+      start: new Date(startMs),
+      end: new Date(endMs),
+      attendees: [email, ownerEmail()],
+    })
+    if (!meeting && (await googleConfigured())) {
+      // Google is set up but failed (expired token, disabled API): tell the owner so it gets fixed quickly.
+      const text = `A booking from ${name} (${dateLabel} at ${timeLabel}) was saved without a Google Meet link, so no link was sent. Check the Google credentials: the refresh token may have expired or the Meet or Calendar API may be disabled. Re-run scripts/google-auth.mjs if needed.`
+      await sendEmail({
+        to: ownerEmail(),
+        content: { subject: 'Meet link could not be created', text, html: `<p>${text}</p>` },
+      })
+    }
+    if (meeting) {
+      try {
+        await db.update(bookings).set({ meetUrl: meeting.meetUrl, gcalEventId: meeting.eventId }).where(eq(bookings.id, id))
+      } catch (error) {
+        console.log('[portfolio] Could not store the meet link:', error instanceof Error ? error.message : error)
+      }
+    }
+    const meetUrl = meeting?.meetUrl ?? null
+    const emailData = { id, name, email, topic, notes, dateLabel, timeLabel, fullDateLabel, cancelUrl, meetUrl, source: input.source ?? 'chatbot' }
 
-  const invite = buildInvite({
-    id,
-    start: new Date(startMs),
-    end: new Date(endMs),
-    attendeeName: name,
-    attendeeEmail: email,
-    topic,
-  })
-  const attachments = [
-    {
-      filename: 'intro-call.ics',
-      content: Buffer.from(invite, 'utf8').toString('base64'),
-      contentType: 'text/calendar; charset=utf-8; method=REQUEST',
-    },
-  ]
+    const invite = buildInvite({
+      id,
+      start: new Date(startMs),
+      end: new Date(endMs),
+      attendeeName: name,
+      attendeeEmail: email,
+      topic,
+      location: meetUrl ?? undefined,
+    })
+    // Google already sends its own calendar invite when a meeting exists, so skip the duplicate .ics.
+    const attachments = meeting ? [] : [
+      {
+        filename: 'intro-call.ics',
+        content: Buffer.from(invite, 'utf8').toString('base64'),
+        contentType: 'text/calendar; charset=utf-8; method=REQUEST',
+      },
+    ]
 
-  const [visitor, owner] = await Promise.all([
-    sendEmail({
-      to: email,
-      content: bookingVisitorEmail(emailData),
-      replyTo: ownerEmail(),
-      attachments,
-    }),
-    sendEmail({
-      to: ownerEmail(),
-      content: bookingOwnerEmail(emailData),
-      replyTo: email,
-      attachments,
-    }),
-  ])
+    await Promise.all([
+      sendEmail({
+        to: email,
+        content: bookingVisitorEmail(emailData),
+        replyTo: ownerEmail(),
+        attachments,
+      }),
+      sendEmail({
+        to: ownerEmail(),
+        content: bookingOwnerEmail(emailData),
+        replyTo: email,
+        attachments,
+      }),
+    ])
+  }
+  await runAfterReply(finish)
 
   return {
     ok: true,
@@ -181,8 +219,8 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingO
     fullDateLabel,
     timezoneLabel: scheduling.timezoneLabel,
     durationMinutes: scheduling.slotMinutes,
-    visitorEmail: emailState(visitor),
-    ownerEmail: emailState(owner),
+    visitorEmail: emailsConfigured() ? 'sent' : 'not_configured',
+    ownerEmail: emailsConfigured() ? 'sent' : 'not_configured',
     cancelToken: inserted[0].cancelToken,
   }
 }
@@ -239,33 +277,39 @@ export async function cancelBooking(token: string): Promise<CancelOutcome> {
       .returning({ id: bookings.id })
     if (updated.length === 0) return { ok: false, error: 'already_cancelled' }
 
-    const start = new Date(existing.startIso)
-    const end = new Date(start.getTime() + scheduling.slotMinutes * 60_000)
-    const data = {
-      id: existing.id,
-      name: existing.name,
-      email: existing.email,
-      topic: existing.topic,
-      notes: null,
-      dateLabel: existing.dateLabel,
-      timeLabel: existing.timeLabel,
-      fullDateLabel: existing.fullDateLabel,
-    }
-    const attachments = [
-      {
-        filename: 'cancelled-call.ics',
-        content: Buffer.from(
-          buildCancellation({ id: existing.id, start, end, attendeeName: existing.name, attendeeEmail: existing.email }),
-          'utf8',
-        ).toString('base64'),
-        contentType: 'text/calendar; charset=utf-8; method=CANCEL',
-      },
-    ]
-    const [visitor, owner] = await Promise.all([
-      sendEmail({ to: existing.email, content: cancelVisitorEmail(data), replyTo: ownerEmail(), attachments }),
-      sendEmail({ to: ownerEmail(), content: cancelOwnerEmail(data), replyTo: existing.email, attachments }),
-    ])
-    return { ok: true, booking: { ...existing, status: 'cancelled' }, visitorEmail: emailState(visitor), ownerEmail: emailState(owner) }
+    // Removing the Google event and sending the emails takes a few seconds, so it runs right after the reply.
+    const eventRow = await db.select({ eventId: bookings.gcalEventId }).from(bookings).where(eq(bookings.id, existing.id)).limit(1)
+    const eventId = eventRow[0]?.eventId ?? null
+    await runAfterReply(async () => {
+      const removedFromGoogle = eventId ? await deleteMeeting(eventId) : false
+      const start = new Date(existing.startIso)
+      const end = new Date(start.getTime() + scheduling.slotMinutes * 60_000)
+      const data = {
+        id: existing.id,
+        name: existing.name,
+        email: existing.email,
+        topic: existing.topic,
+        notes: null,
+        dateLabel: existing.dateLabel,
+        timeLabel: existing.timeLabel,
+        fullDateLabel: existing.fullDateLabel,
+      }
+      const attachments = removedFromGoogle ? [] : [
+        {
+          filename: 'cancelled-call.ics',
+          content: Buffer.from(
+            buildCancellation({ id: existing.id, start, end, attendeeName: existing.name, attendeeEmail: existing.email }),
+            'utf8',
+          ).toString('base64'),
+          contentType: 'text/calendar; charset=utf-8; method=CANCEL',
+        },
+      ]
+      await Promise.all([
+        sendEmail({ to: existing.email, content: cancelVisitorEmail(data), replyTo: ownerEmail(), attachments }),
+        sendEmail({ to: ownerEmail(), content: cancelOwnerEmail(data), replyTo: existing.email, attachments }),
+      ])
+    })
+    return { ok: true, booking: { ...existing, status: 'cancelled' }, visitorEmail: emailsConfigured() ? 'sent' : 'not_configured', ownerEmail: emailsConfigured() ? 'sent' : 'not_configured' }
   } catch (error) {
     console.log('[portfolio] Cancel failed:', error instanceof Error ? error.message : error)
     return { ok: false, error: 'unavailable' }

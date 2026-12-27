@@ -13,6 +13,8 @@ const contactSchema = z.object({
   message: z.string().trim().min(10, 'Add a little more detail (10 characters minimum)').max(2000),
 })
 
+export const maxDuration = 30
+
 export async function POST(request: Request) {
   const gate = await guardJson(request, { name: 'contact', perClient: 5, global: 40, windowMs: 60 * 60_000, maxBytes: 8_000 })
   if (!gate.ok) return gate.response

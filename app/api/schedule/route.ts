@@ -15,6 +15,8 @@ const scheduleSchema = z.object({
     .refine((value) => !Number.isNaN(Date.parse(value)), 'Pick a time slot'),
 })
 
+export const maxDuration = 30
+
 export async function POST(request: Request) {
   const gate = await guardJson(request, { name: 'schedule', perClient: 6, global: 40, windowMs: 60 * 60_000, maxBytes: 8_000 })
   if (!gate.ok) return gate.response

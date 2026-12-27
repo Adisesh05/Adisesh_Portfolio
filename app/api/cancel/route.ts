@@ -1,6 +1,8 @@
 import { cancelBooking } from '@/lib/bookings'
 import { guardJson } from '@/lib/security'
 
+export const maxDuration = 30
+
 export async function POST(request: Request) {
   const gate = await guardJson(request, { name: 'cancel', perClient: 10, global: 60, windowMs: 60 * 60_000, maxBytes: 1_000 })
   if (!gate.ok) return gate.response

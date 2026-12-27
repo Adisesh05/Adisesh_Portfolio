@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS bookings (
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS cancel_token text NOT NULL DEFAULT encode(gen_random_bytes(24), 'hex');
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS cancelled_at timestamptz;
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'chatbot';
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS meet_url text;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS gcal_event_id text;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS reminded_at timestamptz;
 DO $$ DECLARE r record; BEGIN
   FOR r IN SELECT indexname FROM pg_indexes WHERE tablename = 'bookings' AND indexdef LIKE '%UNIQUE%(start_at)%' AND indexdef NOT LIKE '%WHERE%' LOOP
     EXECUTE 'DROP INDEX ' || quote_ident(r.indexname);
@@ -36,4 +39,11 @@ CREATE TABLE IF NOT EXISTS messages (
   subject text NOT NULL,
   message text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Small key/value store (holds the Google sign-in token so renewing it needs no redeploy).
+CREATE TABLE IF NOT EXISTS app_state (
+  key text PRIMARY KEY,
+  value text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
 );
