@@ -3,7 +3,7 @@ title: How I plan a 24-hour hackathon
 description: Scope hard, make one flow work, then spend the last hours on the demo instead of new features.
 date: '2025-03-22'
 status: published
-image: /images/blog/hackathon-timeline.svg
+image: /images/blog/photo-hackathon.jpg
 tags:
   - Hackathon
   - Planning

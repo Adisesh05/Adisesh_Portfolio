@@ -3,7 +3,7 @@ title: Testing a UI the way a customer uses it
 description: Regression tests written from the screen, not from the code, and why agents make that practical.
 date: '2025-12-20'
 status: published
-image: /images/blog/ui-regression-pipeline.svg
+image: /images/blog/photo-ui-testing.jpg
 tags:
   - Testing
   - Automation
@@ -24,6 +24,15 @@ Each scenario becomes its own test, written from the page as it is today. That k
 ## Run it on a schedule
 
 A test that only runs when someone remembers is a test that stops running. A scheduled job repeats the whole suite and writes the results to a spreadsheet anyone can open. Nobody compiles a report by hand.
+
+```mermaid
+flowchart TD
+    S[Schedule or merge] --> R[Run scenarios in a real browser]
+    R --> P{All passed?}
+    P -- yes --> G[Green, nothing to do]
+    P -- no --> T[Attach screenshot and trace]
+    T --> N[Notify the owner]
+```
 
 ## Keep a person in the loop
 

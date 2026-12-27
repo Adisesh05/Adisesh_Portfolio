@@ -3,7 +3,7 @@ title: Route the query before you retrieve
 description: Not every question needs the same search. A small router in front of retrieval saves time and improves answers.
 date: '2026-02-14'
 status: published
-image: /images/blog/query-routing.svg
+image: /images/blog/photo-query-routing.jpg
 tags:
   - Retrieval
   - RAG

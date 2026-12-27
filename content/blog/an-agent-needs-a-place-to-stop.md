@@ -3,7 +3,7 @@ title: An agent needs a place to stop
 description: Most agent failures are loops that never end or actions that should have asked first. Build the stopping rules before the cleverness.
 date: '2025-09-06'
 status: published
-image: /images/blog/agent-loop.svg
+image: /images/blog/photo-agent-stop.jpg
 tags:
   - Agents
   - Reliability
@@ -24,6 +24,17 @@ A step limit and a token limit are cheap to add and save a lot of pain. When eit
 ## Know when to hand over
 
 Some actions are not worth the risk: sending an email, changing a record, spending something. Low confidence is also a reason. In both cases the right move is to prepare the action and show it to a person, not to take it.
+
+```mermaid
+flowchart TD
+    A[Agent takes a step] --> B{Goal met?}
+    B -- yes --> Z[Return the answer]
+    B -- no --> C{Budget left?}
+    C -- no --> H[Hand over to a person]
+    C -- yes --> D{Same action repeated?}
+    D -- yes --> H
+    D -- no --> A
+```
 
 ## Detect loops
 

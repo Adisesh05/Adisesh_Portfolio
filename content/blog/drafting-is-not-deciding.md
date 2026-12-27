@@ -15,6 +15,8 @@ The version that stays on does something smaller. It prepares a decision for a p
 
 ## Make the handoff cheap
 
+![A draft goes to a review card, a person approves, edits or rejects, a policy check runs, and every decision is logged](/images/blog/draft-handoff.svg)
+
 Human-in-the-loop only works if reviewing is faster than doing the work yourself. So the draft has to arrive with everything a person needs to approve it in a few seconds:
 
 - The proposed change, shown next to the original it replaces.

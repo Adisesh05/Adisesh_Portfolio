@@ -2,7 +2,7 @@
 title: Hybrid retrieval is a budget, not a stack
 description: Most retrieval problems don't need another index. They need a decision about what each query is allowed to spend before it answers.
 date: '2026-10-06'
-image: /images/blog/cover-retrieval-budget.svg
+image: /images/blog/photo-retrieval-budget.jpg
 status: published
 tags:
   - Retrieval
@@ -14,6 +14,8 @@ Ask a team to describe their retrieval pipeline and you'll usually hear a stack:
 In production, the budget is the design.
 
 ## Retrieval has a cost curve
+
+![Retrieval budget: keyword and vector candidates narrowed by a reranker, de-duplicated, then passed to the prompt, with a no-match exit](/images/blog/retrieval-budget.svg)
 
 Every extra candidate you send to the reranker costs milliseconds. Every extra millisecond eats into the timeout budget downstream. Every passage you paste into the prompt costs tokens and attention, and past a point recall keeps climbing while precision quietly drops.
 

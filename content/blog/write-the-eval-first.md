@@ -2,7 +2,7 @@
 title: Write the eval before you touch the prompt
 description: Tweaking a prompt feels like progress because every change gives you an answer. An eval is what tells you whether the change helped.
 date: '2026-11-18'
-image: /images/blog/cover-eval-first.svg
+image: /images/blog/photo-eval-first.jpg
 status: published
 tags:
   - Evaluation
@@ -12,6 +12,8 @@ tags:
 The habit that costs applied AI teams the most time is prompt-driven development. Someone opens the playground, changes a sentence, reads three outputs, and says the prompt is better. It feels like progress because every change produces an answer. Nothing in that loop tells you whether the change actually held up.
 
 An eval flips the order. Before the prompt, before the retrieval tweak, before the model upgrade, you write down what "good" looks like as a set of cases you can run in seconds.
+
+![The eval loop: write cases, run the eval, change one thing, compare scores, merge in CI](/images/blog/eval-loop.svg)
 
 ## Start with twenty cases, not two hundred
 

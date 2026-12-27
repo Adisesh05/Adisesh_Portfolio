@@ -3,7 +3,7 @@ title: A small eval pyramid for AI features
 description: Many cheap checks, some scenario evals, and a few human reviews. A way to keep quality up without slowing every release.
 date: '2026-05-09'
 status: published
-image: /images/blog/eval-pyramid.svg
+image: /images/blog/photo-eval-pyramid.jpg
 tags:
   - Evaluation
   - Quality
