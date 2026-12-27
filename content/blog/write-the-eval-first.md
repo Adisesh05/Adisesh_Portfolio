@@ -2,6 +2,7 @@
 title: Write the eval before you touch the prompt
 description: Tweaking a prompt feels like progress because every change gives you an answer. An eval is what tells you whether the change helped.
 date: '2026-11-18'
+image: /images/blog/cover-eval-first.svg
 status: published
 tags:
   - Evaluation

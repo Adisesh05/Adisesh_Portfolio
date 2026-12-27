@@ -80,7 +80,7 @@ export const profile = {
   headline: ['I build AI systems that', 'work outside the demo.'],
   focusLine: 'agents · RAG · AI-driven testing',
   intro:
-    'I\'m Adisesh, a final-year CSE (AI & ML) student at SRM. This year I interned as an AI engineer at Tredence, working on agent platforms, retrieval, and the test automation that keeps AI features from breaking in production.',
+    'I\'m Adisesh, a final-year CSE (AI & ML) student at SRM. I interned as an AI engineer at Tredence, working on agent platforms, retrieval, and test automation.',
 
   quote: {
     lead: 'You don’t need to see the whole path.',
@@ -92,31 +92,31 @@ export const profile = {
   portraitLabel: 'Portrait, 4:5',
 
   bio: [
-    'I\'m studying computer science with an AI & ML specialisation at SRM Institute of Science and Technology. Outside class I build AI tools that real people use: workflow automation at Tredence, UI regression testing at Zurich Kotak General Insurance, and recommendation and analytics tools at Mahindra.',
-    'Most of it sits where language models meet automation. That means event-driven platforms made of reusable planning, execution, and self-healing parts, retrieval for enterprise use cases, and multi-agent pipelines that turn UI behaviour into repeatable tests. I care about what actually changed: hours saved, bugs traced to a root cause, revision cycles cut in half.',
-    'Away from the screen I cook, and I play music (Grade 5, Trinity College London). I speak English, Hindi, Tamil and Marathi, and a little German.',
+    'I\'m a final-year CSE (AI & ML) student at SRM. I build AI tools that real people use: workflow automation at Tredence, UI regression testing at Zurich Kotak General Insurance, and recommendation tools at Mahindra.',
+    'Most of my work is where language models meet automation: event-driven platforms, retrieval for enterprise use cases, and multi-agent test pipelines. I care about what changed: hours saved, bugs traced to a root cause, revision cycles cut in half.',
+    'Away from the screen I cook and play music (Grade 5, Trinity College London). I speak English, Hindi, Tamil, Marathi, and a little German.',
   ],
 
   focus: [
     {
       title: 'Agentic workflow automation',
       description:
-        'Event-driven platforms built from reusable planning, execution, and self-healing parts, using LangGraph, Temporal, and tool-using agents.',
+        'Event-driven platforms with planning, execution, and self-healing parts, built on LangGraph and Temporal.',
     },
     {
       title: 'Adaptive & hybrid RAG',
       description:
-        'Retrieval that picks a strategy for each query (keyword, vector, or reranked) and sticks to what the sources say.',
+        'Retrieval that picks keyword, vector, or reranked search per query and sticks to the sources.',
     },
     {
       title: 'AI-driven test automation',
       description:
-        'Multi-agent pipelines that read a UI, write checks for each scenario, and schedule regression runs in Java and Selenium.',
+        'Multi-agent pipelines that read a UI, write the checks, and schedule regression runs.',
     },
     {
       title: 'Full-stack AI products',
       description:
-        'FastAPI, React, and PostgreSQL behind LLM features, with auth, RBAC, real-time state, and a human reviewing the output.',
+        'FastAPI, React, and PostgreSQL behind LLM features, with auth, roles, and human review.',
     },
   ],
 
@@ -157,22 +157,22 @@ export const profile = {
     {
       title: 'Media Intelligence Platform',
       summary:
-        'A LangGraph multi-agent platform where role-scoped agents analyse media, refine content, and edit together in one workspace.',
+        'A LangGraph multi-agent platform where role-scoped agents analyse media and edit content together.',
       outcome:
-        'Edits need human approval and can be undone. It logged 30 tracked changes, and prompt tuning brought revision cycles down from 5-6 passes to 2-3.',
+        'Edits need human approval and can be undone. Prompt tuning cut revision cycles from 5-6 passes to 2-3.',
       tags: ['LangGraph', 'FAISS', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Clerk', 'Resend'],
-      image: '/images/projects/media-intelligence.png',
+      image: '/images/projects/media-intelligence-light.png',
       imageLabel: 'Media Intelligence Platform',
       href: 'https://collabora-sigma.vercel.app',
     },
     {
       title: 'PMOEZ: Workflow Manager',
       summary:
-        'A multi-tenant project management app with organization-level access control, role-based permissions, and automated onboarding emails.',
+        'A multi-tenant project manager with organization-level access, role-based permissions, and onboarding emails.',
       outcome:
-        'Real-time Kanban boards keep 50+ concurrent tasks in sync across shared project boards.',
+        'Real-time Kanban boards keep 50+ concurrent tasks in sync.',
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'Clerk', 'Neon', 'Sanity'],
-      image: '/images/projects/pmoez.png',
+      image: '/images/projects/pmoez-home.png',
       imageLabel: 'PMOEZ workflow manager',
       href: 'https://pmoez.vercel.app',
     },
@@ -186,10 +186,10 @@ export const profile = {
       summary:
         'Workflow automation and RAG for client projects in finance, insurance, healthcare, and hospitality.',
       highlights: [
-        'Built workflow automation for client projects in finance, insurance, healthcare, and hospitality, on an event-driven platform with reusable planning, execution, and self-healing components.',
-        'Implemented adaptive and hybrid RAG pipelines for contextual retrieval and workflow execution, adjusting the retrieval and orchestration logic to each enterprise use case.',
-        'Wrote automation scripts for end-to-end platform testing, workflow health checks, and database and API audit-trail validation, which took a lot of repetitive manual checking off the team.',
-        'Fixed production issues through structured log analysis and root-cause debugging, which improved traceability, workflow reliability, and release stability.',
+        'Built workflow automation on an event-driven platform with reusable planning, execution, and self-healing components.',
+        'Implemented adaptive and hybrid RAG pipelines, tuning retrieval and orchestration to each enterprise use case.',
+        'Wrote scripts for end-to-end platform testing, workflow health checks, and database and API audit-trail validation.',
+        'Fixed production issues through log analysis and root-cause debugging, improving reliability and release stability.',
       ],
       stack: ['Python', 'LangGraph', 'Temporal', 'RAG'],
       images: [
@@ -208,12 +208,12 @@ export const profile = {
       role: 'SDE (AI & Automation) Intern',
       company: 'Zurich Kotak General Insurance',
       summary:
-        'An AI-powered regression testing MVP that checks a product the way a customer would use it, from the first input to the final confirmation.',
+        'An AI-powered regression testing MVP that checks a product the way a customer would use it.',
       highlights: [
-        'Built an AI-powered regression testing MVP in Java and Selenium, using the company\'s internal AI models, that automates 6+ testing workflows.',
-        'Built a multi-agent pipeline that analyses UI elements, generates test cases, and runs the regression tests.',
-        'Scheduled the regression runs with cron jobs and generated Excel results automatically, which cut about 5 hours a week of manual reporting.',
-        'Designed a privacy-first AI architecture with a secure database layer, so internal automation modules can use a local LLM safely.',
+        'Built a regression testing MVP in Java and Selenium, using internal AI models, that automates 6+ workflows.',
+        'Built a multi-agent pipeline that analyses UI elements, generates test cases, and runs them.',
+        'Scheduled runs with cron and generated Excel reports automatically, saving about 5 hours a week.',
+        'Designed a privacy-first architecture so internal modules can use a local LLM safely.',
       ],
       stack: ['Java', 'Selenium', 'Multi-agent', 'Excel automation'],
       images: [
@@ -232,12 +232,12 @@ export const profile = {
       role: 'SDE Intern',
       company: 'Mahindra Nanavati Automotive',
       summary:
-        'Four systems for one dealership: a car recommendation engine, an AI support chatbot, a sales dashboard, and automatic insurance renewal reminders.',
+        'Four systems for one dealership: car recommendations, a support chatbot, a sales dashboard, and renewal reminders.',
       highlights: [
-        'Built a recommendation system that suggests car models from a buyer\'s budget and preferences, which improved lead conversion by about 25%.',
-        'Built an AI customer support chatbot that handled over 70% of queries and passed the rest to a person, which cut manual effort by about 30%.',
-        'Designed an admin dashboard that tracks monthly sales, targets, and employee performance.',
-        'Automated insurance renewal reminder emails, which raised response rates by about 40%.',
+        'Built a car recommendation system from budget and preferences, lifting lead conversion by about 25%.',
+        'Built a support chatbot that handled 70%+ of queries and handed the rest to a person, cutting manual effort by about 30%.',
+        'Designed an admin dashboard for monthly sales, targets, and employee performance.',
+        'Automated insurance renewal emails, raising response rates by about 40%.',
       ],
       stack: ['Python', 'FastAPI', 'scikit-learn', 'PostgreSQL', 'Plotly'],
       images: [
@@ -259,20 +259,20 @@ export const profile = {
       kind: 'Award',
       title: '1st prize, Uncharted Webworks',
       detail:
-        'National-level 24-hour hackathon at RETROFEST’26. Took first place for an AI travel planner designed and deployed in 24 hours.',
+        'National 24-hour hackathon at RETROFEST’26, won with an AI travel planner built and deployed in 24 hours.',
     },
     {
       year: '2026',
       kind: 'Award',
       title: '3rd prize, Atlas of Insights',
-      detail: 'Datathon at RETROFEST’26, a national-level symposium.',
+      detail: 'Datathon at RETROFEST’26.',
     },
     {
       year: '2025',
       kind: 'Milestone',
       title: '900+ DSA & CP problems',
       detail:
-        'A competitive programming milestone, along with a 1400+ CodeChef rating. This is where most of my problem-solving habits come from.',
+        'Plus a 1400+ CodeChef rating. Where most of my problem-solving habits come from.',
     },
     {
       year: '2024',
@@ -285,7 +285,7 @@ export const profile = {
       kind: 'Award',
       title: '1st prize, CodeCraft',
       detail:
-        'National-level hackathon at Aurganon’24. Took first place for an e-commerce site with a support chatbot and AI recommendations.',
+        'National hackathon at Aurganon’24, won with an e-commerce site with a support chatbot and AI recommendations.',
     },
   ] satisfies Achievement[],
 
@@ -297,7 +297,7 @@ export const profile = {
       period: '2023 to 2027',
       cgpa: '9.82',
       cgpaMax: '10',
-      note: 'Final-year undergraduate specialising in artificial intelligence and machine learning.',
+      note: 'Final-year undergraduate specialising in AI and machine learning.',
       coursework: [],
     },
   ] satisfies Education[],
@@ -338,7 +338,7 @@ export const profile = {
 
   resume: {
     title: 'Résumé: Adisesh R. Rao',
-    description: 'One page covering education, three internships, skills, projects, and awards.',
+    description: 'One page: education, internships, skills, projects, awards.',
     meta: 'PDF · 1 page',
     file: '/resumes/resume.pdf',
   } satisfies Resume,

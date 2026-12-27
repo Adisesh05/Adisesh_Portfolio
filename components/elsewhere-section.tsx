@@ -20,7 +20,7 @@ export function ElsewhereSection() {
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Where to find my code, and the quickest ways to reach me.
+                My code and the quickest ways to reach me.
               </p>
             </Reveal>
           </div>

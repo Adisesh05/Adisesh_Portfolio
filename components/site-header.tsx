@@ -12,11 +12,11 @@ type NavItem = { id: string; label: string; href?: string }
 const navItems: NavItem[] = [
   { id: 'ask', label: 'Ask AI' },
   { id: 'profile', label: 'Profile' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'work', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
+  { id: 'work', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
   { id: 'achievements', label: 'Achievements' },
+  { id: 'education', label: 'Education' },
   { id: 'writing', label: 'Writing', href: '/blog' },
   { id: 'contact', label: 'Contact' },
   { id: 'elsewhere', label: 'Elsewhere' },
@@ -175,7 +175,7 @@ export function SiteHeader() {
         <a
           href="/"
           aria-label={`${profile.name} - home`}
-          className="shrink-0 font-serif text-[1.65rem] leading-none tracking-tight text-foreground transition-colors hover:text-primary"
+          className="shrink-0 py-2.5 font-serif text-[1.65rem] leading-none tracking-tight text-foreground transition-colors hover:text-primary"
         >
           {profile.name}
           <span aria-hidden className="text-primary">

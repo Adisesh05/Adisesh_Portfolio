@@ -75,7 +75,7 @@ export function EducationSection() {
           </Reveal>
           <Reveal delay={80}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:justify-self-end">
-              A CS degree with an AI &amp; ML specialisation, and the certifications I picked up along the way.
+              My degree and certifications.
             </p>
           </Reveal>
         </div>

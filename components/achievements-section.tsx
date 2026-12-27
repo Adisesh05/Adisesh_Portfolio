@@ -18,7 +18,7 @@ export function AchievementsSection() {
           </Reveal>
           <Reveal delay={80}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:justify-self-end">
-              Two national-level first prizes, plus the problem-solving practice that sits behind them.
+              Hackathon wins and competitive programming.
             </p>
           </Reveal>
         </div>

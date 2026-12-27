@@ -2,6 +2,7 @@
 title: Drafting is not deciding
 description: The assistants that last on real teams prepare a decision for a person. They don't make it for them.
 date: '2026-09-12'
+image: /images/blog/cover-draft-decide.svg
 status: published
 tags:
   - Human-in-the-loop

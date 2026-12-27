@@ -2,6 +2,7 @@
 title: Hybrid retrieval is a budget, not a stack
 description: Most retrieval problems don't need another index. They need a decision about what each query is allowed to spend before it answers.
 date: '2026-10-06'
+image: /images/blog/cover-retrieval-budget.svg
 status: published
 tags:
   - Retrieval

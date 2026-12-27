@@ -21,11 +21,11 @@ export default function Page() {
       <QuoteBand />
       <AiConcierge />
       <ProfileSection />
-      <SkillsSection />
-      <ProjectsSection />
       <ExperienceSection />
-      <EducationSection />
+      <ProjectsSection />
+      <SkillsSection />
       <AchievementsSection />
+      <EducationSection />
       <WritingSection />
       <ConnectSection />
       <ElsewhereSection />

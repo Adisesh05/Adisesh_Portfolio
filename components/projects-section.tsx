@@ -18,7 +18,7 @@ export function ProjectsSection() {
           </Reveal>
           <Reveal delay={80}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:justify-self-end">
-              Two live platforms and two national-hackathon builds that I designed and shipped.
+              Two live platforms I built and shipped.
             </p>
           </Reveal>
         </div>

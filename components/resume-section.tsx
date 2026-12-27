@@ -66,7 +66,7 @@ export function ResumeSection() {
                 href={profile.resume.file}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-foreground/85 underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                className="inline-flex min-h-9 items-center gap-1 text-foreground/85 underline decoration-border underline-offset-4 transition-colors hover:text-primary"
               >
                 Open full PDF
                 <ExternalLink aria-hidden className="size-3" />

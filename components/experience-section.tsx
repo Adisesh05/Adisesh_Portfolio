@@ -21,8 +21,7 @@ export function ExperienceSection() {
           </Reveal>
           <Reveal delay={80}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:justify-self-end">
-              Three internships across applied AI, AI-driven automation, and full-stack products. In each one I owned a
-              piece of the work I could measure.
+              Three internships, each with a piece of work I could measure.
             </p>
           </Reveal>
         </div>

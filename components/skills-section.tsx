@@ -71,8 +71,7 @@ export function SkillsSection() {
           </Reveal>
           <Reveal delay={80}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:justify-self-end">
-              From models down to deployment and tooling: the languages, frameworks, and infrastructure
-              behind the work on this page.
+              Languages, frameworks, and infrastructure behind the work.
             </p>
           </Reveal>
         </div>
