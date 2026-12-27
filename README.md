@@ -120,4 +120,6 @@ public/         Images and the résumé PDF
 
 ## License
 
-© Adisesh R. Rao. All rights reserved. The code, copy, images and essays in this repository may not be copied or reused without permission.
+© 2027 Adisesh R. Rao. All rights reserved.
+
+This is a proprietary license, not an open-source one. The code, copy, images, photographs, essays, designs and the Orby character in this repository may not be copied, modified, redistributed, hosted, scraped, or used to train AI models without written permission. See [LICENSE](LICENSE) for the full terms.

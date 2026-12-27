@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   description,
   applicationName: `${profile.fullName} - Portfolio`,
   authors: [{ name: profile.fullName }],
+  other: { copyright: `© 2027 ${profile.fullName}. All rights reserved.` },
   creator: profile.fullName,
   keywords: [
     'AI engineer',

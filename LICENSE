@@ -1,21 +1,61 @@
-MIT License
+PROPRIETARY LICENSE - ALL RIGHTS RESERVED
 
-Copyright (c) 2026 Adisesh Rao
+Copyright (c) 2027 Adisesh R. Rao. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository and the website it builds (together, the "Work") include the
+source code, written content (including essays and blog posts), text, designs,
+layouts, illustrations, diagrams, animations, the "Orby" character and its
+artwork, photographs, logos created by the author, and all other material
+authored by Adisesh R. Rao (the "Owner").
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NO LICENSE GRANTED
+   No license or right of any kind is granted to you in the Work, except as set
+   out in section 2. The Work is not open source and is not free software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. WHAT YOU MAY DO
+   - View the published website in a web browser.
+   - View this repository on GitHub, and fork it only to the extent that
+     GitHub's Terms of Service require GitHub to allow, for the sole purpose of
+     viewing it on GitHub.
+   - Quote short excerpts of the written content with clear credit to the Owner
+     and a link to the original, as permitted by applicable law.
+
+3. WHAT YOU MAY NOT DO
+   Without the Owner's prior written permission, you may not:
+   a. copy, reproduce, download for reuse, mirror, or republish the Work or any
+      part of it, whether in source, compiled or rendered form;
+   b. modify, adapt, translate, or create derivative works from the Work;
+   c. distribute, sublicense, sell, rent, lease, or host the Work or any part of
+      it, including as a template, theme, starter kit, or portfolio of your own;
+   d. use the design, layout, copy, images, photographs, branding, the name
+      "Orby", or any content of the Work to represent it as your own, or to
+      suggest the Owner endorses you;
+   e. use the Owner's name, photographs, voice, or likeness in any way;
+   f. scrape, crawl, or otherwise collect the Work to build datasets, or use the
+      Work or any part of it to train, fine-tune, evaluate, or prompt machine
+      learning or AI models;
+   g. remove or alter any copyright, license, or attribution notice;
+   h. attempt to bypass any security, rate-limit, or access control in the Work
+      or in the services it runs on.
+
+4. THIRD-PARTY MATERIAL
+   The Work depends on open-source libraries (for example Next.js, React, and
+   Tailwind CSS) and on third-party services. Those remain under their own
+   licenses and terms, which this license does not change. Names, logos, and
+   marks of other companies and organizations shown on the site belong to their
+   respective owners and are used only to describe the Owner's history.
+
+5. ENFORCEMENT
+   Any use of the Work that is not expressly permitted above is a violation of
+   the Owner's copyright and may be reported and pursued under applicable law,
+   including by takedown notices to hosting providers and platforms.
+
+6. NO WARRANTY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+   OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.
+
+7. PERMISSION
+   To ask for permission to use any part of the Work, contact the Owner at
+   adisesh2267@gmail.com. Permission is only effective if it is given in
+   writing by the Owner.
