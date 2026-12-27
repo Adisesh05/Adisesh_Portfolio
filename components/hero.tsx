@@ -66,15 +66,6 @@ export function Hero() {
             </h1>
           </Reveal>
 
-          <Reveal delay={115}>
-            <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-sans text-xs uppercase tracking-[0.14em] text-primary">
-              Focus
-              <span className="normal-case tracking-[0.04em] text-muted-foreground">
-                {profile.focusLine}
-              </span>
-            </p>
-          </Reveal>
-
           <Reveal delay={140}>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
               {profile.intro}
