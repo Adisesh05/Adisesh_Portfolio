@@ -15,6 +15,7 @@ export function buildInvite({
   attendeeName,
   attendeeEmail,
   topic,
+  location,
 }: {
   id: string
   start: Date
@@ -22,6 +23,7 @@ export function buildInvite({
   attendeeName: string
   attendeeEmail: string
   topic: string
+  location?: string
 }) {
   const domain = profile.email.split('@')[1] || 'example.com'
   const lines = [
@@ -37,7 +39,7 @@ export function buildInvite({
     `DTEND:${icsDate(end)}`,
     `SUMMARY:${icsText(`Intro call - ${attendeeName} × ${profile.name}`)}`,
     `DESCRIPTION:${icsText(`Topic: ${topic}\nBooked through ${profile.name}'s portfolio site.`)}`,
-    'LOCATION:Video call (link to follow by email)',
+    `LOCATION:${icsText(location ?? 'Video call (link to follow by email)')}`,
     `ORGANIZER;CN="${profile.name}":mailto:${profile.email}`,
     `ATTENDEE;CN="${attendeeName.replace(/["\r\n]/g, '')}";ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED:mailto:${attendeeEmail}`,
     'STATUS:CONFIRMED',

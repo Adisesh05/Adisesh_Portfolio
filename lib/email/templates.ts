@@ -11,6 +11,7 @@ export type BookingEmailData = {
   timeLabel: string
   fullDateLabel: string
   cancelUrl?: string
+  meetUrl?: string | null
   source?: string
 }
 
@@ -68,7 +69,9 @@ function siteUrl() {
   return process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') || null
 }
 
-type Button = { label: string; href: string }
+type Button = { label: string; href: string
+  showUrl?: boolean
+}
 
 type LayoutOptions = {
   eyebrow: string
@@ -106,11 +109,12 @@ ${rows
     : ''
 
   const buttonHtml = button
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 26px;">
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 ${button.showUrl ? '12px' : '26px'};">
 <tr><td style="border-radius:999px;background-color:${palette.accent};">
   <a href="${escapeHtml(button.href)}" style="display:inline-block;padding:12px 24px;font-family:${sans};font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:999px;">${escapeHtml(button.label)}</a>
 </td></tr>
-</table>`
+</table>${button.showUrl ? `
+<p style="margin:0 0 26px;font-family:${sans};font-size:13px;line-height:1.6;color:${palette.muted};">Button not working? Copy this link into your browser:<br><a href="${escapeHtml(button.href)}" style="color:${palette.accent};word-break:break-all;">${escapeHtml(button.href)}</a></p>` : ''}`
     : ''
 
   const linkHtml = link
@@ -137,10 +141,8 @@ ${rows
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:${palette.card};border-radius:14px;overflow:hidden;">
     <tr><td style="background-color:${palette.header};padding:20px 28px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td width="40" valign="middle">
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-            <td align="center" valign="middle" width="36" height="36" style="width:36px;height:36px;border:1px solid ${palette.accentSoft};border-radius:18px;font-family:${serif};font-size:20px;font-style:italic;line-height:36px;color:${palette.accentSoft};">${escapeHtml(profile.name.charAt(0))}</td>
-          </tr></table>
+        <td width="${68}" valign="middle">
+          <img src="cid:orby" width="72" height="72" alt="Orby" bgcolor="${palette.header}" style="display:block;width:72px;height:72px;border:0;border-radius:36px;background-color:${palette.header};color:${palette.headerText};font-family:${serif};font-size:14px;">
         </td>
         <td valign="middle" style="padding-left:12px;font-family:${serif};font-size:19px;color:${palette.headerText};">${escapeHtml(profile.name)}<span style="color:${palette.accentSoft};">.</span></td>
         <td align="right" valign="middle" style="font-family:${sans};font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:${palette.headerMuted};">${escapeHtml(eyebrow)}</td>
@@ -184,10 +186,10 @@ function plainText(parts: {
     '',
     ...(parts.rows?.length ? [...parts.rows.map((r) => `${r.label}: ${r.value}`), ''] : []),
     ...(parts.block ? [`${parts.block.label}:`, parts.block.text, ''] : []),
-    ...(parts.button ? [`${parts.button.label}: ${parts.button.href}`, ''] : []),
+    ...(parts.button ? [parts.button.showUrl ? `${parts.button.label}. Or copy this link into your browser: ${parts.button.href}` : `${parts.button.label}: ${parts.button.href}`, ''] : []),
     parts.outro,
     ...(parts.signoff ? ['', 'Talk soon,', profile.name] : []),
-    ...(parts.link ? ['', `${parts.link.label.replace('|', '')}: ${parts.link.href}`] : []),
+    ...(parts.link ? ['', `${parts.link.label.replace('|', ' ')}: ${parts.link.href}`] : []),
     '',
     '--',
     `${profile.fullName}, ${profile.role}`,
@@ -213,15 +215,18 @@ export function bookingVisitorEmail(data: BookingEmailData): EmailContent {
   return build(
     {
       eyebrow: 'Call confirmed',
-      title: "You're booked in",
-      intro: `Hi ${firstName(data.name)}, your intro call with ${profile.name} is confirmed. The attached invite will add it to your calendar.`,
+      title: 'Your call is booked',
+      intro: `Hi ${firstName(data.name)}, your intro call with ${profile.name} is confirmed.${data.meetUrl ? ' Use the button below to join. No sign-in or approval is needed.' : ' The attached invite will add it to your calendar.'}`,
       rows: [
         { label: 'When', value: `${data.fullDateLabel}, ${data.timeLabel}` },
         { label: 'Length', value: `${scheduling.slotMinutes} minutes` },
         { label: 'Topic', value: oneLine(data.topic) },
         { label: 'Reference', value: data.id.slice(0, 8).toUpperCase() },
       ],
-      outro: "I'll send the video link before we meet. If the time stops working, reply to this email and we'll sort out another one.",
+      button: data.meetUrl ? { label: 'Join Google Meet', href: data.meetUrl, showUrl: true } : undefined,
+      outro: data.meetUrl
+        ? "You'll get a reminder 15 minutes before, and a Google Calendar invite is on its way. If the time stops working, just reply to this email."
+        : "I'll send the video link before we meet. If the time stops working, reply to this email and we'll sort out another one.",
       link: data.cancelUrl ? { label: "Can't make it?|Cancel this call", href: data.cancelUrl } : undefined,
       signoff: true,
     },
@@ -243,12 +248,31 @@ export function bookingOwnerEmail(data: BookingEmailData): EmailContent {
     {
       eyebrow: 'New booking',
       title: `${firstName(data.name)} booked a call`,
-      intro: `${oneLine(data.name)} booked an intro call with you. The slot is taken on your calendar and the invite is attached.`,
+      intro: `${oneLine(data.name)} booked an intro call. ${data.meetUrl ? 'It is on your calendar with a Google Meet link.' : 'The invite is attached.'}`,
       rows,
-      button: replyButton(data.name, data.email, data.topic),
-      outro: 'They have their own confirmation with a calendar invite. Reply to this email to reach them directly.',
+      button: data.meetUrl ? { label: 'Join Google Meet', href: data.meetUrl, showUrl: true } : replyButton(data.name, data.email, data.topic),
+      link: data.meetUrl ? { label: 'Need to reach them?|Reply to ' + firstName(data.name), href: replyButton(data.name, data.email, data.topic).href } : undefined,
+      outro: 'They have the same link. Reply to this email to reach them.',
     },
     `New call: ${oneLine(data.name)}, ${data.dateLabel} at ${data.timeLabel}`,
+  )
+}
+
+export function reminderEmail(data: BookingEmailData, audience: 'visitor' | 'owner'): EmailContent {
+  const who = audience === 'visitor' ? profile.name : oneLine(data.name)
+  return build(
+    {
+      eyebrow: 'Starting soon',
+      title: 'Your call starts in 15 minutes',
+      intro: `${audience === 'visitor' ? `Hi ${firstName(data.name)}, your` : 'Your'} intro call with ${who} starts at ${data.timeLabel}. Use the button below to join. No approval is needed.`,
+      rows: [
+        { label: 'When', value: `${data.fullDateLabel}, ${data.timeLabel}` },
+        { label: 'Topic', value: oneLine(data.topic) },
+      ],
+      button: data.meetUrl ? { label: 'Join Google Meet', href: data.meetUrl, showUrl: true } : undefined,
+      outro: 'See you there.',
+    },
+    `Starting soon: call at ${data.timeLabel}`,
   )
 }
 
@@ -257,7 +281,7 @@ export function cancelVisitorEmail(data: BookingEmailData): EmailContent {
     {
       eyebrow: 'Call cancelled',
       title: 'Your call is cancelled',
-      intro: `Hi ${firstName(data.name)}, your intro call with ${profile.name} has been cancelled using the link in your confirmation email. The attached update will remove it from your calendar if your mail app supports it.`,
+      intro: `Hi ${firstName(data.name)}, your intro call with ${profile.name} has been cancelled. It will be removed from your calendar.`,
       rows: [
         { label: 'Was', value: `${data.fullDateLabel}, ${data.timeLabel}` },
         { label: 'Topic', value: oneLine(data.topic) },

@@ -1,5 +1,6 @@
 import { createTransport } from 'nodemailer'
 import { profile } from '@/lib/profile'
+import { orbyGifBase64 } from '@/lib/email/orby-gif'
 import type { EmailContent } from '@/lib/email/templates'
 
 type Attachment = { filename: string; content: string; contentType?: string }
@@ -34,6 +35,10 @@ function smtpConfig(): SmtpConfig | null {
   return { host, port, secure, user, pass, from }
 }
 
+export function emailsConfigured() {
+  return smtpConfig() !== null
+}
+
 export async function sendEmail({ to, content, replyTo, attachments }: SendArgs): Promise<SendResult> {
   const config = smtpConfig()
   if (!config) {
@@ -59,11 +64,17 @@ export async function sendEmail({ to, content, replyTo, attachments }: SendArgs)
       subject: content.subject,
       html: content.html,
       text: content.text,
-      attachments: attachments?.map((file) => ({
-        filename: file.filename,
-        content: Buffer.from(file.content, 'base64'),
-        contentType: file.contentType,
-      })),
+      attachments: [
+        ...(attachments ?? []).map((file) => ({
+          filename: file.filename,
+          content: Buffer.from(file.content, 'base64'),
+          contentType: file.contentType,
+        })),
+        // Inline image used by the header (cid:orby), so it shows without "display images" or any hosting.
+        ...(content.html.includes('cid:orby')
+          ? [{ filename: 'orby.gif', content: Buffer.from(orbyGifBase64, 'base64'), contentType: 'image/gif', cid: 'orby', contentDisposition: 'inline' as const }]
+          : []),
+      ],
     })
     return { sent: true }
   } catch (error) {
