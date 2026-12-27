@@ -43,7 +43,7 @@ export function AiConcierge() {
               ))}
             </ul>
             <p className="text-[11px] text-muted-foreground/80">
-              Click the orb. It codes, cycles, swims and plays
+              Click the orb to see it play.
             </p>
           </div>
         </Reveal>
@@ -54,13 +54,12 @@ export function AiConcierge() {
           </Reveal>
           <Reveal delay={60}>
             <h2 className="mt-6 max-w-xl text-balance font-serif text-3xl leading-[1.1] tracking-[-0.01em] text-foreground sm:text-4xl">
-              Questions about my work? <em className="text-primary">Ask the site.</em>
+              Questions about my work? <em className="text-primary">Ask Orby.</em>
             </h2>
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              It answers from this page and my essays. Ask about a project and it gives you the live link, ask about
-              my work and it pulls up the details, or ask for the résumé and it sends the PDF.
+              Orby answers from this page and my essays. Ask for a project link, the résumé, or book a call.
             </p>
           </Reveal>
 

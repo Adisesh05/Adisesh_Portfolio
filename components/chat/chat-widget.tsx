@@ -267,7 +267,7 @@ export function ChatWidget() {
     if (!open) return
     const vv = window.visualViewport
     const root = document.documentElement
-    const small = window.matchMedia('(max-width: 639px)')
+    const small = window.matchMedia('(max-width: 639px), (max-height: 500px)')
     function fit() {
       if (!vv || !small.matches) {
         root.style.removeProperty('--vvh')
@@ -346,8 +346,8 @@ export function ChatWidget() {
     submit()
   }
 
-  const orbState = pending ? 'thinking' : speaking ? 'speaking' : 'idle'
-  const statusLabel = pending ? 'Reading this site…' : 'Projects · résumé · book a call'
+  const orbState = 'idle'
+  const statusLabel = pending ? 'Thinking…' : "My master's assistant"
 
   return (
     <div
@@ -360,14 +360,13 @@ export function ChatWidget() {
       {open && (
         <section
           role="dialog"
-          aria-label={`AI assistant for ${profile.name}`}
-          className="animate-rise relative flex h-[min(40rem,calc(100vh-6.5rem))] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border max-sm:fixed max-sm:inset-x-0 max-sm:top-[var(--vvt,0px)] max-sm:h-[var(--vvh,100dvh)] max-sm:w-full max-sm:rounded-none max-sm:border-0 border-primary/25 bg-card/95 shadow-[0_0_70px_-24px_var(--primary),0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          aria-label={`Orby, the assistant for ${profile.name}`}
+          className="animate-rise relative flex h-[min(40rem,calc(100vh-6.5rem))] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border max-sm:fixed max-sm:inset-x-0 max-sm:top-[var(--vvt,0px)] max-sm:h-[var(--vvh,100dvh)] max-sm:w-full max-sm:rounded-none max-sm:border-0 [@media(max-height:500px)]:fixed [@media(max-height:500px)]:inset-x-0 [@media(max-height:500px)]:top-[var(--vvt,0px)] [@media(max-height:500px)]:h-[var(--vvh,100dvh)] [@media(max-height:500px)]:w-full [@media(max-height:500px)]:rounded-none [@media(max-height:500px)]:border-0 border-primary/25 bg-card/95 shadow-[0_0_70px_-24px_var(--primary),0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
         >
           <div
             aria-hidden
             className="hud-surface pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"
           />
-          {pending && <div aria-hidden className="hud-scan" />}
 
           <span aria-hidden className="pointer-events-none absolute left-2 top-2 z-20 size-4 rounded-tl-lg border-l border-t border-primary/50" />
           <span aria-hidden className="pointer-events-none absolute right-2 top-2 z-20 size-4 rounded-tr-lg border-r border-t border-primary/50" />
@@ -378,7 +377,7 @@ export function ChatWidget() {
             <div className="flex items-center gap-3">
               <JarvisOrb state={orbState} size={48} />
               <div>
-                <p className="text-sm font-medium leading-none text-foreground">Ask {profile.name}&apos;s AI</p>
+                <p className="text-sm font-medium leading-none text-foreground">Orby</p>
                 <p aria-live="polite" className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-primary" />
                   {statusLabel}
@@ -422,10 +421,9 @@ export function ChatWidget() {
             {messages.length === 0 && (
               <div className="flex flex-col items-center px-2 pb-2 pt-5 text-center">
                 <JarvisOrb state="idle" size={96} />
-                <p className="mt-5 font-serif text-xl text-foreground">How can I help?</p>
+                <p className="mt-5 font-serif text-xl text-foreground">Hi, I&apos;m Orby.</p>
                 <p className="mt-2 max-w-[17rem] text-xs leading-relaxed text-muted-foreground">
-                  Ask about {profile.name}&apos;s projects, experience, or writing. I can pull up the links and the
-                  résumé PDF for you.
+                  I will be telling you about my master {profile.name}: his projects, experience and writing. I can pull up links, the résumé PDF, or book you a call with him.
                 </p>
                 <div className="mt-5 flex w-full flex-col gap-2">
                   {suggestions.map((suggestion, index) => (
@@ -533,19 +531,17 @@ export function ChatWidget() {
             )}
 
             {pending && (
-              <div className="animate-rise flex items-center gap-3 px-1 py-1">
-                <span className="sr-only">Assistant is looking through the site</span>
-                <span aria-hidden className="flex h-5 items-end gap-0.5">
-                  {[0, 1, 2, 3, 4].map((bar) => (
+              <div className="animate-rise flex items-center gap-2.5 px-1" role="status">
+                <JarvisOrb state="thinking" size={24} className="mt-0.5" />
+                <span className="sr-only">Orby is thinking</span>
+                <span aria-hidden className="flex items-center gap-1.5 rounded-2xl border border-border/60 bg-background/50 px-3.5 py-2.5">
+                  {[0, 1, 2].map((dot) => (
                     <span
-                      key={bar}
-                      className="h-5 w-0.5 animate-eq rounded-full bg-primary"
-                      style={{ animationDelay: `${bar * 110}ms` }}
+                      key={dot}
+                      className="size-1.5 animate-bounce rounded-full bg-primary/80"
+                      style={{ animationDelay: `${dot * 140}ms`, animationDuration: '1s' }}
                     />
                   ))}
-                </span>
-                <span aria-hidden className="text-xs text-muted-foreground">
-                  Reading projects, writing, and résumé…
                 </span>
               </div>
             )}
@@ -553,7 +549,7 @@ export function ChatWidget() {
 
           <form onSubmit={handleSubmit} className="relative z-10 border-t border-border/70 bg-background/40 px-4 py-3.5 backdrop-blur">
             <label htmlFor="assistant-input" className="sr-only">
-              Message the assistant
+              Message Orby
             </label>
             <div className="flex items-end gap-2 rounded-2xl border border-input bg-background/80 px-3 py-2 transition-all duration-300 focus-within:border-primary/60 focus-within:shadow-[0_0_0_1px_color-mix(in_oklab,var(--primary)_35%,transparent),0_0_24px_-10px_var(--primary)]">
               <textarea
@@ -563,7 +559,7 @@ export function ChatWidget() {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask a question or book a call…"
+                placeholder="Ask Orby anything, or book a call…"
                 className="max-h-24 min-h-5 flex-1 resize-none bg-transparent py-1 text-base text-foreground sm:text-sm outline-none placeholder:text-muted-foreground/60"
               />
               <button
@@ -603,10 +599,10 @@ export function ChatWidget() {
             className="group relative inline-flex h-14 items-center justify-center gap-3 rounded-full border border-primary/35 bg-card/95 p-1.5 shadow-[0_0_40px_-14px_var(--primary),0_18px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 sm:justify-start sm:pr-4"
           >
             <JarvisOrb state="idle" size={48} />
-            <span className="sr-only sm:hidden">Ask my AI</span>
+            <span className="sr-only sm:hidden">Ask Orby</span>
             {/* On phones the label would cover a third of the screen, so the launcher is just the orb. */}
             <span className="hidden flex-col items-start pr-1 text-left leading-none sm:flex">
-              <span className="text-sm font-medium text-foreground">Ask my AI</span>
+              <span className="text-sm font-medium text-foreground">Ask Orby</span>
               <span className="mt-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                 <Sparkles aria-hidden className="size-2.5 text-primary" />
                 AI assistant

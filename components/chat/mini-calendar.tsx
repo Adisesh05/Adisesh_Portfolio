@@ -35,7 +35,7 @@ export function MiniCalendar({ days, onPick }: { days: string[]; onPick: (label:
           onClick={() => shift(-1)}
           disabled={atStart}
           aria-label="Previous month"
-          className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary disabled:opacity-30"
+          className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary disabled:opacity-30"
         >
           <ChevronLeft aria-hidden className="size-4" />
         </button>
@@ -47,7 +47,7 @@ export function MiniCalendar({ days, onPick }: { days: string[]; onPick: (label:
           onClick={() => shift(1)}
           disabled={atEnd}
           aria-label="Next month"
-          className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary disabled:opacity-30"
+          className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary disabled:opacity-30"
         >
           <ChevronRight aria-hidden className="size-4" />
         </button>

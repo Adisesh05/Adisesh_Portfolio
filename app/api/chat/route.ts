@@ -16,6 +16,8 @@ function clean(value: unknown) {
     : ''
 }
 
+export const maxDuration = 30
+
 export async function POST(request: Request) {
   const gate = await guardJson(request, { name: 'chat', perClient: 60, global: 300, windowMs: 10 * 60_000, maxBytes: 12_000 })
   if (!gate.ok) return gate.response

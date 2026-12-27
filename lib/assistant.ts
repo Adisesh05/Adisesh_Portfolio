@@ -205,7 +205,7 @@ function answerProjects(query: string): Topic {
 
 function answerAbout(): Topic {
   return {
-    text: `I'm the assistant on ${profile.name}'s portfolio. I answer from what is on this site: projects, experience, skills, education, writing, and the résumé. I can also check open call slots.`,
+    text: `Hi, I\'m **Orby**. I live on my master ${profile.name}\'s portfolio and I tell visitors about him: his projects, experience, skills, education, writing and the résumé. I can also check his open call slots and book one for you.`,
     links: [{ label: 'Profile section', href: '#profile' }],
   }
 }
@@ -387,7 +387,7 @@ function answerAchievements(): Topic {
     text: [
       '**Awards and milestones**, newest first:',
       profile.achievements
-        .map((item) => `- **${item.year} · ${item.kind}**: ${item.title}. ${item.detail}`)
+        .map((item) => `- **${item.year} · ${item.kind}**: ${item.title}. ${item.detail.replace(/\bmy\b/g,'his')}`)
         .join('\n'),
     ].join('\n\n'),
     links: [{ label: 'Achievements', href: '#achievements', hint: 'All of them' }],
@@ -397,7 +397,7 @@ function answerAchievements(): Topic {
 function answerFocus(): Topic {
   return {
     text: [
-      profile.intro,
+      `In my master ${profile.name}\'s own words: “${profile.intro}”`,
       '**Four focus areas:**',
       profile.focus.map((item) => `- **${item.title}**: ${item.description}`).join('\n'),
     ].join('\n\n'),
@@ -556,7 +556,7 @@ export async function answerQuestion(
     /^(hi|hello|hey|hola|namaste|greetings|good (morning|afternoon|evening))\b/.test(query)
   if (greeting) {
     return {
-      text: `Hi! This assistant answers from ${profile.name}'s site: projects, experience, skills, writing, and the résumé. What would you like to see?`,
+      text: `Hi, I\'m **Orby**! I will be telling you about my master ${profile.name}: his projects, experience, skills, writing and résumé. What would you like to know?`,
       links: [
         { label: 'Projects', href: '#work' },
         { label: 'Writing', href: '/blog' },
