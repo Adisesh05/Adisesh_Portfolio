@@ -8,7 +8,7 @@ export function QuoteBand() {
       <Parallax speed={0.12} className="absolute left-1/2 top-[10%] -translate-x-1/2">
         <div className="size-80 rounded-full bg-primary/6 blur-3xl" />
       </Parallax>
-      <div className="relative mx-auto max-w-5xl px-6 py-12 text-center md:py-16">
+      <div className="relative mx-auto max-w-5xl px-6 py-9 text-center md:py-11">
         <Reveal>
           <span
             aria-hidden

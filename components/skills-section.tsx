@@ -40,7 +40,7 @@ export function SkillsSection() {
 
   return (
     <section id="skills" className="scroll-mt-16 border-t border-border/60">
-      <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+      <div className="mx-auto max-w-5xl px-6 py-9 md:py-12">
         <Reveal>
           <SectionLabel>Skills</SectionLabel>
         </Reveal>

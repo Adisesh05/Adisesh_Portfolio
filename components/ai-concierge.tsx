@@ -22,7 +22,7 @@ export function AiConcierge() {
       />
       <div aria-hidden className="hud-scan opacity-70" />
 
-      <div className="relative mx-auto grid max-w-5xl items-center gap-12 px-6 py-14 md:py-16 lg:grid-cols-[auto_1fr] lg:gap-16 lg:py-20">
+      <div className="relative mx-auto grid max-w-5xl items-center gap-8 px-6 py-9 md:py-11 lg:grid-cols-[auto_1fr] lg:gap-14 lg:py-12">
         <Reveal className="mx-auto">
           <div className="relative flex flex-col items-center gap-6">
             <div className="animate-float">

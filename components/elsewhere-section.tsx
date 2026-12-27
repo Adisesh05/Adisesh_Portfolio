@@ -7,7 +7,7 @@ import { profile } from '@/lib/profile'
 export function ElsewhereSection() {
   return (
     <section id="elsewhere" className="scroll-mt-16 border-t border-border/60">
-      <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+      <div className="mx-auto max-w-5xl px-6 py-9 md:py-12">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <Reveal>

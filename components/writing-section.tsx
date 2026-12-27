@@ -12,7 +12,7 @@ export async function WritingSection() {
 
   return (
     <section id="writing" className="scroll-mt-16 border-t border-border/60">
-      <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+      <div className="mx-auto max-w-5xl px-6 py-9 md:py-12">
         <Reveal>
           <SectionLabel>Writing</SectionLabel>
         </Reveal>

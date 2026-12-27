@@ -51,7 +51,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-5xl items-center gap-14 px-6 pb-14 pt-12 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-20">
+      <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-6 pb-10 pt-10 md:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-14">
         <div>
           <Reveal>
             <p className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">

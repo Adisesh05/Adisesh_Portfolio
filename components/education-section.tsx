@@ -62,7 +62,7 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
 export function EducationSection() {
   return (
     <section id="education" className="scroll-mt-16 border-t border-border/60">
-      <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+      <div className="mx-auto max-w-5xl px-6 py-9 md:py-12">
         <Reveal>
           <SectionLabel>Education</SectionLabel>
         </Reveal>
