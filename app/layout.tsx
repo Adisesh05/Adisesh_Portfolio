@@ -24,7 +24,8 @@ const instrumentSerif = Instrument_Serif({
 })
 
 const title = `${profile.name} - ${profile.role}`
-const description = profile.intro
+const description =
+  'Adisesh Rao is an AI engineer intern and final-year CSE (AI & ML) student at SRM. He builds agent platforms, retrieval, and test automation.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
