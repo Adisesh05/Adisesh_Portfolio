@@ -313,8 +313,7 @@ export function ConnectPanel({
 
             <Reveal delay={80}>
               <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
-                Book a {scheduling.slotMinutes}-minute intro call on the calendar, or send a note about the role, the
-                product, or the problem. I read every message and reply within two business days.
+                Book a {scheduling.slotMinutes}-minute intro call, or send a note about the role or the problem. I reply within two business days.
               </p>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
                 Calls run any day of the week, {windowSummary} {scheduling.timezoneLabel}.
@@ -326,7 +325,7 @@ export function ConnectPanel({
                   <dd>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                      className="inline-block py-1.5 text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
                     >
                       {profile.email}
                     </a>
@@ -473,7 +472,7 @@ export function ConnectPanel({
                           onClick={() => setViewMonth(months[monthIndex - 1] ?? activeMonth)}
                           disabled={monthIndex <= 0}
                           className={cn(
-                            'flex size-7 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-30',
+                            'flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-30',
                             focusRing,
                           )}
                         >
@@ -486,7 +485,7 @@ export function ConnectPanel({
                           onClick={() => setViewMonth(months[monthIndex + 1] ?? activeMonth)}
                           disabled={monthIndex < 0 || monthIndex >= months.length - 1}
                           className={cn(
-                            'flex size-7 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-30',
+                            'flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-30',
                             focusRing,
                           )}
                         >

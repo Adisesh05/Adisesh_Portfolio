@@ -112,7 +112,7 @@ export function CardCarousel({ images, label, sizes = '(min-width: 1024px) 30vw,
                   aria-label={`Show photo ${i + 1} of ${count} for ${label}`}
                   aria-current={i === current ? 'true' : undefined}
                   className={cn(
-                    'h-1.5 rounded-full transition-all duration-300',
+                    'relative h-1.5 rounded-full transition-all duration-300 before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[""]',
                     i === current ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/50 hover:bg-muted-foreground',
                   )}
                 />

@@ -30,7 +30,7 @@ export function HighlightsList({ items, visible = 2 }: { items: string[]; visibl
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
           aria-controls={id}
-          className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary/80"
+          className="mt-1 inline-flex min-h-9 items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary/80"
         >
           {expanded ? 'Show less' : `Show ${hidden} more`}
           <ChevronDown aria-hidden className={cn('size-3.5 transition-transform duration-300', expanded && 'rotate-180')} />
