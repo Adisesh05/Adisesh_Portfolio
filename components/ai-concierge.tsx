@@ -7,11 +7,12 @@ import { profile } from '@/lib/profile'
 
 const prompts = [
   `What does ${profile.name} work on?`,
+  'Book a call with Adisesh',
   'Show me a recent project',
   'Download the résumé as a PDF',
 ]
 
-const telemetry = ['Answers from this site', 'Project links + résumé PDF']
+const telemetry = ['Answers from this site', 'Books calls with me', 'Project links + résumé PDF']
 
 export function AiConcierge() {
   return (
@@ -59,7 +60,7 @@ export function AiConcierge() {
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              Orby answers from this page and my essays. Ask for a project link, the résumé, or book a call.
+              Orby answers from this page and my essays, and it can book a call with me right in the chat. Pick a day and time and you get a Google Meet link by email.
             </p>
           </Reveal>
 
