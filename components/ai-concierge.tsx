@@ -19,7 +19,7 @@ export function AiConcierge() {
     <section id="ask" className="relative scroll-mt-16 overflow-hidden border-t border-border/60">
       <div
         aria-hidden
-        className="hud-surface pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
+        className="hud-surface pointer-events-none absolute inset-0 opacity-70 mask-[radial-gradient(ellipse_at_center,black,transparent_78%)]"
       />
       <div aria-hidden className="hud-scan opacity-70" />
 

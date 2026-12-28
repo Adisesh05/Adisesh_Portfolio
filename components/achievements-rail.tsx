@@ -23,7 +23,7 @@ function AchievementCard({ item }: { item: Item }) {
   const style = kindStyles[item.kind] ?? fallbackStyle
   const Icon = style.icon
   return (
-    <li className="w-[18.5rem] shrink-0 sm:w-[21rem]">
+    <li className="w-74 shrink-0 sm:w-84">
       <SpotlightCard tilt={false} className="group h-full rounded-2xl">
         <article className="flex h-full flex-col rounded-2xl border border-border/70 bg-card/40 p-6 transition-all duration-300 group-hover:border-primary/35 group-hover:bg-card/70 group-hover:shadow-[0_28px_56px_-34px_var(--primary)]">
           <div className="flex items-start justify-between gap-4">
@@ -191,7 +191,7 @@ export function AchievementsRail() {
         tabIndex={0}
         role="region"
         aria-label="Achievements, scroll sideways to browse"
-        className="marquee-viewport -mx-4 px-4 [mask-image:linear-gradient(to_right,transparent,#000_4%,#000_96%,transparent)]"
+        className="marquee-viewport -mx-4 px-4 mask-[linear-gradient(to_right,transparent,#000_4%,#000_96%,transparent)]"
       >
         <div className="marquee-track">
           <ol aria-label="Achievements" className="flex shrink-0 gap-6 pr-6">

@@ -41,7 +41,7 @@ export function ElsewhereSection() {
                   >
                     <span
                       aria-hidden
-                      className="absolute inset-0 -translate-x-full bg-gradient-to-r from-primary/10 via-primary/[0.04] to-transparent transition-transform duration-500 ease-out group-hover:translate-x-0"
+                      className="absolute inset-0 -translate-x-full bg-linear-to-r from-primary/10 via-primary/4 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-0"
                     />
                     <span className="relative flex items-center gap-3.5">
                       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-card/60 text-primary">
