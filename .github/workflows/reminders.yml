@@ -1,0 +1,20 @@
+name: Call reminders
+
+# Pings the site every 5 minutes so the 15-minute reminder emails go out.
+# Needs a repository secret named CRON_SECRET with the same value as on Vercel.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger reminders
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail --silent --show-error --max-time 60 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://adisesh-portfolio.vercel.app/api/cron/reminders
