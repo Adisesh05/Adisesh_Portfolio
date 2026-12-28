@@ -596,6 +596,7 @@ export function ChatWidget() {
             type="button"
             onClick={openChat}
             aria-haspopup="dialog"
+            data-launcher
             className="group relative inline-flex h-14 items-center justify-center gap-3 rounded-full border border-primary/35 bg-card/95 p-1.5 shadow-[0_0_40px_-14px_var(--primary),0_18px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 sm:justify-start sm:pr-4"
           >
             <JarvisOrb state="idle" size={48} />

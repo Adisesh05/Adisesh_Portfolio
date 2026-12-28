@@ -4,6 +4,7 @@ import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { ChatWidget } from '@/components/chat/chat-widget'
+import { AnimationGovernor } from '@/components/animation-governor'
 import { CursorGlow } from '@/components/cursor-glow'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -97,6 +98,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <CursorGlow />
+        <AnimationGovernor />
         <SiteHeader />
         {children}
         <SiteFooter />

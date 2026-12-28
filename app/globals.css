@@ -4589,31 +4589,27 @@
   border-radius: 0.75rem;
 }
 
-/* Achievements carousel: slow continuous drift, paused on hover or focus. */
-@keyframes marquee-x {
-  to {
-    transform: translateX(-50%);
-  }
-}
+/* Achievements carousel: drifts on its own, and can be scrolled, swiped or dragged by hand. */
 .marquee-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+.marquee-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-x 70s linear infinite;
-}
-.marquee-viewport:hover .marquee-track,
-.marquee-viewport:focus-within .marquee-track {
-  animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-viewport {
-    overflow-x: auto;
-  }
-  .marquee-track {
-    animation: none;
-  }
   .marquee-dup {
     display: none;
   }
@@ -4653,4 +4649,40 @@
 .blog-prose pre.mermaid-src svg {
   max-width: 100%;
   height: auto;
+}
+
+/* Smooth scrolling on phones: pause looping animations in sections that are offscreen. */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .cursor-glow {
+    display: none;
+  }
+  /* Animated drop-shadow filters repaint every frame; the glow stays on the static layers. */
+  .jarvis-orb *:not(.jarvis-aura):not(.jarvis-core-halo) {
+    filter: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  html[data-scrolling] *,
+  html[data-scrolling] *::before,
+  html[data-scrolling] *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+/* The floating launcher is always on screen, so on touch devices its orb rests instead of animating. */
+@media (pointer: coarse), (max-width: 639px) {
+  [data-launcher] .jarvis-orb,
+  [data-launcher] .jarvis-orb *,
+  [data-launcher] .jarvis-orb *::before,
+  [data-launcher] .jarvis-orb *::after {
+    animation: none !important;
+  }
 }
