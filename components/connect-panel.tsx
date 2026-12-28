@@ -11,6 +11,21 @@ import { profile } from '@/lib/profile'
 import { scheduling, slotDateKey, type Slot } from '@/lib/scheduling'
 import { cn } from '@/lib/utils'
 
+// Groups a day's times into Morning, Afternoon and Evening so a long list is easy to scan.
+function groupSlots(slots: Slot[]) {
+  const groups = [
+    { label: 'Morning', slots: [] as Slot[] },
+    { label: 'Afternoon', slots: [] as Slot[] },
+    { label: 'Evening', slots: [] as Slot[] },
+  ]
+  for (const slot of slots) {
+    const match = /^(\d{1,2}):\d{2}\s*(AM|PM)/i.exec(slot.clockLabel)
+    const hour24 = match ? (Number(match[1]) % 12) + (match[2].toUpperCase() === 'PM' ? 12 : 0) : 12
+    groups[hour24 < 12 ? 0 : hour24 < 17 ? 1 : 2].slots.push(slot)
+  }
+  return groups.filter((group) => group.slots.length > 0)
+}
+
 const order = ['Email', 'Phone', 'LinkedIn', 'GitHub']
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
@@ -478,7 +493,7 @@ export function ConnectPanel({
                 </div>
               ) : (
                 <div className="p-4 sm:p-5">
-                  <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
+                  <div className="grid items-start gap-5 sm:grid-cols-[auto_1fr]">
                     <div className="rounded-xl border border-border/70 bg-background/40 p-3">
                       <div className="flex items-center justify-between gap-2">
                         <button
@@ -588,28 +603,35 @@ export function ConnectPanel({
 
                       {dayKey ? (
                         daySlots.length > 0 ? (
-                          <div className="mt-2 grid grid-cols-2 gap-1.5">
-                            {daySlots.map((option) => {
-                              const isSelected = slot?.iso === option.iso
-                              return (
-                                <button
-                                  key={option.iso}
-                                  type="button"
-                                  onClick={() => pickSlot(option)}
-                                  aria-pressed={isSelected}
-                                  aria-label={`${option.dateLabel}, ${option.timeLabel}`}
-                                  className={cn(
-                                    'h-8 rounded-full border text-xs transition-colors',
-                                    focusRing,
-                                    isSelected
-                                      ? 'border-primary bg-primary font-medium text-primary-foreground'
-                                      : 'border-border/70 bg-background/40 text-foreground hover:border-primary/50 hover:text-primary',
-                                  )}
-                                >
-                                  {option.clockLabel}
-                                </button>
-                              )
-                            })}
+                          <div className="mt-3 space-y-3.5">
+                            {groupSlots(daySlots).map((group) => (
+                              <div key={group.label}>
+                                <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{group.label}</p>
+                                <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                                  {group.slots.map((option) => {
+                                    const isSelected = slot?.iso === option.iso
+                                    return (
+                                      <button
+                                        key={option.iso}
+                                        type="button"
+                                        onClick={() => pickSlot(option)}
+                                        aria-pressed={isSelected}
+                                        aria-label={`${option.dateLabel}, ${option.timeLabel}`}
+                                        className={cn(
+                                          'h-9 rounded-lg border px-1 text-xs tabular-nums transition-colors',
+                                          focusRing,
+                                          isSelected
+                                            ? 'border-primary bg-primary font-medium text-primary-foreground'
+                                            : 'border-border/70 bg-background/40 text-foreground hover:border-primary/50 hover:text-primary',
+                                        )}
+                                      >
+                                        {option.clockLabel}
+                                      </button>
+                                    )
+                                  })}
+                                </div>
+                              </div>
+                            ))}
                           </div>
                         ) : (
                           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
