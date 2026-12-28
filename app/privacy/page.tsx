@@ -14,6 +14,7 @@ const sections = [
     body: [
       'When you book a call or use the contact form, I collect the name, email address, topic and message you type. When you chat with Orby, your messages are used to answer you and to book a call if you ask for one.',
       'The site also uses privacy-friendly analytics and speed measurements that do not set tracking cookies or identify you personally.',
+      'To stop spam, the site counts how often a device sends requests. The count is stored against a scrambled one-way code, never your IP address, and is deleted within a day.',
     ],
   },
   {

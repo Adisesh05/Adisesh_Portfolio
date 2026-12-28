@@ -47,3 +47,11 @@ CREATE TABLE IF NOT EXISTS app_state (
   value text NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Shared request counters for rate limiting. Serverless instances do not share memory, so the
+-- counters live here. The key holds a hash, never a raw IP address.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key text PRIMARY KEY,
+  window_start timestamptz NOT NULL DEFAULT now(),
+  hits integer NOT NULL DEFAULT 0
+);

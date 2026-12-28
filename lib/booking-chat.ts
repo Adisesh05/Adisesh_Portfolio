@@ -6,7 +6,7 @@
 // at the moment of booking.
 
 import { cancelBooking, createBooking, getAvailableSlots, getBookingByToken } from '@/lib/bookings'
-import { checkRateLimit } from '@/lib/rate-limit'
+import { checkRateLimitShared } from '@/lib/rate-limit'
 import { dateKeyFor, scheduling, slotDateKey, type Slot } from '@/lib/scheduling'
 import { emailField } from '@/lib/validation'
 
@@ -713,7 +713,7 @@ async function runBookingTurn(
 }
 
 async function finalize(state: BookingState, now: number): Promise<BookingReply> {
-  if (!checkRateLimit('chat-booking', 12, 60 * MINUTE)) {
+  if (!(await checkRateLimitShared('chat-booking', 12, 60 * MINUTE))) {
     return {
       text: 'A lot of bookings are coming in right now. Please use the calendar in the Contact section, or try again in a little while.',
       state: mineOnly(state),

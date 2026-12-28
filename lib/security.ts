@@ -1,4 +1,4 @@
-import { checkRateLimit } from '@/lib/rate-limit'
+import { checkRateLimitShared } from '@/lib/rate-limit'
 
 type GuardOptions = {
   name: string
@@ -50,10 +50,14 @@ export async function guardJson(
   const declared = Number(request.headers.get('content-length') ?? 0)
   if (declared > options.maxBytes) return { ok: false, response: deny(413, 'Request too large.') }
 
-  if (!checkRateLimit(`${options.name}:global`, options.global, options.windowMs)) {
+  const [globalOk, clientOk] = await Promise.all([
+    checkRateLimitShared(`${options.name}:global`, options.global, options.windowMs),
+    checkRateLimitShared(`${options.name}:${clientKey(request)}`, options.perClient, options.windowMs),
+  ])
+  if (!globalOk) {
     return { ok: false, response: deny(429, 'This is getting a lot of traffic right now. Please try again in a few minutes.') }
   }
-  if (!checkRateLimit(`${options.name}:${clientKey(request)}`, options.perClient, options.windowMs)) {
+  if (!clientOk) {
     return { ok: false, response: deny(429, 'Too many requests. Please try again in a few minutes.') }
   }
 
