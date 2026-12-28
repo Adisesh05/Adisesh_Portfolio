@@ -6,9 +6,12 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { ContactForm } from '@/components/contact-form'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
+import { SocialIcon } from '@/components/social-icon'
 import { profile } from '@/lib/profile'
 import { scheduling, slotDateKey, type Slot } from '@/lib/scheduling'
 import { cn } from '@/lib/utils'
+
+const order = ['Email', 'Phone', 'LinkedIn', 'GitHub']
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 
@@ -303,7 +306,7 @@ export function ConnectPanel({
           <SectionLabel>Contact</SectionLabel>
         </Reveal>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <div>
             <Reveal>
               <h2 className="text-balance font-serif text-3xl leading-[1.1] tracking-[-0.01em] text-foreground sm:text-4xl">
@@ -319,19 +322,31 @@ export function ConnectPanel({
                 Calls run any day of the week, {windowSummary} {scheduling.timezoneLabel}.
               </p>
 
-              <dl className="mt-8 space-y-4 text-[15px]">
-                <div className="grid grid-cols-[5rem_1fr] gap-4">
-                  <dt className="text-sm text-muted-foreground">Email</dt>
-                  <dd>
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="inline-block py-1.5 text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
-                    >
-                      {profile.email}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
+              <ul className="mt-8 grid min-w-0 gap-1">
+                {[...profile.socials]
+                  .sort((x, y) => order.indexOf(x.label) - order.indexOf(y.label))
+                  .map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        {...(social.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                        className="group -mx-2 flex min-h-12 items-center gap-3.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-card/60"
+                      >
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-card/60 text-primary transition-colors group-hover:border-primary/40 group-hover:bg-primary/10">
+                          <SocialIcon label={social.label} className="size-[18px]" />
+                        </span>
+                        <span className="min-w-0 leading-tight">
+                          <span className="block text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                            {social.label === 'Phone' ? 'Call' : social.label}
+                          </span>
+                          <span className="mt-0.5 block text-[15px] [overflow-wrap:anywhere] text-foreground transition-colors group-hover:text-primary">
+                            {social.handle}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
             </Reveal>
 
             {mode === 'call' && !confirmation && (

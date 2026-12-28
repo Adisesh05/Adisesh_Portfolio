@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
+import { SocialIcon } from '@/components/social-icon'
 import { profile } from '@/lib/profile'
 
 export function ElsewhereSection() {
@@ -42,12 +43,17 @@ export function ElsewhereSection() {
                       aria-hidden
                       className="absolute inset-0 -translate-x-full bg-gradient-to-r from-primary/10 via-primary/[0.04] to-transparent transition-transform duration-500 ease-out group-hover:translate-x-0"
                     />
-                    <span className="relative flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <span className="relative flex items-center gap-3.5">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-card/60 text-primary">
+                        <SocialIcon label={social.label} className="size-4" />
+                      </span>
+                      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                       <span className="text-[15px] font-medium text-foreground transition-colors duration-300 group-hover:text-primary">
                         {social.label}
                       </span>
                       <span className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">
                         {social.handle}
+                      </span>
                       </span>
                     </span>
                     <ArrowUpRight
