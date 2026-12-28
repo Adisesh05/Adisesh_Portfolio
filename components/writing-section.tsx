@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { blurFor } from '@/lib/blur-data'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, PenLine } from 'lucide-react'
 import { formatDate } from '@/lib/content'
@@ -50,6 +51,8 @@ export async function WritingSection() {
                               alt=""
                               fill
                               sizes="(min-width: 768px) 30vw, 100vw"
+                              placeholder={blurFor(image) ? 'blur' : 'empty'}
+                              blurDataURL={blurFor(image)}
                               className={
                                 isDiagram
                                   ? 'object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-[1.03]'

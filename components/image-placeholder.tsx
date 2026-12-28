@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Image as ImageGlyph } from 'lucide-react'
+import { blurFor } from '@/lib/blur-data'
 import { cn } from '@/lib/utils'
 
 type Props = {
@@ -18,7 +19,16 @@ export function ImagePlaceholder({ label, src, alt = '', className, sizes = '100
   if (src) {
     return (
       <div className={cn('relative overflow-hidden bg-secondary/40', rounded && 'rounded-sm', className)}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          placeholder={blurFor(src) ? 'blur' : 'empty'}
+          blurDataURL={blurFor(src)}
+          className="object-cover"
+        />
       </div>
     )
   }

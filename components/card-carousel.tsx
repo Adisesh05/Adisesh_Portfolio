@@ -2,6 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from 'react'
 import Image from 'next/image'
+import { blurFor } from '@/lib/blur-data'
 import { ChevronLeft, ChevronRight, Image as ImageGlyph } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -68,6 +69,8 @@ export function CardCarousel({ images, label, sizes = '(min-width: 1024px) 30vw,
             alt={active.alt}
             fill
             sizes={sizes}
+            placeholder={blurFor(active.src) ? 'blur' : 'empty'}
+            blurDataURL={blurFor(active.src)}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             onError={() => setFailedSrc(active?.src ?? null)}
           />

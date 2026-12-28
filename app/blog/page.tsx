@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { blurFor } from '@/lib/blur-data'
 import { formatDate } from '@/lib/content'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
@@ -85,11 +87,14 @@ export default async function WritingPage() {
                     </div>
 
                     {post.data.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={post.data.image}
                         alt=""
-                        loading="lazy"
+                        width={160}
+                        height={96}
+                        sizes="160px"
+                        placeholder={blurFor(post.data.image) ? 'blur' : 'empty'}
+                        blurDataURL={blurFor(post.data.image)}
                         className={`hidden h-24 w-40 rounded-lg border border-border/60 md:block ${post.data.image.endsWith('.svg') ? 'bg-card object-contain' : 'object-cover'}`}
                       />
                     )}

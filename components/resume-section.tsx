@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { blurFor } from '@/lib/blur-data'
 import { Download, ExternalLink } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
@@ -56,6 +57,8 @@ export function ResumeSection() {
                   width={1430}
                   height={2022}
                   sizes="(min-width: 1024px) 0px, 100vw"
+                  placeholder={blurFor("/resumes/resume-preview.jpg") ? 'blur' : 'empty'}
+                  blurDataURL={blurFor("/resumes/resume-preview.jpg")}
                   className="h-auto w-full"
                 />
               </div>
