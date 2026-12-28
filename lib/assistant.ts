@@ -397,7 +397,7 @@ function answerAchievements(): Topic {
 function answerFocus(): Topic {
   return {
     text: [
-      `In my master ${profile.name}\'s own words: “${profile.intro}”`,
+      `${profile.name} is an AI engineer intern at Tredence and a final-year CSE (AI & ML) student at SRM. He builds agent platforms, retrieval, and test automation.`,
       '**Four focus areas:**',
       profile.focus.map((item) => `- **${item.title}**: ${item.description}`).join('\n'),
     ].join('\n\n'),
