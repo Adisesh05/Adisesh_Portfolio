@@ -343,7 +343,7 @@
  "Monday, December 7, no open times": "Monday, December 7, ಯಾವುದೇ ಮುಕ್ತ ಸಮಯಗಳಿಲ್ಲ",
  "MongoDB": "MongoDB",
  "Months later, though, I don't remember the prize. I remember the discussions, the pressure, the last-minute fixes, and watching a solution come together piece by piece. Innovation isn't always about the next billion-dollar idea. Sometimes it's just a problem, a deadline, and the chance to build something useful.": "ಆದರೆ ತಿಂಗಳುಗಳ ನಂತರ, ನನಗೆ ಆ ಬಹುಮಾನ ನೆನಪಿಲ್ಲ. ನನಗೆ ನೆನಪಿರುವುದು ಆ ಚರ್ಚೆಗಳು, ಒತ್ತಡ, ಕೊನೆಯ ನಿಮಿಷದ ತಿದ್ದುಪಡಿಗಳು ಮತ್ತು ಒಂದು ಪರಿಹಾರವು ತುಂಡು ತುಂಡಾಗಿ ರೂಪುಗೊಳ್ಳುವುದನ್ನು ನೋಡಿದ್ದು. ನಾವೀನ್ಯತೆ ಎಂದರೆ ಯಾವಾಗಲೂ ಮುಂದಿನ ಶತಕೋಟಿ ಡಾಲರ್ ಐಡಿಯಾ ಎಂದಲ್ಲ. ಕೆಲವೊಮ್ಮೆ ಅದು ಕೇವಲ ಒಂದು ಸಮಸ್ಯೆ, ಒಂದು ಗಡುವು ಮತ್ತು ಉಪಯುಕ್ತವಾದದ್ದನ್ನು ನಿರ್ಮಿಸುವ ಅವಕಾಶವಾಗಿರುತ್ತದೆ.",
- "More": "ಇnnu ಹೆಚ್ಚು",
+ "More": "ಇನ್ನಷ್ಟು",
  "More writing": "ಇನ್ನಷ್ಟು ಬರವಣಿಗೆ",
  "Most UI tests break for the wrong reason. A class name changes, a button moves, and the test fails even though the product still works. The opposite is worse: the product breaks and no test notices, because nobody wrote a test for that path.": "ಹೆಚ್ಚಿನ UI ಪರೀಕ್ಷೆಗಳು ತಪ್ಪು ಕಾರಣಕ್ಕಾಗಿ ವಿಫಲಗೊಳ್ಳುತ್ತವೆ. ಒಂದು ಕ್ಲಾಸ್ ಹೆಸರು ಬದಲಾಗುತ್ತದೆ, ಒಂದು ಬಟನ್ ಸ್ಥಳಾಂತರಗೊಳ್ಳುತ್ತದೆ, ಆಗ ಉತ್ಪನ್ನವು ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದರೂ ಪರೀಕ್ಷೆಯು ವಿಫಲವಾಗುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಕೆಟ್ಟ ವಿಷಯವೆಂದರೆ: ಉತ್ಪನ್ನವು ಹಾಳಾದರೂ ಯಾವುದೇ ಪರೀಕ್ಷೆಯು ಅದನ್ನು ಗಮನಿಸುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ಆ ಹಾದಿಗೆ ಯಾರೂ ಪರೀಕ್ಷೆಯನ್ನು ಬರೆದಿರುವುದಿಲ್ಲ.",
  "Most agent failures are loops that never end or actions that should have asked first. Build the stopping rules before the cleverness.": "ಹೆಚ್ಚಿನ ಏಜೆಂಟ್ ವೈಫಲ್ಯಗಳು ಎಂದಿಗೂ ಮುಗಿಯದ ಲೂಪ್‌ಗಳು ಅಥವಾ ಮೊದಲು ಕೇಳಬೇಕಿದ್ದ ಕ್ರಿಯೆಗಳು. ಜಾಣ್ಮೆಗಿಂತ ಮೊದಲು ನಿಲ್ಲಿಸುವ ನಿಯಮಗಳನ್ನು ರೂಪಿಸಿ.",
