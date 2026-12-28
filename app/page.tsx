@@ -23,6 +23,7 @@ export default function Page() {
       <AiConcierge />
       <ProfileSection />
       <ExperienceSection />
+      <RecommendationsSection />
       <ProjectsSection />
       <SkillsSection />
       <AchievementsSection />
@@ -31,7 +32,6 @@ export default function Page() {
       <ConnectSection />
       <ElsewhereSection />
       <ResumeSection />
-      <RecommendationsSection />
     </main>
   )
 }

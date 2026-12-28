@@ -69,7 +69,7 @@ function RecommendationCard({ rec }: { rec: Recommendation }) {
           ))}
         </div>
 
-        <footer className="mt-auto flex items-center gap-4 border-t border-border/60 pt-5">
+        <footer className="mt-auto flex min-h-[7.5rem] items-center gap-4 border-t border-border/60 pt-5">
           <Image
             src={rec.photo}
             alt={rec.name}
