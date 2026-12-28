@@ -101,7 +101,7 @@ export function CardCarousel({ images, label, sizes = '(min-width: 1024px) 30vw,
             <ChevronRight aria-hidden className="size-4" />
           </button>
 
-          <span className="absolute right-3 top-3 rounded-full border border-border/70 bg-background/80 px-2 py-0.5 text-[10px] tabular-nums text-muted-foreground backdrop-blur">
+          <span className="absolute right-3 top-3 rounded-full border border-border/70 bg-background/80 px-2 py-0.5 text-[0.625rem] tabular-nums text-muted-foreground backdrop-blur">
             {current + 1} / {count}
           </span>
 

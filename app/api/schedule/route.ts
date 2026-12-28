@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { createBooking } from '@/lib/bookings'
+import { languageOf } from '@/lib/translate'
 import { guardJson } from '@/lib/security'
 import { emailField, fieldErrorsFrom, singleLine } from '@/lib/validation'
 
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
     notes: notes || null,
     startIso,
     source: 'web',
+    lang: await languageOf(topic, notes),
   })
 
   if (!outcome.ok) {

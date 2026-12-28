@@ -18,12 +18,12 @@ function EducationCard({ entry }: { entry: Education }) {
                 {entry.degree}
               </h3>
               <p className="mt-1.5 text-sm font-medium text-foreground/85">{entry.field}</p>
-              <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="mt-2 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                 {entry.institution}
               </p>
             </div>
           </div>
-          <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{entry.period}</span>
+          <span className="text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">{entry.period}</span>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border/60 pt-5">
@@ -51,7 +51,7 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
           <BadgeCheck aria-hidden className="size-4" strokeWidth={1.6} />
         </span>
         <div className="min-w-0">
-          <h4 className="text-balance text-[13px] font-medium leading-snug text-foreground">{cert.name}</h4>
+          <h4 className="text-balance text-[0.8125rem] font-medium leading-snug text-foreground">{cert.name}</h4>
           {cert.issuer && <p className="mt-0.5 text-xs text-muted-foreground">{cert.issuer}</p>}
         </div>
       </article>
@@ -95,7 +95,7 @@ export function EducationSection() {
             </h3>
           </Reveal>
           <Reveal delay={60}>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
               {profile.certifications.length} credentials
             </p>
           </Reveal>

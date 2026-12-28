@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           </h1>
         </Reveal>
         <Reveal delay={120}>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             This is the personal portfolio site of {profile.fullName}. It collects as little as it can.
           </p>
         </Reveal>
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             <Reveal key={section.title} delay={index * 40}>
               <section>
                 <h2 className="font-serif text-2xl text-foreground">{section.title}</h2>
-                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+                <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {section.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}

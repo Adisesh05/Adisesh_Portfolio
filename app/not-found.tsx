@@ -20,7 +20,7 @@ export default function NotFound() {
         <h1 className="mt-8 text-balance font-serif text-3xl leading-tight tracking-[-0.01em] text-foreground sm:text-4xl">
           This page doesn&apos;t exist.
         </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
           The link you followed doesn&apos;t lead anywhere on {profile.name}&apos;s site. Head back to the profile, or ask the
           assistant where to find what you need.
         </p>

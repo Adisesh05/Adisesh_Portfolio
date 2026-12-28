@@ -307,7 +307,7 @@ export function ConnectPanel({
 
   const tabClass = (active: boolean) =>
     cn(
-      'inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors sm:px-4 sm:text-sm',
+      'inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[0.8125rem] transition-colors sm:px-4 sm:text-sm',
       focusRing,
       active
         ? 'bg-primary font-medium text-primary-foreground'
@@ -330,7 +330,7 @@ export function ConnectPanel({
             </Reveal>
 
             <Reveal delay={80}>
-              <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">
                 Book a {scheduling.slotMinutes}-minute intro call, or send a note about the role or the problem. I reply within two business days.
               </p>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -351,10 +351,10 @@ export function ConnectPanel({
                           <SocialIcon label={social.label} className="size-[18px]" />
                         </span>
                         <span className="min-w-0 leading-tight">
-                          <span className="block text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                          <span className="block text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                             {social.label === 'Phone' ? 'Call' : social.label}
                           </span>
-                          <span className="mt-0.5 block text-[15px] [overflow-wrap:anywhere] text-foreground transition-colors group-hover:text-primary">
+                          <span className="mt-0.5 block text-[0.9375rem] [overflow-wrap:anywhere] text-foreground transition-colors group-hover:text-primary">
                             {social.handle}
                           </span>
                         </span>
@@ -370,7 +370,7 @@ export function ConnectPanel({
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Your tentative slot</p>
                     {slot && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-medium text-primary">
                         <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-primary" />
                         Tentative
                       </span>
@@ -399,7 +399,7 @@ export function ConnectPanel({
                 <div aria-live="polite" className="mt-8 rounded-2xl border border-primary/25 bg-card/40 p-4">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Your slot</p>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-medium text-primary">
                       <Check aria-hidden className="size-3" />
                       Confirmed
                     </span>
@@ -452,7 +452,7 @@ export function ConnectPanel({
                   <h3 className="mt-5 font-serif text-2xl tracking-[-0.01em] text-foreground">
                     You&apos;re on the calendar
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
                     Confirmed for <span className="text-foreground">{confirmation.fullDateLabel}</span> at{' '}
                     <span className="text-foreground">{confirmation.timeLabel}</span>
                     {confirmation.localHint && ` (${confirmation.localHint} your time)`}.
@@ -530,7 +530,7 @@ export function ConnectPanel({
                               key={weekday}
                               role="columnheader"
                               title={weekday}
-                              className="pb-1 text-center text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground no-underline"
+                              className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.08em] text-muted-foreground no-underline"
                             >
                               {weekday}
                             </abbr>
@@ -563,7 +563,7 @@ export function ConnectPanel({
                                         : `${fullLabel}, no open times`
                                     }
                                     className={cn(
-                                      'relative flex size-8 items-center justify-center rounded-full border text-[13px] transition-colors',
+                                      'relative flex size-8 items-center justify-center rounded-full border text-[0.8125rem] transition-colors',
                                       focusRing,
                                       openCount === 0
                                         ? 'cursor-not-allowed border-transparent text-muted-foreground/30'
@@ -606,7 +606,7 @@ export function ConnectPanel({
                           <div className="mt-3 space-y-3.5">
                             {groupSlots(daySlots).map((group) => (
                               <div key={group.label}>
-                                <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{group.label}</p>
+                                <p className="text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">{group.label}</p>
                                 <div className="mt-1.5 grid grid-cols-3 gap-1.5">
                                   {group.slots.map((option) => {
                                     const isSelected = slot?.iso === option.iso

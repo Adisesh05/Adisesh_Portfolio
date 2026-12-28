@@ -4,6 +4,7 @@ import { ChevronDown, ChevronRight, Menu, Sparkles, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { OPEN_ASSISTANT_EVENT } from '@/components/open-assistant-button'
+import { ListenButton, PageToolsBar, PageToolsPanel } from '@/components/page-tools'
 import { profile } from '@/lib/profile'
 import { cn } from '@/lib/utils'
 
@@ -37,7 +38,7 @@ function DesktopNavLink({ item, isActive }: { item: NavItem; isActive: boolean }
       href={item.href ?? `/#${item.id}`}
       aria-current={isActive ? 'location' : undefined}
       className={cn(
-        'group relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs transition-colors xl:text-[13px] 2xl:text-sm',
+        'group relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs transition-colors xl:text-[0.8125rem] 2xl:text-sm',
         isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
         isAssistant && !isActive && 'text-primary/85 hover:text-primary',
       )}
@@ -169,9 +170,9 @@ export function SiteHeader() {
   return (
     <header
       data-scrolled={scrolled}
-      className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled=true]:bg-background/95 data-[scrolled=true]:shadow-[0_18px_34px_-26px_rgba(0,0,0,0.95)]"
+      className="@container sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled=true]:bg-background/95 data-[scrolled=true]:shadow-[0_18px_34px_-26px_rgba(0,0,0,0.95)]"
     >
-      <div className="relative mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+      <div className="relative mx-auto flex h-16 max-w-5xl @7xl:max-w-7xl items-center justify-between gap-4 px-6 @7xl:gap-6">
         <a
           href="/"
           aria-label={`${profile.name} - home`}
@@ -183,7 +184,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden min-w-0 items-center gap-2.5 lg:flex xl:gap-4">
+        <nav aria-label="Primary" className="hdr-wide hidden min-w-0 items-center gap-2.5 @7xl:flex @7xl:flex-1 @7xl:justify-center @7xl:gap-4">
           {primaryItems.map((item) => (
             <DesktopNavLink key={item.id} item={item} isActive={activeId === item.id} />
           ))}
@@ -195,7 +196,7 @@ export function SiteHeader() {
               aria-expanded={moreOpen}
               aria-controls="desktop-more-nav"
               className={cn(
-                'inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs transition-colors xl:text-[13px] 2xl:text-sm',
+                'inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs transition-colors xl:text-[0.8125rem] 2xl:text-sm',
                 moreActive || moreOpen ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
               )}
             >
@@ -242,14 +243,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center justify-self-end gap-2">
+          <PageToolsBar className="hdr-wide hidden @7xl:flex" />
           <button
             type="button"
-            aria-label="Ask the AI assistant"
+            aria-label="Ask AI assistant"
             onClick={() => window.dispatchEvent(new CustomEvent(OPEN_ASSISTANT_EVENT, { detail: {} }))}
-            className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/40 px-3 text-sm text-primary transition-colors hover:bg-primary/10 lg:inline-flex xl:px-3.5"
+            className="hdr-wide hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/40 px-3 text-sm text-primary transition-colors hover:bg-primary/10 @7xl:inline-flex @7xl:px-3.5"
           >
             <Sparkles aria-hidden className="size-3.5" />
-            <span className="hidden xl:inline">Ask AI</span>
+            <span className="hidden @7xl:inline">Ask AI</span>
           </button>
           <a
             href="/#contact"
@@ -257,13 +259,14 @@ export function SiteHeader() {
           >
             Book a call
           </a>
+          <ListenButton className="hdr-narrow @7xl:hidden" />
           <button
             type="button"
             onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground lg:hidden"
+            className="hdr-narrow flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground @7xl:hidden"
           >
             {menuOpen ? <X aria-hidden className="size-4" /> : <Menu aria-hidden className="size-4" />}
           </button>
@@ -280,9 +283,12 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="animate-rise max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border/60 bg-background lg:hidden"
+          className="hdr-narrow-block animate-rise max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border/60 bg-background @7xl:hidden"
         >
           <ul className="mx-auto max-w-5xl px-6">
+            <li>
+              <PageToolsPanel />
+            </li>
             {navItems.map((item) => (
               <li key={item.id} className="border-b border-border/60">
                 <a

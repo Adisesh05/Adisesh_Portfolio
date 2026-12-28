@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 type FieldName = 'name' | 'email' | 'subject' | 'message'
 
 const inputClass =
-  'w-full rounded-none border-0 border-b border-input bg-transparent px-0 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors focus:border-primary aria-invalid:border-destructive'
+  'w-full rounded-none border-0 border-b border-input bg-transparent px-0 py-2.5 text-[0.9375rem] text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors focus:border-primary aria-invalid:border-destructive'
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
@@ -112,7 +112,7 @@ export function ContactForm({ embedded = false }: { embedded?: boolean }) {
           <Check aria-hidden className="size-5" />
         </span>
         <h3 className="mt-6 font-serif text-2xl tracking-[-0.01em] text-foreground">Message sent</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
           Thanks {sentTo.name.split(' ')[0]}. Your note is saved and I&apos;ll reply to{' '}
           <span className="text-foreground">{sentTo.email}</span> within two business days.
         </p>

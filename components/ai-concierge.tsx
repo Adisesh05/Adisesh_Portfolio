@@ -29,7 +29,7 @@ export function AiConcierge() {
             <div className="animate-float">
               <JarvisOrb state="idle" size={236} />
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-primary/30 bg-background/70 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-primary backdrop-blur">
+            <div className="flex items-center gap-2 rounded-full border border-primary/30 bg-background/70 px-3.5 py-1.5 text-[0.6875rem] uppercase tracking-[0.18em] text-primary backdrop-blur">
               <span aria-hidden className="size-1.5 rounded-full bg-primary" />
               AI concierge
             </div>
@@ -37,13 +37,13 @@ export function AiConcierge() {
               {telemetry.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-border/80 bg-card/60 px-2.5 py-1 text-[11px] text-muted-foreground"
+                  className="rounded-full border border-border/80 bg-card/60 px-2.5 py-1 text-[0.6875rem] text-muted-foreground"
                 >
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-muted-foreground/80">
+            <p className="text-[0.6875rem] text-muted-foreground/80">
               Click the orb to see it play.
             </p>
           </div>
@@ -59,7 +59,7 @@ export function AiConcierge() {
             </h2>
           </Reveal>
           <Reveal delay={120}>
-            <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted-foreground">
               Orby answers from this page and my essays, and it can book a call with me right in the chat. Pick a day and time and you get a Google Meet link by email.
             </p>
           </Reveal>

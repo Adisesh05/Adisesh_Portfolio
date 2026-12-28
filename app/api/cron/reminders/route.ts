@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { bookings } from '@/lib/db/schema'
 import { ownerEmail, sendEmail } from '@/lib/email/send'
-import { reminderEmail } from '@/lib/email/templates'
+import { localizeEmail, reminderEmail } from '@/lib/email/templates'
 import { getState, setState } from '@/lib/app-state'
 import { googleConfigured, tokenAgeDays, tokenWorks } from '@/lib/google-meet'
 import { formatFullDate, formatShortDate, formatTime } from '@/lib/scheduling'
@@ -92,7 +92,7 @@ export async function GET(request: Request) {
       meetUrl: row.meetUrl,
     }
     await Promise.all([
-      sendEmail({ to: row.email, content: reminderEmail(data, 'visitor'), replyTo: ownerEmail() }),
+      sendEmail({ to: row.email, content: await localizeEmail(reminderEmail(data, 'visitor'), row.lang), replyTo: ownerEmail() }),
       sendEmail({ to: ownerEmail(), content: reminderEmail(data, 'owner'), replyTo: row.email }),
     ])
     sent += 1

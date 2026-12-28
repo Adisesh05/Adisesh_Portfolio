@@ -2,7 +2,8 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { messages } from '@/lib/db/schema'
 import { sendEmail, ownerEmail } from '@/lib/email/send'
-import { contactAckEmail, contactOwnerEmail } from '@/lib/email/templates'
+import { contactAckEmail, contactOwnerEmail, localizeEmail } from '@/lib/email/templates'
+import { languageOf } from '@/lib/translate'
 import { guardJson } from '@/lib/security'
 import { emailField, fieldErrorsFrom, singleLine } from '@/lib/validation'
 
@@ -46,9 +47,10 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Could not save your message right now. Please try again shortly.' }, { status: 500 })
   }
 
+  const lang = await languageOf(sender.subject, sender.message)
   const [ownerResult, visitorResult] = await Promise.all([
     sendEmail({ to: ownerEmail(), content: contactOwnerEmail(sender), replyTo: sender.email }),
-    sendEmail({ to: sender.email, content: contactAckEmail(sender), replyTo: ownerEmail() }),
+    sendEmail({ to: sender.email, content: await localizeEmail(contactAckEmail(sender), lang), replyTo: ownerEmail() }),
   ])
 
   return Response.json({

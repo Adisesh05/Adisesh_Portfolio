@@ -52,7 +52,7 @@ export function MiniCalendar({ days, onPick }: { days: string[]; onPick: (label:
           <ChevronRight aria-hidden className="size-4" />
         </button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-muted-foreground">
+      <div className="grid grid-cols-7 gap-1 text-center text-[0.625rem] text-muted-foreground">
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
           <span key={i}>{d}</span>
         ))}

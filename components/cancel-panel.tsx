@@ -43,7 +43,7 @@ export function CancelPanel({ token, booking }: Props) {
           <CalendarX2 aria-hidden className="size-5" />
         </span>
         <h1 className="mt-6 text-balance font-serif text-3xl leading-tight text-foreground">Your call is cancelled</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
           The time is free again. A confirmation email is on its way to you, and I have been told too.
         </p>
         <Link
@@ -63,7 +63,7 @@ export function CancelPanel({ token, booking }: Props) {
           <CalendarCheck aria-hidden className="size-5" />
         </span>
         <h1 className="mt-6 text-balance font-serif text-3xl leading-tight text-foreground">Your call stays booked</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
           Nothing was changed. See you on {booking.fullDateLabel} at {booking.timeLabel}.
         </p>
         <Link
@@ -84,7 +84,7 @@ export function CancelPanel({ token, booking }: Props) {
         <CalendarX2 aria-hidden className="size-5" />
       </span>
       <h1 className="mt-6 text-balance font-serif text-3xl leading-tight text-foreground">Cancel this call?</h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
         Hi {booking.name.split(' ')[0]}, this will free up the time. You can book another any time.
       </p>
 

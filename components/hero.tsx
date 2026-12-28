@@ -61,13 +61,13 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={70}>
-            <h1 className="mt-6 text-balance font-serif text-5xl leading-[1.02] tracking-[-0.01em] text-foreground sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="hero-title mt-6 text-balance font-serif text-5xl leading-[1.02] tracking-[-0.01em] text-foreground sm:text-6xl lg:text-[4.5rem]">
               {profile.headline[0]} <em className="text-primary">{profile.headline[1]}</em>
             </h1>
           </Reveal>
 
           <Reveal delay={140}>
-            <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+            <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
               {profile.intro}
             </p>
           </Reveal>

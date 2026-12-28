@@ -1,5 +1,6 @@
 import { profile } from '@/lib/profile'
 import { scheduling } from '@/lib/scheduling'
+import { LANGUAGES } from '@/lib/languages'
 
 export type BookingEmailData = {
   id: string
@@ -26,6 +27,8 @@ export type EmailContent = {
   subject: string
   html: string
   text: string
+  /** What the email was built from, so a visitor's copy can be re-rendered in their language. */
+  parts?: { options: LayoutOptions; subject: string }
 }
 
 // Light card on a soft background: dark-mode inversion in mail apps mangles dark designs,
@@ -74,6 +77,11 @@ type Button = { label: string; href: string
 }
 
 type LayoutOptions = {
+  /** Language of the words the template adds itself (HTML lang attribute and fixed phrases). */
+  lang?: string
+  talkSoon?: string
+  copyLink?: string
+  copyLinkPlain?: string
   eyebrow: string
   title: string
   intro: string
@@ -85,7 +93,7 @@ type LayoutOptions = {
   signoff?: boolean
 }
 
-function layout({ eyebrow, title, intro, rows = [], block, button, link, outro, signoff = false }: LayoutOptions) {
+function layout({ lang = 'en', talkSoon = 'Talk soon,', copyLink = 'Button not working? Copy this link into your browser:', eyebrow, title, intro, rows = [], block, button, link, outro, signoff = false }: LayoutOptions) {
   const rowsHtml = rows.length
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;background-color:${palette.inset};border-radius:10px;">
 ${rows
@@ -114,7 +122,7 @@ ${rows
   <a href="${escapeHtml(button.href)}" style="display:inline-block;padding:12px 24px;font-family:${sans};font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:999px;">${escapeHtml(button.label)}</a>
 </td></tr>
 </table>${button.showUrl ? `
-<p style="margin:0 0 26px;font-family:${sans};font-size:13px;line-height:1.6;color:${palette.muted};">Button not working? Copy this link into your browser:<br><a href="${escapeHtml(button.href)}" style="color:${palette.accent};word-break:break-all;">${escapeHtml(button.href)}</a></p>` : ''}`
+<p style="margin:0 0 26px;font-family:${sans};font-size:13px;line-height:1.6;color:${palette.muted};">${escapeHtml(copyLink)}<br><a href="${escapeHtml(button.href)}" style="color:${palette.accent};word-break:break-all;">${escapeHtml(button.href)}</a></p>` : ''}`
     : ''
 
   const linkHtml = link
@@ -122,11 +130,11 @@ ${rows
     : ''
 
   const signoffHtml = signoff
-    ? `<p style="margin:22px 0 0;font-family:${sans};font-size:15px;line-height:1.6;color:${palette.body};">Talk soon,<br /><span style="font-family:${serif};font-size:19px;font-style:italic;color:${palette.text};">${escapeHtml(profile.name)}</span></p>`
+    ? `<p style="margin:22px 0 0;font-family:${sans};font-size:15px;line-height:1.6;color:${palette.body};">${escapeHtml(talkSoon)}<br /><span style="font-family:${serif};font-size:19px;font-style:italic;color:${palette.text};">${escapeHtml(profile.name)}</span></p>`
     : ''
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${escapeHtml(lang)}">
 <head>
 <meta charset="utf-8" />
 <meta name="color-scheme" content="light" />
@@ -170,6 +178,8 @@ ${rows
 }
 
 function plainText(parts: {
+  talkSoon?: string
+  copyLinkPlain?: string
   title: string
   intro: string
   rows?: { label: string; value: string }[]
@@ -186,9 +196,9 @@ function plainText(parts: {
     '',
     ...(parts.rows?.length ? [...parts.rows.map((r) => `${r.label}: ${r.value}`), ''] : []),
     ...(parts.block ? [`${parts.block.label}:`, parts.block.text, ''] : []),
-    ...(parts.button ? [parts.button.showUrl ? `${parts.button.label}. Or copy this link into your browser: ${parts.button.href}` : `${parts.button.label}: ${parts.button.href}`, ''] : []),
+    ...(parts.button ? [parts.button.showUrl ? `${parts.button.label}. ${parts.copyLinkPlain ?? 'Or copy this link into your browser:'} ${parts.button.href}` : `${parts.button.label}: ${parts.button.href}`, ''] : []),
     parts.outro,
-    ...(parts.signoff ? ['', 'Talk soon,', profile.name] : []),
+    ...(parts.signoff ? ['', parts.talkSoon ?? 'Talk soon,', profile.name] : []),
     ...(parts.link ? ['', `${parts.link.label.replace('|', ' ')}: ${parts.link.href}`] : []),
     '',
     '--',
@@ -198,7 +208,7 @@ function plainText(parts: {
 }
 
 function build(options: LayoutOptions, subject: string): EmailContent {
-  return { subject: oneLine(subject), html: layout(options), text: plainText(options) }
+  return { subject: oneLine(subject), html: layout(options), text: plainText(options), parts: { options, subject } }
 }
 
 function replyButton(name: string, email: string, subject: string): Button {
@@ -346,4 +356,70 @@ export function contactOwnerEmail(data: ContactEmailData): EmailContent {
     },
     `New message from ${oneLine(data.name)}: ${oneLine(data.subject)}`,
   )
+}
+
+/**
+ * Re-renders a guest-facing email in the language the guest wrote in. Fixed phrases go through the shared
+ * translation cache; the sentences that carry the guest's name or topic are translated without being stored.
+ * If translation is unavailable the English email is returned unchanged.
+ */
+export async function localizeEmail(content: EmailContent, lang?: string | null): Promise<EmailContent> {
+  if (!lang || lang === 'en' || !content.parts) return content
+  const { translateTexts, translatableCodes } = await import('@/lib/translate')
+  if (!translatableCodes.has(lang)) return content
+  const { options, subject } = content.parts
+  const language = LANGUAGES.find((item) => item.code === lang)
+  if (!language) return content
+
+  const rowsIn = options.rows ?? []
+  const isLength = (value: string) => /^\d+ minutes$/.test(value)
+  const fixed: string[] = [
+    options.eyebrow,
+    options.title,
+    options.outro,
+    'Talk soon,',
+    'Button not working? Copy this link into your browser:',
+    'Or copy this link into your browser:',
+    ...rowsIn.map((row) => row.label),
+    ...rowsIn.filter((row) => isLength(row.value)).map((row) => row.value),
+    ...(options.button ? [options.button.label] : []),
+    ...(options.link ? options.link.label.split('|') : []),
+  ]
+
+  try {
+    const [done, mine] = await Promise.all([translateTexts(lang, fixed), translateTexts(lang, [subject, options.intro], { cache: false })])
+    let n = 0
+    const next = () => done[n++]
+    const eyebrow = next()
+    const title = next()
+    const outro = next()
+    const talkSoon = next()
+    const copyLink = next()
+    const copyLinkPlain = next()
+    const labels = rowsIn.map(() => next())
+    const rows = rowsIn.map((row, i) => ({ label: labels[i], value: isLength(row.value) ? '' : row.value }))
+    rowsIn.forEach((row, i) => {
+      if (isLength(row.value)) rows[i].value = next()
+    })
+    const button = options.button ? { ...options.button, label: next() } : undefined
+    const link = options.link ? { ...options.link, label: [next(), next()].join('|') } : undefined
+
+    const localized: LayoutOptions = {
+      ...options,
+      lang: language.htmlLang,
+      talkSoon,
+      copyLink,
+      copyLinkPlain,
+      eyebrow,
+      title,
+      intro: mine[1],
+      outro,
+      rows: options.rows ? rows : undefined,
+      button,
+      link,
+    }
+    return { subject: oneLine(mine[0]), html: layout(localized), text: plainText(localized), parts: { options: localized, subject: mine[0] } }
+  } catch {
+    return content
+  }
 }

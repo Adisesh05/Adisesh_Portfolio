@@ -74,7 +74,7 @@ function Inline({ text }: { text: string }) {
 
 export function AnswerText({ text }: { text: string }) {
   return (
-    <div className="flex flex-col gap-3 text-[13px] leading-[1.6] text-foreground/85">
+    <div className="flex flex-col gap-3 text-[0.8125rem] leading-[1.6] text-foreground/85">
       {parseBlocks(text).map((block, index) => {
         if (block.kind === 'list') {
           return (
@@ -95,7 +95,7 @@ export function AnswerText({ text }: { text: string }) {
           return (
             <blockquote
               key={index}
-              className="border-l-2 border-primary/45 pl-3 font-serif text-[15px] italic leading-[1.5] text-foreground/85"
+              className="border-l-2 border-primary/45 pl-3 font-serif text-[0.9375rem] italic leading-[1.5] text-foreground/85"
             >
               <Inline text={block.lines.join(' ')} />
             </blockquote>

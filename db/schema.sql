@@ -23,6 +23,7 @@ ALTER TABLE bookings ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'chat
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS meet_url text;
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS gcal_event_id text;
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS reminded_at timestamptz;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS lang text;
 DO $$ DECLARE r record; BEGIN
   FOR r IN SELECT indexname FROM pg_indexes WHERE tablename = 'bookings' AND indexdef LIKE '%UNIQUE%(start_at)%' AND indexdef NOT LIKE '%WHERE%' LOOP
     EXECUTE 'DROP INDEX ' || quote_ident(r.indexname);
@@ -54,4 +55,13 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   key text PRIMARY KEY,
   window_start timestamptz NOT NULL DEFAULT now(),
   hits integer NOT NULL DEFAULT 0
+);
+
+-- Cached machine translations of page text, shared by all visitors so each sentence is translated once.
+CREATE TABLE IF NOT EXISTS translations (
+  hash text PRIMARY KEY,
+  lang text NOT NULL,
+  source text NOT NULL,
+  result text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
 );

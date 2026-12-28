@@ -6,7 +6,7 @@ import { profile } from '@/lib/profile'
 import { createMeeting, deleteMeeting, googleConfigured } from '@/lib/google-meet'
 import { buildCancellation, buildInvite } from '@/lib/email/ics'
 import { emailsConfigured, ownerEmail, sendEmail } from '@/lib/email/send'
-import { bookingOwnerEmail, bookingVisitorEmail, cancelOwnerEmail, cancelVisitorEmail } from '@/lib/email/templates'
+import { bookingOwnerEmail, bookingVisitorEmail, cancelOwnerEmail, cancelVisitorEmail, localizeEmail } from '@/lib/email/templates'
 import {
   formatFullDate,
   formatShortDate,
@@ -56,6 +56,8 @@ export type CreateBookingInput = {
   notes?: string | null
   startIso: string
   source?: 'chatbot' | 'contact' | 'web'
+  /** Language code the visitor wrote in; their emails are sent in it. Owner emails stay English. */
+  lang?: string | null
 }
 
 export type BookingOutcome =
@@ -124,6 +126,7 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingO
         endAt: new Date(endMs),
         status: 'confirmed',
         source: input.source ?? 'chatbot',
+        lang: input.lang && input.lang !== 'en' ? input.lang : null,
       })
       .onConflictDoNothing()
       .returning({ id: bookings.id, cancelToken: bookings.cancelToken })
@@ -195,7 +198,7 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingO
     await Promise.all([
       sendEmail({
         to: email,
-        content: bookingVisitorEmail(emailData),
+        content: await localizeEmail(bookingVisitorEmail(emailData), input.lang),
         replyTo: ownerEmail(),
         attachments,
       }),
@@ -278,7 +281,7 @@ export async function cancelBooking(token: string): Promise<CancelOutcome> {
     if (updated.length === 0) return { ok: false, error: 'already_cancelled' }
 
     // Removing the Google event and sending the emails takes a few seconds, so it runs right after the reply.
-    const eventRow = await db.select({ eventId: bookings.gcalEventId }).from(bookings).where(eq(bookings.id, existing.id)).limit(1)
+    const eventRow = await db.select({ eventId: bookings.gcalEventId, lang: bookings.lang }).from(bookings).where(eq(bookings.id, existing.id)).limit(1)
     const eventId = eventRow[0]?.eventId ?? null
     await runAfterReply(async () => {
       const removedFromGoogle = eventId ? await deleteMeeting(eventId) : false
@@ -305,7 +308,7 @@ export async function cancelBooking(token: string): Promise<CancelOutcome> {
         },
       ]
       await Promise.all([
-        sendEmail({ to: existing.email, content: cancelVisitorEmail(data), replyTo: ownerEmail(), attachments }),
+        sendEmail({ to: existing.email, content: await localizeEmail(cancelVisitorEmail(data), eventRow[0]?.lang), replyTo: ownerEmail(), attachments }),
         sendEmail({ to: ownerEmail(), content: cancelOwnerEmail(data), replyTo: existing.email, attachments }),
       ])
     })

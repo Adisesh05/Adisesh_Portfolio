@@ -31,7 +31,7 @@ export default async function WritingPage() {
         </Reveal>
 
         <Reveal delay={120}>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             Essays on evals, retrieval, and getting language models into real workflows, plus notes from my
             internships, hackathons, and the events I go to.
           </p>
@@ -67,7 +67,7 @@ export default async function WritingPage() {
                       </h2>
 
                       {post.data.description && (
-                        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{post.data.description}</p>
+                        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{post.data.description}</p>
                       )}
 
                       {post.data.tags.length > 0 && (

@@ -1,11 +1,14 @@
 'use client'
 
 import { useEffect } from 'react'
+import { translateDiagram } from '@/lib/page-tools/diagram'
+import { getState, subscribe } from '@/lib/page-tools/state'
 
 // Draws every <pre class="mermaid-src"> on the page. The library is loaded only on posts that use it.
 export function MermaidRunner() {
   useEffect(() => {
     let cancelled = false
+    let unsubscribe: (() => void) | null = null
     ;(async () => {
       const nodes = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid-src:not([data-done])'))
       if (!nodes.length) return
@@ -41,21 +44,39 @@ export function MermaidRunner() {
           clusterBorder: '#2a2d26',
         },
       })
-      for (const [i, node] of nodes.entries()) {
-        if (cancelled) return
-        try {
-          const { svg } = await mermaid.render(`mmd-${Date.now()}-${i}`, node.textContent ?? '')
-          node.innerHTML = svg
-          node.dataset.done = 'true'
-          node.classList.add('is-rendered')
-          node.setAttribute('role', 'img')
-        } catch {
-          node.dataset.done = 'error'
+      let generation = 0
+      const draw = async (lang: string) => {
+        const mine = ++generation
+        const all = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid-src'))
+        for (const [i, node] of all.entries()) {
+          if (cancelled || mine !== generation) return
+          const source = node.dataset.source ?? node.textContent ?? ''
+          node.dataset.source = source
+          try {
+            const text = await translateDiagram(source, lang)
+            if (mine !== generation) return
+            const { svg } = await mermaid.render(`mmd-${Date.now()}-${i}`, text)
+            node.innerHTML = svg
+            node.dataset.done = 'true'
+            node.classList.add('is-rendered')
+            node.setAttribute('role', 'img')
+          } catch {
+            node.dataset.done = 'error'
+          }
         }
       }
+      await draw(getState().lang)
+      let shown = getState().lang
+      unsubscribe = subscribe(() => {
+        const lang = getState().lang
+        if (lang === shown) return
+        shown = lang
+        void draw(lang)
+      })
     })()
     return () => {
       cancelled = true
+      unsubscribe?.()
     }
   }, [])
   return null

@@ -49,7 +49,7 @@ function Notice({ title, text }: { title: string; text: string }) {
         <CalendarX2 aria-hidden className="size-5" />
       </span>
       <h1 className="mt-6 text-balance font-serif text-3xl leading-tight text-foreground">{title}</h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{text}</p>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{text}</p>
       <Link
         href="/"
         className="mt-8 inline-flex h-11 items-center rounded-full border border-border px-5 text-sm text-foreground transition-colors hover:border-primary/40 hover:text-primary"

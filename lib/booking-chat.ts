@@ -511,6 +511,7 @@ async function runBookingTurn(
   incoming: BookingState | null,
   now = Date.now(),
   hint?: 'book' | 'cancel',
+  lang?: string | null,
 ): Promise<BookingReply> {
   const message = rawMessage.trim()
   let state: BookingState = { ...(incoming ?? {}) }
@@ -570,7 +571,7 @@ async function runBookingTurn(
   if (asking === 'confirm' && state.startIso && state.name && state.email && state.topic) {
     const edit = parseWhen(message, now)
     const hasNewInfo = Boolean(extractEmail(message) || extractName(message) || extractTopic(message) || edit.day || edit.minutes !== undefined)
-    if (YES.test(message) && !hasNewInfo) return finalize(state, now)
+    if (YES.test(message) && !hasNewInfo) return finalize(state, now, lang)
     if (NO.test(message) && !hasNewInfo) {
       return {
         text: 'Sure. What should I change: the time, your name, your email, or the topic? Just tell me the new value.',
@@ -712,7 +713,7 @@ async function runBookingTurn(
   return nextQuestion(state, slots)
 }
 
-async function finalize(state: BookingState, now: number): Promise<BookingReply> {
+async function finalize(state: BookingState, now: number, lang?: string | null): Promise<BookingReply> {
   if (!(await checkRateLimitShared('chat-booking', 12, 60 * MINUTE))) {
     return {
       text: 'A lot of bookings are coming in right now. Please use the calendar in the Contact section, or try again in a little while.',
@@ -727,6 +728,7 @@ async function finalize(state: BookingState, now: number): Promise<BookingReply>
     topic: state.topic!,
     startIso: state.startIso!,
     source: 'chatbot',
+    lang,
   })
 
   if (outcome.ok) {
@@ -771,8 +773,9 @@ export async function bookingTurn(
   incoming: BookingState | null,
   now = Date.now(),
   hint?: 'book' | 'cancel',
+  lang?: string | null,
 ): Promise<BookingReply> {
-  const reply = await runBookingTurn(rawMessage, incoming, now, hint)
+  const reply = await runBookingTurn(rawMessage, incoming, now, hint, lang)
   // While we are asking for a day, let the visitor tap one on a calendar as well as type it.
   if (reply.state?.asking === 'when' && !reply.state.startIso && !reply.state.day) {
     const slots = await loadSlots()

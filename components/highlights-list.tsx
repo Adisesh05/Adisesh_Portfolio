@@ -17,7 +17,7 @@ export function HighlightsList({ items, visible = 2 }: { items: string[]; visibl
           <li
             key={item}
             hidden={!expanded && index >= visible}
-            className="flex gap-2.5 text-[13px] leading-relaxed text-muted-foreground"
+            className="flex gap-2.5 text-[0.8125rem] leading-relaxed text-muted-foreground"
           >
             <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-primary/70" />
             <span>{item}</span>

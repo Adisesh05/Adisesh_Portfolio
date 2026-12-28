@@ -72,14 +72,14 @@ export function SkillsSection() {
                       <Icon className="size-5" strokeWidth={1.6} />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-[11px] uppercase tracking-[0.16em] text-foreground">{group.label}</h3>
+                      <h3 className="text-[0.6875rem] uppercase tracking-[0.16em] text-foreground">{group.label}</h3>
                     </div>
                   </div>
 
                   <ul className="flex flex-wrap content-start gap-2 md:pt-[5px]">
                     {group.items.map((item) => (
                       <li key={item}>
-                        <span className="inline-flex items-center rounded-lg border border-border/70 bg-card/40 px-2.5 py-1.5 font-mono text-[12px] leading-none text-foreground/85 transition-colors duration-300 hover:border-primary/50 hover:bg-primary/15 hover:text-primary">
+                        <span className="inline-flex items-center rounded-lg border border-border/70 bg-card/40 px-2.5 py-1.5 font-mono text-[0.75rem] leading-none text-foreground/85 transition-colors duration-300 hover:border-primary/50 hover:bg-primary/15 hover:text-primary">
                           {item}
                         </span>
                       </li>

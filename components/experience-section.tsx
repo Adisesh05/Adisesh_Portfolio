@@ -47,7 +47,7 @@ export function ExperienceSection() {
                       {role.company}
                     </h3>
                     <p className="mt-1.5 text-sm font-medium text-foreground/85">{role.role}</p>
-                    <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <p className="mt-2 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                       {role.period}
                     </p>
                     <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">
@@ -60,7 +60,7 @@ export function ExperienceSection() {
                       {role.stack.map((tool) => (
                         <li
                           key={tool}
-                          className="rounded-md border border-border/80 px-2 py-1 font-mono text-[11px] leading-none text-muted-foreground transition-colors duration-300 group-hover:border-primary/30 group-hover:text-foreground/80"
+                          className="rounded-md border border-border/80 px-2 py-1 font-mono text-[0.6875rem] leading-none text-muted-foreground transition-colors duration-300 group-hover:border-primary/30 group-hover:text-foreground/80"
                         >
                           {tool}
                         </li>

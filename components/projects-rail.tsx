@@ -40,13 +40,13 @@ function ProjectCard({ project }: { project: Project }) {
               className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
             />
           ) : (
-            <span className="mt-1.5 shrink-0 rounded-full border border-border/80 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="mt-1.5 shrink-0 rounded-full border border-border/80 px-2 py-0.5 text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground">
               Hackathon
             </span>
           )}
         </div>
 
-        <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{project.summary}</p>
+        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted-foreground">{project.summary}</p>
 
         <p className="mt-3.5 flex gap-2.5 text-sm leading-relaxed text-foreground/85">
           <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />

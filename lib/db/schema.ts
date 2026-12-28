@@ -18,6 +18,7 @@ export const bookings = pgTable(
     meetUrl: text('meet_url'),
     gcalEventId: text('gcal_event_id'),
     remindedAt: timestamp('reminded_at', { withTimezone: true, mode: 'date' }),
+    lang: text('lang'),
     cancelledAt: timestamp('cancelled_at', { withTimezone: true, mode: 'date' }),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   },

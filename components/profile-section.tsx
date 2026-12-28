@@ -19,7 +19,7 @@ export function ProfileSection() {
               </h2>
             </Reveal>
 
-            <Reveal delay={80} className="mt-6 space-y-4 text-justify text-[15px] leading-relaxed text-muted-foreground [hyphens:auto]">
+            <Reveal delay={80} className="mt-6 space-y-4 text-justify text-[0.9375rem] leading-relaxed text-muted-foreground [hyphens:auto]">
               {profile.bio.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -38,7 +38,7 @@ export function ProfileSection() {
                     aria-hidden
                     className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-y-100"
                   />
-                  <h3 className="text-[15px] font-medium text-foreground transition-colors duration-300 group-hover:text-primary">
+                  <h3 className="text-[0.9375rem] font-medium text-foreground transition-colors duration-300 group-hover:text-primary">
                     {item.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">

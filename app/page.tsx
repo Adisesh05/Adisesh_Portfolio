@@ -8,6 +8,7 @@ import { Hero } from '@/components/hero'
 import { ProfileSection } from '@/components/profile-section'
 import { ProjectsSection } from '@/components/projects-section'
 import { QuoteBand } from '@/components/quote-band'
+import { RecommendationsSection } from '@/components/recommendations-section'
 import { ResumeSection } from '@/components/resume-section'
 import { SkillsSection } from '@/components/skills-section'
 import { WritingSection } from '@/components/writing-section'
@@ -30,6 +31,7 @@ export default function Page() {
       <ConnectSection />
       <ElsewhereSection />
       <ResumeSection />
+      <RecommendationsSection />
     </main>
   )
 }

@@ -30,7 +30,7 @@ function AchievementCard({ item }: { item: Item }) {
             <span className="flex size-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
               <Icon aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
-            <span className={cn('rounded-full border px-2.5 py-0.5 text-[11px]', style.badge)}>{item.kind}</span>
+            <span className={cn('rounded-full border px-2.5 py-0.5 text-[0.6875rem]', style.badge)}>{item.kind}</span>
           </div>
           <span className="mt-6 font-serif text-2xl italic text-muted-foreground transition-colors duration-300 group-hover:text-primary">
             {item.year}

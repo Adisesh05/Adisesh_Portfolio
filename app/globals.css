@@ -4686,3 +4686,68 @@
     animation: none !important;
   }
 }
+
+/* Read-aloud: the paragraph being spoken. */
+.tts-reading {
+  border-radius: 0.5rem;
+  background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+  box-shadow: 0 0 0 0.35rem color-mix(in oklab, var(--primary) 14%, transparent);
+  transition: background-color 0.25s ease;
+  scroll-margin-block: 7rem;
+}
+
+/* Default text size; the visitor can change it from the header. */
+html {
+  font-size: 87.5%;
+}
+
+/* Indian scripts: tight tracking and the condensed display look make conjuncts collide, so type is set at its natural spacing. */
+html[lang='hi'] *,
+html[lang='mr'] *,
+html[lang='ta'] *,
+html[lang='kn'] *,
+html[lang='te'] * {
+  letter-spacing: normal !important;
+}
+html[lang='hi'] h1,
+html[lang='mr'] h1,
+html[lang='ta'] h1,
+html[lang='kn'] h1,
+html[lang='te'] h1,
+html[lang='hi'] h2,
+html[lang='mr'] h2,
+html[lang='ta'] h2,
+html[lang='kn'] h2,
+html[lang='te'] h2 {
+  line-height: 1.25 !important;
+}
+
+/* Translated nav labels are longer than the English ones (most of all Tamil, Kannada, Telugu and the romanized variants): the full desktop header needs a wider screen than it does in English and Hindi. */
+@container (min-width: 80rem) {
+  html:not([lang='en']):not([lang='hi']):not([lang='mr']):not([lang='de']):not([lang='fr']) .hdr-wide {
+    display: none !important;
+  }
+  html:not([lang='en']):not([lang='hi']):not([lang='mr']):not([lang='de']):not([lang='fr']) .hdr-narrow {
+    display: inline-flex !important;
+  }
+  html:not([lang='en']):not([lang='hi']):not([lang='mr']):not([lang='de']):not([lang='fr']) .hdr-narrow-block {
+    display: block !important;
+  }
+}
+
+/* Justified text leaves wide gaps in Indian scripts; left-aligned reads better. */
+html[lang='hi'] p,
+html[lang='mr'] p,
+html[lang='ta'] p,
+html[lang='kn'] p,
+html[lang='te'] p {
+  text-align: left !important;
+  hyphens: manual !important;
+}
+
+/* Translated text runs longer than English, so clamped excerpts would cut sentences off. Show the whole text instead. */
+html:not([lang='en']) [class*='line-clamp-'] {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}

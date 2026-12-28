@@ -64,7 +64,7 @@ function LinkCard({ link, onNavigate }: { link: AssistantLink; onNavigate: () =>
           {link.label}
         </span>
         {link.hint && (
-          <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">{link.hint}</span>
+          <span className="mt-0.5 block text-[0.6875rem] leading-snug text-muted-foreground">{link.hint}</span>
         )}
       </span>
       <ArrowUpRight
@@ -112,7 +112,7 @@ function LinkList({ links, onNavigate }: { links: AssistantLink[]; onNavigate: (
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-1 self-start rounded-full py-0.5 text-[11px] font-medium text-primary transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-1 self-start rounded-full py-0.5 text-[0.6875rem] font-medium text-primary transition-colors hover:text-foreground"
         >
           {expanded ? 'Show fewer' : `Show ${hidden} more ${hidden === 1 ? 'link' : 'links'}`}
           <ChevronDown
@@ -139,6 +139,8 @@ export function ChatWidget() {
   const speakingTimer = useRef<number | undefined>(undefined)
   // Where a booking conversation has got to. Opaque to the browser; the server validates it every turn.
   const bookingRef = useRef<unknown>(null)
+  // The language the visitor last wrote in, so button taps keep the conversation in that language.
+  const chatLangRef = useRef<string | null>(null)
 
   const sendRef = useRef<(text: string) => void>(() => {})
   const pendingRef = useRef(pending)
@@ -163,13 +165,15 @@ export function ChatWidget() {
             .slice(-6)
             .map((message) => ({ role: message.role, text: message.text.slice(0, 600) })),
           booking: bookingRef.current,
+          chatLang: chatLangRef.current,
         }),
       })
       const data = (await response.json().catch(() => null)) as
-        | { text?: string; links?: AssistantLink[]; download?: AssistantLink; choices?: string[]; days?: string[]; booking?: unknown; error?: string }
+        | { text?: string; links?: AssistantLink[]; download?: AssistantLink; choices?: string[]; days?: string[]; booking?: unknown; lang?: string | null; error?: string }
         | null
       if (!response.ok || !data?.text) throw new Error(data?.error ?? 'unavailable')
       bookingRef.current = data.booking ?? null
+      chatLangRef.current = data.lang ?? null
 
       setMessages((prev) => [
         ...prev,
@@ -351,6 +355,7 @@ export function ChatWidget() {
 
   return (
     <div
+      data-no-read
       className={cn(
         'fixed bottom-4 right-4 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5',
         // While closed the launcher stays under the sticky header (z-40) so the open mobile menu covers it.
@@ -373,12 +378,12 @@ export function ChatWidget() {
           <span aria-hidden className="pointer-events-none absolute bottom-2 left-2 z-20 size-4 rounded-bl-lg border-b border-l border-primary/50" />
           <span aria-hidden className="pointer-events-none absolute bottom-2 right-2 z-20 size-4 rounded-br-lg border-b border-r border-primary/50" />
 
-          <header className="relative z-10 flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
+          <div className="relative z-10 flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
             <div className="flex items-center gap-3">
               <JarvisOrb state={orbState} size={48} />
               <div>
                 <p className="text-sm font-medium leading-none text-foreground">Orby</p>
-                <p aria-live="polite" className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                <p aria-live="polite" className="mt-1.5 flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
                   <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-primary" />
                   {statusLabel}
                 </p>
@@ -391,6 +396,7 @@ export function ChatWidget() {
                   onClick={() => {
                     setMessages([])
                     bookingRef.current = null
+                    chatLangRef.current = null
                     setFailedMessage(null)
                     setSpeaking(false)
                   }}
@@ -409,7 +415,7 @@ export function ChatWidget() {
                 <X aria-hidden className="size-4" />
               </button>
             </div>
-          </header>
+          </div>
 
           <div
             ref={scrollRef}
@@ -454,6 +460,7 @@ export function ChatWidget() {
                 <div
                   key={message.id}
                   data-message-id={message.id}
+                  data-no-translate
                   className="animate-rise ml-10 rounded-2xl rounded-br-md border border-border/70 bg-secondary px-3.5 py-2.5 text-foreground shadow-[0_10px_24px_-18px_rgba(0,0,0,0.9)]"
                 >
                   <p className="whitespace-pre-wrap">{message.text}</p>
@@ -462,6 +469,7 @@ export function ChatWidget() {
                 <div
                   key={message.id}
                   data-message-id={message.id}
+                  data-no-translate
                   className="animate-rise flex items-start gap-2.5"
                 >
                   <JarvisOrb state="idle" size={24} className="mt-0.5" />
@@ -578,7 +586,7 @@ export function ChatWidget() {
       {!open && (
         <div className="flex items-end gap-2.5">
           {showHint && (
-            <div className="animate-rise mb-1 hidden items-center gap-2 rounded-2xl rounded-br-sm border border-primary/25 bg-card/95 px-3.5 py-2.5 text-xs text-foreground shadow-xl backdrop-blur md:flex">
+            <div role="complementary" aria-label="Assistant hint" className="animate-rise mb-1 hidden items-center gap-2 rounded-2xl rounded-br-sm border border-primary/25 bg-card/95 px-3.5 py-2.5 text-xs text-foreground shadow-xl backdrop-blur md:flex">
               <Sparkles aria-hidden className="size-3.5 shrink-0 text-primary" />
               <span>Ask about projects or book a call</span>
               <button
@@ -604,7 +612,7 @@ export function ChatWidget() {
             {/* On phones the label would cover a third of the screen, so the launcher is just the orb. */}
             <span className="hidden flex-col items-start pr-1 text-left leading-none sm:flex">
               <span className="text-sm font-medium text-foreground">Ask Orby</span>
-              <span className="mt-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="mt-1 flex items-center gap-1.5 text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">
                 <Sparkles aria-hidden className="size-2.5 text-primary" />
                 AI assistant
               </span>

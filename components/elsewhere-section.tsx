@@ -48,7 +48,7 @@ export function ElsewhereSection() {
                         <SocialIcon label={social.label} className="size-4" />
                       </span>
                       <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                      <span className="text-[15px] font-medium text-foreground transition-colors duration-300 group-hover:text-primary">
+                      <span className="text-[0.9375rem] font-medium text-foreground transition-colors duration-300 group-hover:text-primary">
                         {social.label}
                       </span>
                       <span className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">

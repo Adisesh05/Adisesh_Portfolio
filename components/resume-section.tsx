@@ -7,7 +7,7 @@ import { profile } from '@/lib/profile'
 
 export function ResumeSection() {
   return (
-    <section id="resume" className="scroll-mt-16 border-t border-border/60">
+    <section id="resume" data-no-translate className="scroll-mt-16 border-t border-border/60">
       <div className="mx-auto max-w-5xl px-6 py-9 md:py-12">
         <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
