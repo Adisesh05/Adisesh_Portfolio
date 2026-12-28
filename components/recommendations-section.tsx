@@ -60,39 +60,40 @@ const recommendations: Recommendation[] = [
 function RecommendationCard({ rec }: { rec: Recommendation }) {
   return (
     <SpotlightCard tilt={false} className="h-full rounded-2xl">
-      <article className="group flex h-full flex-col rounded-2xl border border-border/70 bg-card/40 p-6 transition-all duration-300 hover:border-primary/35 hover:bg-card/70 hover:shadow-[0_28px_56px_-34px_var(--primary)] sm:p-8">
-        <Quote aria-hidden className="size-6 text-primary/70" strokeWidth={1.5} />
-
-        <div className="mb-6 mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
-          {rec.paragraphs.map((text) => (
-            <p key={text.slice(0, 32)}>{text}</p>
-          ))}
-        </div>
-
-        <footer className="mt-auto flex min-h-[7.5rem] items-center gap-4 border-t border-border/60 pt-5">
+      <article className="group grid h-full overflow-hidden rounded-2xl border border-border/70 bg-card/40 transition-all duration-300 hover:border-primary/35 hover:bg-card/70 hover:shadow-[0_28px_56px_-34px_var(--primary)] md:grid-cols-[17rem_1fr]">
+        <footer className="order-2 flex items-center gap-4 border-t border-border/60 p-6 md:order-1 md:flex-col md:justify-center md:gap-5 md:border-r md:border-t-0 md:bg-card/50 md:p-8 md:text-center">
           <Image
             src={rec.photo}
             alt={rec.name}
             data-no-translate
             width={480}
             height={480}
-            sizes="56px"
-            className="size-14 shrink-0 rounded-full border border-border/70 object-cover"
+            sizes="(min-width: 768px) 112px, 56px"
+            className="size-14 shrink-0 rounded-full border border-border/70 object-cover md:size-28"
           />
           <div className="min-w-0">
-            <h3 className="font-serif text-xl leading-tight text-foreground" data-no-translate>
+            <h3 className="font-serif text-xl leading-tight text-foreground md:text-2xl" data-no-translate>
               {rec.name}
             </h3>
-            <p className="mt-0.5 text-xs leading-snug text-muted-foreground" data-no-translate lang="en">
+            <p className="mt-1 text-xs leading-snug text-muted-foreground md:text-sm" data-no-translate lang="en">
               {rec.role}
             </p>
-            <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.12em] text-primary/80">
+            <p className="mt-2 text-[0.6875rem] uppercase tracking-[0.12em] text-primary/80">
               {rec.relation}
               <span aria-hidden> · </span>
               <span data-no-translate>{rec.date}</span>
             </p>
           </div>
         </footer>
+
+        <div className="order-1 p-6 sm:p-8 md:order-2 md:p-10">
+          <Quote aria-hidden className="size-7 text-primary/70" strokeWidth={1.5} />
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85 md:text-[0.9375rem]">
+            {rec.paragraphs.map((text) => (
+              <p key={text.slice(0, 32)}>{text}</p>
+            ))}
+          </div>
+        </div>
       </article>
     </SpotlightCard>
   )

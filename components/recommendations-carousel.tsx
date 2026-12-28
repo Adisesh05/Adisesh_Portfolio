@@ -62,6 +62,34 @@ export function RecommendationsCarousel({ children }: { children: ReactNode }) {
     if (item) el.scrollTo({ left: item.offsetLeft - el.offsetLeft, behavior: 'smooth' })
   }
 
+  // Mouse drag to scroll (touch and trackpads already scroll natively).
+  const drag = useRef<{ x: number; left: number } | null>(null)
+  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    const el = track.current
+    if (!el || e.pointerType !== 'mouse' || e.button !== 0) return
+    drag.current = { x: e.clientX, left: el.scrollLeft }
+    el.style.scrollSnapType = 'none'
+    el.style.scrollBehavior = 'auto'
+    el.style.cursor = 'grabbing'
+    el.setPointerCapture(e.pointerId)
+  }
+  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const el = track.current
+    if (!el || !drag.current) return
+    el.scrollLeft = drag.current.left - (e.clientX - drag.current.x)
+  }
+  function endDrag(e: React.PointerEvent<HTMLDivElement>) {
+    const el = track.current
+    if (!el || !drag.current) return
+    drag.current = null
+    el.style.cursor = ''
+    el.style.scrollSnapType = ''
+    el.style.scrollBehavior = ''
+    if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId)
+    update()
+    goTo(currentRef.current)
+  }
+
   return (
     <div
       role="group"
@@ -80,14 +108,18 @@ export function RecommendationsCarousel({ children }: { children: ReactNode }) {
         role="region"
         aria-label="Recommendations, scroll sideways to read more"
         onScroll={update}
-        className="-mx-2 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="-mx-2 flex cursor-grab select-none snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, i) => (
           <div
             key={i}
             role="group"
             aria-roledescription="slide"
-            className="w-full shrink-0 snap-start md:w-[calc(50%-0.75rem)]"
+            className="w-full shrink-0 snap-start"
           >
             {slide}
           </div>
