@@ -18,6 +18,11 @@ const csp = [
 
 const nextConfig = {
   poweredByHeader: false,
+  images: {
+    // Resized copies are cached for a year, so each image is converted once.
+    minimumCacheTTL: 31536000,
+    formats: ['image/webp'],
+  },
   outputFileTracingIncludes: {
     '/**': ['./content/**/*.md'],
   },

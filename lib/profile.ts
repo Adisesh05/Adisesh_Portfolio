@@ -150,7 +150,7 @@ export const profile = {
       outcome:
         'Edits need human approval and can be undone. Prompt tuning cut revision cycles from 5-6 passes to 2-3.',
       tags: ['LangGraph', 'FAISS', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Clerk', 'Resend'],
-      image: '/images/projects/media-intelligence-light.png',
+      image: '/images/projects/media-intelligence-light.webp',
       imageLabel: 'Media Intelligence Platform',
       href: 'https://collabora-sigma.vercel.app',
     },
@@ -161,7 +161,7 @@ export const profile = {
       outcome:
         'Real-time Kanban boards keep 50+ concurrent tasks in sync.',
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'Clerk', 'Neon', 'Sanity'],
-      image: '/images/projects/pmoez-home.png',
+      image: '/images/projects/pmoez-home.webp',
       imageLabel: 'PMOEZ workflow manager',
       href: 'https://pmoez.vercel.app',
     },
